@@ -15,7 +15,7 @@ describe("Prep Scout", () => {
   it("does not merge namesakes or unfinished games", () => {
     const { games } = parseScoutPgn(pgn);
     expect(openingStats(games, "Vuk Georgijev", "white").total).toBe(0);
-    expect(parseScoutPgn(pgn.replaceAll('0-1', '*')).games).toHaveLength(0);
+    expect(parseScoutPgn(pgn.split('0-1').join('*')).games).toHaveLength(0);
   });
   it("rejects illegal moves", () => { expect(parseScoutPgn(pgn.replace('f3', 'Qh8')).rejected).toBe(1); });
 });
