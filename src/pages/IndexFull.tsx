@@ -322,10 +322,10 @@ const Index = () => {
                 <AnimatedLogoHero as="h1" />
 
                 <p className="mt-3 font-display text-base sm:text-2xl font-bold tracking-[0.06em] text-primary">
-                  Your Game. Your Progress. Your MasterChess.
+                  {t("home.tagline")}
                 </p>
                 <p className={`mt-3 max-w-2xl text-sm sm:text-lg text-muted-foreground mx-auto`}>
-                  Play chess online for free, train your openings and challenge players from around the world.
+                  {t("home.sub")}
                 </p>
 
                 {/* One dominant CTA — Play Chess Now. Everything else is secondary. */}
@@ -345,7 +345,7 @@ const Index = () => {
                       className="ripple-btn w-full sm:w-auto h-16 px-12 text-base sm:text-lg font-display uppercase tracking-widest bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl shadow-glow-lg transition-all duration-300"
                     >
                       <Play className="h-5 w-5 mr-2 fill-current" />
-                      Play Chess Now
+                      {t("home.play")}
                     </Button>
                   </Link>
 
@@ -353,7 +353,7 @@ const Index = () => {
                     <Link to="/prep" className="w-full sm:w-auto">
                       <Button variant="outline" className="h-12 w-full sm:px-8 rounded-xl border-primary/40">
                         <Target className="h-4 w-4 mr-2" />
-                        Prep Scout · New
+                        {t("home.prep")}
                       </Button>
                     </Link>
 
@@ -362,10 +362,10 @@ const Index = () => {
                   {!user && (
                     <p className="text-xs sm:text-sm text-muted-foreground">
                       <Link to="/signup" className="font-semibold text-foreground hover:underline" onClick={() => trackSignupCta("home_hero")}>
-                        Create free account
+                        {t("home.createAccount")}
                       </Link>{" "}·{" "}
                       <Link to="/login" className="font-semibold text-foreground hover:underline">
-                        Log In
+                        {t("home.login")}
                       </Link>
                     </p>
                   )}

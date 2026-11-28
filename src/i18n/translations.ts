@@ -1,13 +1,16 @@
-// Lightweight i18n — English / Serbian / Russian / Spanish.
+// Lightweight i18n — English, Spanish, Portuguese, German, French, Russian, Serbian.
 // Strings here cover homepage hero + nav + global CTAs. Pages stay in English by default
 // and progressively adopt t() calls. Crawlers see English (SSR-safe), users get translated UI.
-export type Lang = "en" | "sr" | "ru" | "es";
+export type Lang = "en" | "es" | "pt" | "de" | "fr" | "ru" | "sr";
 
 export const LANG_NAMES: Record<Lang, { native: string; flag: string; label: string }> = {
   en: { native: "English", flag: "🇬🇧", label: "EN" },
   sr: { native: "Srpski", flag: "🇷🇸", label: "SR" },
   ru: { native: "Русский", flag: "🇷🇺", label: "RU" },
   es: { native: "Español", flag: "🇪🇸", label: "ES" },
+  pt: { native: "Português", flag: "🇧🇷", label: "PT" },
+  de: { native: "Deutsch", flag: "🇩🇪", label: "DE" },
+  fr: { native: "Français", flag: "🇫🇷", label: "FR" },
 };
 
 type Dict = Record<string, string>;
@@ -108,4 +111,120 @@ const es: Dict = {
   "common.lessons": "Lecciones",
 };
 
-export const DICTS: Record<Lang, Dict> = { en, sr, ru, es };
+
+const pt: Dict = {};
+const de: Dict = {};
+const fr: Dict = {};
+
+const EXTRA: Record<Lang, Dict> = {
+  en: {
+    "home.tagline": "Your Game. Your Progress. Your MasterChess.",
+    "home.sub": "Play chess online for free, train your openings and challenge players from around the world.",
+    "home.play": "Play Chess Now",
+    "home.prep": "Prep Scout · New",
+    "home.createAccount": "Create free account",
+    "home.login": "Log In",
+    "end.h1a": "Practice the endgames that",
+    "end.h1b": "win games",
+    "end.sub": "Ten positions every strong player can convert. You attack, the engine defends. No account, no ads, straight to the board.",
+    "prep.sub": "Know your opponent. Their games. Their openings. Your preparation.",
+    "nav.signIn": "Sign in",
+    "nav.signUp": "Sign up",
+    "nav.logOut": "Log out",
+  },
+  es: {
+    "home.tagline": "Tu partida. Tu progreso. Tu MasterChess.",
+    "home.sub": "Juega al ajedrez online gratis, entrena tus aperturas y desafía a jugadores de todo el mundo.",
+    "home.play": "Jugar ahora",
+    "home.prep": "Prep Scout · Nuevo",
+    "home.createAccount": "Crear cuenta gratis",
+    "home.login": "Iniciar sesión",
+    "end.h1a": "Practica los finales que",
+    "end.h1b": "ganan partidas",
+    "end.sub": "Diez posiciones que todo jugador fuerte sabe convertir. Tú atacas, el motor defiende. Sin cuenta, sin anuncios, directo al tablero.",
+    "prep.sub": "Conoce a tu rival. Sus partidas. Sus aperturas. Tu preparación.",
+    "nav.signIn": "Entrar",
+    "nav.signUp": "Registrarse",
+    "nav.logOut": "Salir",
+  },
+  pt: {
+    "home.tagline": "Seu jogo. Seu progresso. Seu MasterChess.",
+    "home.sub": "Jogue xadrez online grátis, treine suas aberturas e desafie jogadores do mundo todo.",
+    "home.play": "Jogar agora",
+    "home.prep": "Prep Scout · Novo",
+    "home.createAccount": "Criar conta grátis",
+    "home.login": "Entrar",
+    "end.h1a": "Pratique os finais que",
+    "end.h1b": "vencem partidas",
+    "end.sub": "Dez posições que todo jogador forte sabe converter. Você ataca, o motor defende. Sem conta, sem anúncios, direto ao tabuleiro.",
+    "prep.sub": "Conheça seu adversário. Suas partidas. Suas aberturas. Sua preparação.",
+    "nav.signIn": "Entrar",
+    "nav.signUp": "Cadastrar",
+    "nav.logOut": "Sair",
+  },
+  de: {
+    "home.tagline": "Dein Spiel. Dein Fortschritt. Dein MasterChess.",
+    "home.sub": "Spiele kostenlos Schach online, trainiere deine Eröffnungen und fordere Spieler aus aller Welt heraus.",
+    "home.play": "Jetzt spielen",
+    "home.prep": "Prep Scout · Neu",
+    "home.createAccount": "Kostenloses Konto erstellen",
+    "home.login": "Anmelden",
+    "end.h1a": "Übe die Endspiele, die",
+    "end.h1b": "Partien gewinnen",
+    "end.sub": "Zehn Stellungen, die jeder starke Spieler verwertet. Du greifst an, die Engine verteidigt. Kein Konto, keine Werbung, direkt ans Brett.",
+    "prep.sub": "Kenne deinen Gegner. Seine Partien. Seine Eröffnungen. Deine Vorbereitung.",
+    "nav.signIn": "Anmelden",
+    "nav.signUp": "Registrieren",
+    "nav.logOut": "Abmelden",
+  },
+  fr: {
+    "home.tagline": "Ta partie. Ta progression. Ton MasterChess.",
+    "home.sub": "Joue aux échecs en ligne gratuitement, travaille tes ouvertures et défie des joueurs du monde entier.",
+    "home.play": "Jouer maintenant",
+    "home.prep": "Prep Scout · Nouveau",
+    "home.createAccount": "Créer un compte gratuit",
+    "home.login": "Se connecter",
+    "end.h1a": "Entraîne-toi aux finales qui",
+    "end.h1b": "gagnent des parties",
+    "end.sub": "Dix positions que tout joueur fort sait convertir. Tu attaques, le moteur défend. Sans compte, sans pub, directement sur l'échiquier.",
+    "prep.sub": "Connais ton adversaire. Ses parties. Ses ouvertures. Ta préparation.",
+    "nav.signIn": "Connexion",
+    "nav.signUp": "Inscription",
+    "nav.logOut": "Déconnexion",
+  },
+  ru: {
+    "home.tagline": "Твоя игра. Твой прогресс. Твой MasterChess.",
+    "home.sub": "Играй в шахматы онлайн бесплатно, тренируй дебюты и бросай вызов игрокам со всего мира.",
+    "home.play": "Играть сейчас",
+    "home.prep": "Prep Scout · Новое",
+    "home.createAccount": "Создать бесплатный аккаунт",
+    "home.login": "Войти",
+    "end.h1a": "Тренируй эндшпили, которые",
+    "end.h1b": "выигрывают партии",
+    "end.sub": "Десять позиций, которые сильный игрок всегда реализует. Ты атакуешь, движок защищается. Без аккаунта и рекламы — сразу к доске.",
+    "prep.sub": "Знай соперника. Его партии. Его дебюты. Твоя подготовка.",
+    "nav.signIn": "Войти",
+    "nav.signUp": "Регистрация",
+    "nav.logOut": "Выйти",
+  },
+  sr: {
+    "home.tagline": "Tvoja partija. Tvoj napredak. Tvoj MasterChess.",
+    "home.sub": "Igraj šah online besplatno, vežbaj otvaranja i izazovi igrače iz celog sveta.",
+    "home.play": "Igraj sada",
+    "home.prep": "Prep Scout · Novo",
+    "home.createAccount": "Napravi besplatan nalog",
+    "home.login": "Prijava",
+    "end.h1a": "Vežbaj završnice koje",
+    "end.h1b": "dobijaju partije",
+    "end.sub": "Deset pozicija koje svaki jak igrač zna da dobije. Ti napadaš, kompjuter se brani. Bez naloga, bez reklama, odmah na tablu.",
+    "prep.sub": "Upoznaj protivnika. Njegove partije. Njegova otvaranja. Tvoja priprema.",
+    "nav.signIn": "Prijava",
+    "nav.signUp": "Registracija",
+    "nav.logOut": "Odjava",
+  },
+};
+
+const BASE: Record<Lang, Dict> = { en, es, pt, de, fr, ru, sr };
+export const DICTS: Record<Lang, Dict> = Object.fromEntries(
+  (Object.keys(BASE) as Lang[]).map((l) => [l, { ...BASE[l], ...EXTRA[l] }]),
+) as Record<Lang, Dict>;

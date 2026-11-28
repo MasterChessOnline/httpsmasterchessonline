@@ -675,4 +675,23 @@ export function listMatrixPaths(): string[] {
 }
 
 export const MATRIX_OPENING_SLUGS = ALL_OPENING_SLUGS;
+
+/**
+ * Only the strongest ~100 matrix pages are offered to search engines
+ * (top 20 openings × 5 core intents). The rest stay on the site but are
+ * noindexed, so near-duplicate templates don't drag the whole domain down.
+ */
+export const INDEXED_MATRIX_INTENTS = ["how-to-play", "traps", "for-beginners", "best-response", "explained"];
+export const INDEXED_MATRIX_OPENINGS = ALL_OPENING_SLUGS.slice(0, 20);
+
+export function isIndexedMatrixPage(openingSlug: string, intentSlug: string): boolean {
+  return INDEXED_MATRIX_OPENINGS.includes(openingSlug) && INDEXED_MATRIX_INTENTS.includes(intentSlug);
+}
+
+export function listIndexedMatrixPaths(): string[] {
+  return [...new Set(listMatrixPaths())].filter((p) => {
+    const [, , slug, intent] = p.split("/");
+    return isIndexedMatrixPage(slug, intent);
+  });
+}
 export { sideOf };

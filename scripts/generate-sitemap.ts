@@ -17,7 +17,7 @@ import { SEO_CITIES } from "../src/lib/seo-cities";
 import { SR_LANDINGS } from "../src/lib/seo-landings-sr";
 import { EN_LANDINGS } from "../src/lib/seo-landings-en";
 import { AGE_GUIDES } from "../src/data/ageGuides";
-import { listMatrixPaths } from "../src/lib/seo-matrix";
+import { listIndexedMatrixPaths } from "../src/lib/seo-matrix";
 
 const BASE_URL = "https://masterchess.live";
 
@@ -480,7 +480,7 @@ writeFileSync(resolve("public/rss.xml"), rssXml);
 // Opening x intent long-tail matrix
 const matrixEntries: SitemapEntry[] = [
   { path: "/opening-guides", changefreq: "weekly", priority: "0.8" },
-  ...listMatrixPaths().map((path) => ({ path, changefreq: "monthly" as const, priority: "0.6" })),
+  ...listIndexedMatrixPaths().map((path) => ({ path, changefreq: "monthly" as const, priority: "0.6" })),
 ];
 writeFileSync(resolve("public/sitemap-opening-guides.xml"), buildUrlset(matrixEntries));
 

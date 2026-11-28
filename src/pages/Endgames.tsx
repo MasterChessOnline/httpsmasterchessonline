@@ -1,3 +1,4 @@
+import { useI18n } from "@/i18n/I18nProvider";
 import Seo from "@/components/Seo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Chess, Square } from "chess.js";
@@ -320,6 +321,7 @@ function DrillArticle({ drill }: { drill: EndgameDrill }) {
 /* --------------------------------- Page ---------------------------------- */
 
 export default function Endgames() {
+  const { t } = useI18n();
   const { drillId } = useParams();
   const navigate = useNavigate();
   const drill = getDrill(drillId);
@@ -433,11 +435,10 @@ export default function Endgames() {
           <div className="space-y-6">
             <section className="space-y-2">
               <h1 className="font-display text-2xl font-bold text-foreground leading-tight">
-                Practice the endgames that <span className="text-gradient-gold">win games</span>.
+                {t("end.h1a")} <span className="text-gradient-gold">{t("end.h1b")}</span>.
               </h1>
               <p className="text-sm text-muted-foreground">
-                Ten positions every strong player can convert. You attack, the engine defends.
-                No account, no ads, straight to the board.
+                {t("end.sub")}
               </p>
             </section>
 

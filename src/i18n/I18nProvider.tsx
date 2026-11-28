@@ -13,8 +13,19 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 const STORAGE_KEY = "mc.lang.v1";
 
 function detectInitial(): Lang {
-  // Site is English-only. Ignore any previously stored locale and always
-  // boot in English so every button, label, toast and page renders in EN.
+  // ?lang=xx (shareable links) > saved choice > browser language > English.
+  const valid = (v: string | null | undefined): Lang | null =>
+    v && (v in DICTS) ? (v as Lang) : null;
+  try {
+    const fromUrl = valid(new URLSearchParams(window.location.search).get("lang"));
+    if (fromUrl) return fromUrl;
+    const saved = valid(localStorage.getItem(STORAGE_KEY));
+    if (saved) return saved;
+    for (const l of navigator.languages || [navigator.language]) {
+      const code = valid(l?.slice(0, 2).toLowerCase());
+      if (code) return code;
+    }
+  } catch { /* ignore */ }
   return "en";
 }
 

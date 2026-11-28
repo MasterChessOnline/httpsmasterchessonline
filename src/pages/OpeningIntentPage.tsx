@@ -20,6 +20,7 @@ import {
   MATRIX_INTENTS,
   getMatrixIntent,
   getMatrixOpening,
+  isIndexedMatrixPage,
 } from "@/lib/seo-matrix";
 
 export default function OpeningIntentPage() {
@@ -65,7 +66,7 @@ export default function OpeningIntentPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Seo title={title} description={description} path={path} type="article" jsonLd={jsonLd} />
+      <Seo title={title} description={description} path={path} type="article" jsonLd={jsonLd} noindex={!isIndexedMatrixPage(opening.slug, intent.slug)} />
       <Navbar />
 
       <main className="max-w-3xl mx-auto px-4 pt-24 pb-16 space-y-8">

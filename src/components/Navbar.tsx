@@ -1,3 +1,5 @@
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useI18n } from "@/i18n/I18nProvider";
 import { LogOut, Trophy, Swords, GraduationCap, Crown, Brain, Play, Award, Star, ChevronDown, Menu, X, Search, Users, BookOpen, FileText, Target, Medal, Radio, Shield, Eye, Zap, Heart, Instagram, User, Settings } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { useState, useEffect, useRef } from "react";
@@ -115,6 +117,7 @@ const NAV_SECTIONS: NavSection[] = [
 
 
 const Navbar = () => {
+  const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [shrunk, setShrunk] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -479,16 +482,17 @@ const Navbar = () => {
                   </Button>
                 </PopoverContent>
               </Popover>
+              <LanguageSwitcher compact />
               {loading ? (
                 <div className="h-9 w-16 bg-muted/20 rounded-md animate-pulse" />
               ) : user ? (
                 <Button variant="outline" size="sm" onClick={() => void signOut()} className="h-9 px-2 sm:px-3" aria-label="Log out">
-                  <LogOut className="hidden sm:block h-4 w-4" /> Log out
+                  <LogOut className="hidden sm:block h-4 w-4" /> {t("nav.logOut")}
                 </Button>
               ) : (
                 <div className="flex items-center gap-1">
-                  <Button asChild variant="ghost" size="sm" className="px-2 sm:px-3"><Link to="/login">Sign in</Link></Button>
-                  <Button asChild size="sm" className="px-2 sm:px-3"><Link to="/signup">Sign up</Link></Button>
+                  <Button asChild variant="ghost" size="sm" className="px-2 sm:px-3"><Link to="/login">{t("nav.signIn")}</Link></Button>
+                  <Button asChild size="sm" className="px-2 sm:px-3"><Link to="/signup">{t("nav.signUp")}</Link></Button>
                 </div>
               )}
               <Button

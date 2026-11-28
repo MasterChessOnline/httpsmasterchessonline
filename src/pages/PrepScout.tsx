@@ -1,3 +1,4 @@
+import { useI18n } from "@/i18n/I18nProvider";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams, useParams } from "react-router-dom";
 import { Chess } from "chess.js";
@@ -11,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { openingStats, parseScoutPgn, PREP_TOPICS, type ScoutGame, type ScoutPlayer, type ScoutReport } from "@/lib/prep-scout";
 
 export default function PrepScout() {
+  const { t } = useI18n();
   const [params, setParams] = useSearchParams();
   const { topic } = useParams();
   const guide = PREP_TOPICS.find(t => t.slug === topic);
@@ -81,7 +83,7 @@ export default function PrepScout() {
       <header className="space-y-3">
         <p className="text-primary text-xs font-semibold uppercase flex items-center gap-2"><ShieldCheck className="w-4 h-4" /> New · Before the round</p>
         <h1 className="font-display text-4xl font-bold">Prep Scout</h1>
-        <p className="text-muted-foreground max-w-2xl">{guide?.description || "Know your opponent. Their games. Their openings. Your preparation."}</p>
+        <p className="text-muted-foreground max-w-2xl">{guide?.description || t("prep.sub")}</p>
       </header>
       <section className="space-y-4" aria-label="Player search">
         <form onSubmit={e => { e.preventDefault(); void search(); }} className="flex gap-2 flex-wrap">

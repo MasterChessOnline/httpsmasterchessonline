@@ -7,4 +7,5 @@
 - [x] Fix leaks: /auth link, lobby redirect, quick-match auto, fail-open queue, fake tournament success, meta "No puzzles"
 - [x] Safe saving of bot ratings/history
 - [x] Simplify homepage
-- [ ] Prune thin SEO pages / merge sitemaps
+- [x] Prune thin SEO pages: keep ~100 best opening pages indexable, noindex the rest (user approved)
+- [x] Translate key pages to es, pt, de, fr, ru with auto-detect + switcher
