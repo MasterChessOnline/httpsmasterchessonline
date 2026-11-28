@@ -129,13 +129,16 @@ const Tournaments = () => {
     // Show all upcoming/live events, plus finished events from the last 2 days only —
     // otherwise old finished events crowd out tournaments that haven't started yet.
     const cutoff = new Date(Date.now() - 2 * 24 * 3600 * 1000).toISOString();
-    const { data } = await supabase
+    const { data, error: listErr } = await supabase
       .from("tournaments")
       .select("*")
       .gte("starts_at", cutoff)
       .order("starts_at", { ascending: true })
       .limit(100);
 
+    if (listErr) {
+      toast({ title: "Couldn't load tournaments", description: "Check your connection and refresh the page.", variant: "destructive" });
+    }
     if (data) {
       const tournaments = data as DbTournament[];
       for (const t of tournaments) {

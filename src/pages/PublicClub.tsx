@@ -357,7 +357,7 @@ export default function PublicClub() {
             <div className="text-xs text-neutral-400 flex items-center gap-2">
               <s.icon size={14} /> {s.label}
             </div>
-            <div className="mt-2 text-2xl font-bold">{s.value.toLocaleString("sr-RS")}</div>
+            <div className="mt-2 text-2xl font-bold">{s.value.toLocaleString("en-GB")}</div>
           </Card>
         ))}
       </section>
@@ -384,7 +384,7 @@ export default function PublicClub() {
                 {news.map((n) => (
                   <li key={n.id} className="border-l-2 border-amber-500/40 pl-4">
                     <div className="text-xs text-neutral-500">
-                      {new Date(n.published_at).toLocaleDateString("sr-RS")}
+                      {new Date(n.published_at).toLocaleDateString("en-GB")}
                     </div>
                     <div className="font-semibold">{n.title}</div>
                     <div className="text-sm text-neutral-300 whitespace-pre-line">{n.body}</div>
@@ -410,7 +410,7 @@ export default function PublicClub() {
                   >
                     <div className="w-14 shrink-0 text-center">
                       <div className="text-xs text-neutral-400 uppercase">
-                        {new Date(e.starts_at).toLocaleDateString("sr-RS", { month: "short" })}
+                        {new Date(e.starts_at).toLocaleDateString("en-GB", { month: "short" })}
                       </div>
                       <div className="text-2xl font-bold text-amber-400">
                         {new Date(e.starts_at).getDate()}
@@ -419,7 +419,7 @@ export default function PublicClub() {
                     <div className="flex-1">
                       <div className="font-semibold">{e.title}</div>
                       <div className="text-xs text-neutral-400">
-                        {new Date(e.starts_at).toLocaleTimeString("sr-RS", {
+                        {new Date(e.starts_at).toLocaleTimeString("en-GB", {
                           hour: "2-digit",
                           minute: "2-digit",
                         })}

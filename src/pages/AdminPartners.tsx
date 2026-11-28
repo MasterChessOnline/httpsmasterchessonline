@@ -192,7 +192,7 @@ export default function AdminPartners() {
                         </p>
                       )}
                       <div className="text-xs text-neutral-500 mt-2">
-                        {new Date(a.created_at).toLocaleString("sr-RS")}
+                        {new Date(a.created_at).toLocaleString("en-GB")}
                       </div>
                     </div>
                   </div>

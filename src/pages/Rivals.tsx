@@ -174,7 +174,7 @@ function RivalRow({
       </div>
 
       <div className="mt-3 flex items-center justify-between text-xs text-neutral-500">
-        <span>{r.last_played_at ? `Poslednja: ${new Date(r.last_played_at).toLocaleDateString("sr-RS")}` : ""}</span>
+        <span>{r.last_played_at ? `Last played: ${new Date(r.last_played_at).toLocaleDateString("en-GB")}` : ""}</span>
         <Link to={`/play?opponent=${r.opponent?.username ?? ""}`} className="text-amber-400 hover:underline">
           <Zap size={12} className="inline mr-1" />
           Izazovi
