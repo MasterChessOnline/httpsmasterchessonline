@@ -19,7 +19,6 @@ const GROUPS: Group[] = [
       { label: "Daily puzzle", href: "/daily-puzzle" },
       { label: "Puzzles", href: "/puzzles" },
       { label: "Tournaments", href: "/tournaments" },
-      { label: "Battle Royale", href: "/battle-royale" },
     ],
   },
   {
@@ -68,7 +67,6 @@ const GROUPS: Group[] = [
       { label: "ELO tiers", href: "/elo" },
       { label: "Famous games", href: "/famous-games" },
       { label: "Grandmasters", href: "/players" },
-      { label: "❤ Support the project", href: "/supporter" },
     ],
   },
   {
