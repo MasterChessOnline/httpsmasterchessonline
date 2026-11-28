@@ -503,9 +503,9 @@ function FeedItemCard({
 
 function timeAgo(iso: string) {
   const d = (Date.now() - new Date(iso).getTime()) / 1000;
-  if (d < 60) return "sada";
+  if (d < 60) return "now";
   if (d < 3600) return `${Math.floor(d / 60)}m`;
   if (d < 86400) return `${Math.floor(d / 3600)}h`;
   if (d < 604800) return `${Math.floor(d / 86400)}d`;
-  return new Date(iso).toLocaleDateString("sr-RS");
+  return new Date(iso).toLocaleDateString("en-GB");
 }

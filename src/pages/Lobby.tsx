@@ -47,16 +47,18 @@ export default function Lobby() {
   const [creating, setCreating] = useState(false);
   const [rated, setRated] = useState(true);
   const [tcLabel, setTcLabel] = useState("5+0");
+  const [loadError, setLoadError] = useState(false);
 
   const load = useCallback(async () => {
-    const { data } = await (supabase as any)
+    const { data, error } = await (supabase as any)
       .from("open_challenges")
       .select("*")
       .eq("status", "open")
       .gt("expires_at", new Date().toISOString())
       .order("created_at", { ascending: false })
       .limit(60);
-    setRows((data as OpenChallenge[]) || []);
+    setLoadError(!!error);
+    if (!error) setRows((data as OpenChallenge[]) || []);
     setLoading(false);
   }, []);
 
@@ -139,9 +141,12 @@ export default function Lobby() {
     if (error || !res?.ok) {
       toast({
         title: "Challenge unavailable",
-        description: res?.reason === "own_challenge"
+        description: error
+          ? "Connection problem — the challenge could not be accepted. Try again."
+          : res?.reason === "own_challenge"
           ? "That is your own seek."
           : "Someone else took it first. Try another one.",
+        variant: error ? "destructive" : undefined,
       });
       load();
       return;
@@ -233,6 +238,11 @@ export default function Lobby() {
           {loading ? (
             <div className="py-12 text-center text-muted-foreground">
               <Loader2 className="h-5 w-5 animate-spin mx-auto" />
+            </div>
+          ) : loadError ? (
+            <div className="py-12 text-center text-muted-foreground space-y-3">
+              <p>Couldn't load challenges. Check your connection.</p>
+              <Button variant="outline" onClick={() => load()}>Try again</Button>
             </div>
           ) : others.length === 0 ? (
             <EmptyLobbyActions
