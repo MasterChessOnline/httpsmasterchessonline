@@ -5,7 +5,7 @@ import { Crown, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 
-const HIDDEN_EXACT = new Set(["/login", "/signup", "/forgot-password", "/reset-password"]);
+const HIDDEN_EXACT = new Set(["/", "/homepage", "/login", "/signup", "/forgot-password", "/reset-password"]);
 const HIDDEN_PREFIXES = ["/play", "/game", "/online", "/analysis", "/study", "/puzzle", "/admin"];
 
 const DISMISS_KEY = "mc:guest-signup-bar-dismissed";

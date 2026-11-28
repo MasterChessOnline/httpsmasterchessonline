@@ -67,7 +67,6 @@ import { useDeviceCapability } from "@/hooks/use-device-capability";
 // and stabilize first paint on mobile.
 const HomeSpinWheelSection = React.lazy(() => import("@/components/HomeSpinWheelSection"));
 const WhyMasterChess = React.lazy(() => import("@/components/landing/WhyMasterChess"));
-const StickyJoinBar = React.lazy(() => import("@/components/landing/StickyJoinBar"));
 
 // The board and every section under the first screen load as their own chunks:
 // the entry bundle stays small, which is what mobile first paint actually feels.
@@ -810,9 +809,6 @@ const Index = () => {
 
       <LazyMount minHeight={280}><React.Suspense fallback={null}><Footer /></React.Suspense></LazyMount>
 
-      <React.Suspense fallback={null}>
-        <StickyJoinBar />
-      </React.Suspense>
     </div>
   );
 };

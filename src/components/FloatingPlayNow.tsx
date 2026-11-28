@@ -9,6 +9,7 @@ const HIDDEN_PREFIXES = [
   // Home now carries a live board above the fold, so a floating "play" pill
   // would only cover it (and repeat a CTA that is already on screen).
   "/",
+  "/homepage",
   "/play",
 
   "/game",
