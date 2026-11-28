@@ -80,6 +80,7 @@ const Profile = () => {
   const { user, refreshProfile } = useAuth();
   const [profileData, setProfileData] = useState<ProfileData | null>(null);
   const [games, setGames] = useState<GameHistory[]>([]);
+  const [gamesError, setGamesError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [friendStatus, setFriendStatus] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
@@ -125,7 +126,7 @@ const Profile = () => {
       .eq("status", "finished")
       .order("created_at", { ascending: false })
       .limit(20)
-      .then(({ data }) => { setGames((data as GameHistory[]) || []); });
+      .then(({ data, error }) => { setGamesError(!!error); setGames((data as GameHistory[]) || []); });
 
     // Rating history (last 30 entries each)
     supabase.from("rating_history" as any).select("*")
@@ -569,7 +570,9 @@ const Profile = () => {
                 </RouterLink>
               )}
             </div>
-            {games.length === 0 ? (
+            {gamesError ? (
+              <p className="text-sm text-muted-foreground text-center py-4">Couldn't load games. Refresh the page to try again.</p>
+            ) : games.length === 0 ? (
               <p className="text-sm text-muted-foreground text-center py-4">No games played yet.</p>
             ) : (
               <div className="space-y-1.5">
