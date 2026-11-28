@@ -2,3 +2,9 @@
 - [ ] Replace lesson/course navigation with Prep Scout and add a New entry on Home.
 - [ ] Add useful preparation links and search metadata; verify real searches and mobile layout.
 - [ ] Check current growth numbers and report verified limitations.
+
+## Audit 2026-11-28 (see docs/PRODUCT_STRATEGY.md)
+- [ ] Fix leaks: /auth link, lobby redirect, quick-match auto, fail-open queue, fake tournament success, meta "No puzzles"
+- [ ] Safe saving of bot ratings/history
+- [ ] Simplify homepage
+- [ ] Prune thin SEO pages / merge sitemaps
