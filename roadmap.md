@@ -4,7 +4,7 @@
 - [ ] Check current growth numbers and report verified limitations.
 
 ## Audit 2026-11-28 (see docs/PRODUCT_STRATEGY.md)
-- [ ] Fix leaks: /auth link, lobby redirect, quick-match auto, fail-open queue, fake tournament success, meta "No puzzles"
+- [x] Fix leaks: /auth link, lobby redirect, quick-match auto, fail-open queue, fake tournament success, meta "No puzzles"
 - [ ] Safe saving of bot ratings/history
 - [ ] Simplify homepage
 - [ ] Prune thin SEO pages / merge sitemaps

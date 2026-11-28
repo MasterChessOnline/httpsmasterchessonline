@@ -146,7 +146,7 @@ export default function TournamentRegister() {
         <main className="container mx-auto px-4 pt-24 pb-16">
           <Card className="max-w-md mx-auto p-6 text-center">
             <p className="mb-4">Please sign in to register for tournaments.</p>
-            <Button onClick={() => navigate("/auth")}>Sign in</Button>
+            <Button onClick={() => navigate(`/login?redirect=${encodeURIComponent(`/tournaments/${id}/register`)}`)}>Sign in</Button>
           </Card>
         </main>
         <Footer />
@@ -187,8 +187,8 @@ export default function TournamentRegister() {
       const join = await supabase.functions.invoke("manage-tournament", {
         body: { action: "join", tournament_id: id },
       });
-      if ((join.data as any)?.error) {
-        toast({ title: "Registration blocked", description: (join.data as any).error, variant: "destructive" });
+      if (join.error || (join.data as any)?.error) {
+        toast({ title: "Registration failed", description: (join.data as any)?.error || "Could not register. Please try again.", variant: "destructive" });
         setBusy(false);
         return;
       }
@@ -206,8 +206,8 @@ export default function TournamentRegister() {
       const upd = await supabase.functions.invoke("manage-tournament", {
         body: { action: "update_player_details", tournament_id: id, player_details: details },
       });
-      if ((upd.data as any)?.error) {
-        toast({ title: "Saved partially", description: (upd.data as any).error, variant: "destructive" });
+      if (upd.error || (upd.data as any)?.error) {
+        toast({ title: "Registered, details not saved", description: (upd.data as any)?.error || "Your spot is saved, but your details were not. Edit them on the tournament page.", variant: "destructive" });
       } else {
         toast({ title: "Registered ✓", description: "Don't forget to check in before the window closes." });
       }

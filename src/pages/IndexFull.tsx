@@ -578,7 +578,7 @@ const Index = () => {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05, duration: 0.4 }}
                 >
-                  <Link to={`/play/online?tc=${encodeURIComponent(tc.tc)}`}>
+                  <Link to={`/play/online?tc=${encodeURIComponent(tc.tc)}&auto=1`}>
                     <motion.div
                       style={{ ["--erupt-color" as any]: tc.erupt, animationDelay: `${i * 0.4}s` }}
                       className={`erupt-conic erupt-aura erupt-flare relative rounded-xl border ${tc.border} bg-gradient-to-br ${tc.color} backdrop-blur p-3 sm:p-4 text-center transition-all duration-300`}

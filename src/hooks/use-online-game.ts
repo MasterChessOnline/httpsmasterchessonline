@@ -461,7 +461,11 @@ export function useOnlineGame() {
     setError(null);
 
     // Phase 1 guard: 1 user = 1 active game. Server clears stale links + queue rows.
-    const { data: gate } = await supabase.rpc("assert_can_queue" as any);
+    const { data: gate, error: gateErr } = await supabase.rpc("assert_can_queue" as any);
+    if (gateErr || !gate) {
+      setError("Cannot join queue right now. Please try again.");
+      return;
+    }
     if (gate && (gate as any).ok === false) {
       const activeId = (gate as any).game_id as string | undefined;
       if ((gate as any).error === "already_in_game" && activeId) {

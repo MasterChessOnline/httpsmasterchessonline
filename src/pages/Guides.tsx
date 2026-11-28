@@ -51,7 +51,7 @@ export default function Guides() {
         <title>Chess Guides — Openings, Ratings, Endgames | MasterChess</title>
         <meta
           name="description"
-          content="Free in-depth chess guides: openings, rating climbs from 800 to 2200 ELO, endgames, middlegame plans, and tactical training. No puzzles — real chess."
+          content="Free in-depth chess guides: openings, rating climbs from 800 to 2200 ELO, endgames, middlegame plans, and tactical training. Free, no ads."
         />
         <link rel="canonical" href="https://masterchess.live/guides" />
         <script type="application/ld+json">{JSON.stringify({

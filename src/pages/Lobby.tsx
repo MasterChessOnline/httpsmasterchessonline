@@ -103,7 +103,7 @@ export default function Lobby() {
   );
 
   const createSeek = async () => {
-    if (!user) { navigate("/signup?from=lobby"); return; }
+    if (!user) { navigate(`/signup?redirect=${encodeURIComponent("/lobby")}`); return; }
     const tc = TIME_CONTROLS.find((t) => t.label === tcLabel) || TIME_CONTROLS[5];
     setCreating(true);
     const { error } = await (supabase as any).from("open_challenges").insert({
@@ -131,7 +131,7 @@ export default function Lobby() {
   };
 
   const accept = async (id: string) => {
-    if (!user) { navigate("/signup?from=lobby"); return; }
+    if (!user) { navigate(`/signup?redirect=${encodeURIComponent("/lobby")}`); return; }
     setBusyId(id);
     const { data, error } = await supabase.rpc("accept_open_challenge" as any, { _challenge_id: id });
     setBusyId(null);
