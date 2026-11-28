@@ -350,45 +350,28 @@ const Index = () => {
                     </Button>
                   </Link>
 
-                  <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:justify-center">
+                  <div className="flex w-full justify-center sm:w-auto">
                     <Link to="/prep" className="w-full sm:w-auto">
                       <Button variant="outline" className="h-12 w-full sm:px-8 rounded-xl border-primary/40">
                         <Target className="h-4 w-4 mr-2" />
                         Prep Scout · New
                       </Button>
                     </Link>
-                    {user ? (
-                      <Link to="/play/online" className="w-full sm:w-auto">
-                        <Button variant="outline" className="h-12 w-full sm:px-8 rounded-xl border-primary/40">
-                          {t("hero.playOnline")}
-                        </Button>
-                      </Link>
-                    ) : (
-                      <Link to="/signup" className="w-full sm:w-auto" onClick={() => trackSignupCta("home_hero")}>
-                        <Button variant="outline" className="h-12 w-full sm:px-8 rounded-xl border-primary/40">
-                          <Crown className="h-4 w-4 mr-2" />
-                          Create Free Account
-                        </Button>
-                      </Link>
-                    )}
+
                   </div>
 
                   {!user && (
                     <p className="text-xs sm:text-sm text-muted-foreground">
-                      Already have an account?{" "}
+                      <Link to="/signup" className="font-semibold text-foreground hover:underline" onClick={() => trackSignupCta("home_hero")}>
+                        Create free account
+                      </Link>{" "}·{" "}
                       <Link to="/login" className="font-semibold text-foreground hover:underline">
                         Log In
                       </Link>
                     </p>
                   )}
 
-                  <Link
-                    to="/endgames"
-                    className="mt-1 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary/20"
-                  >
-                    <Target className="h-4 w-4" />
-                    Endgame Trainer — 10 drills, no signup
-                  </Link>
+
                 </motion.div>
               </div>
 
@@ -502,15 +485,7 @@ const Index = () => {
 
 
 
-          {/* ─── Daily Spin Wheel — reward hook. Account-only: a guest who has
-               not played yet should not meet a rewards wheel before a board. ─── */}
-          {user && (
-            <React.Suspense fallback={<div className="h-[280px]" />}>
-              <LazyMount minHeight={280}>
-                <HomeSpinWheelSection />
-              </LazyMount>
-            </React.Suspense>
-          )}
+          
 
 
           {/* Daily Challenge — the single daily ritual on home */}
@@ -523,8 +498,7 @@ const Index = () => {
             </SectionHeader>
           </section>
 
-          {/* Daily King — single recognition banner */}
-          <LazyMount minHeight={120}><React.Suspense fallback={null}><DailyKingBanner /></React.Suspense></LazyMount>
+          
 
           {/* ─── QUICK MATCH — Arcade-style time control launcher ─── */}
           <SectionHeader title="Quick Match" icon={Zap} action={<ActivityPulse />}>
@@ -818,43 +792,7 @@ const Index = () => {
           )}
 
 
-          {/* ─── Training shortcuts (de-emphasized — for between matches) ─── */}
-          <section className="pt-2">
-            <div className="flex items-center justify-between mb-3">
-              <p className="text-[11px] uppercase tracking-widest text-muted-foreground/70 font-semibold">
-                Between matches
-              </p>
-              <Link
-                to="/guides"
-                className="text-[11px] text-muted-foreground hover:text-primary transition-colors flex items-center gap-0.5"
-              >
-                All guides <ChevronRight className="h-3 w-3" />
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {[
-                { to: "/openings", icon: BookOpen, label: "Openings" },
-                { to: "/training", icon: Brain, label: "Training" },
-                { to: "/analysis", icon: Eye, label: "Analysis" },
-                { to: "/prep", icon: Target, label: "Prep Scout · New" },
-              ].map((item, i) => (
-                <motion.div
-                  key={item.to}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.04, duration: 0.35 }}
-                >
-                  <Link to={item.to}>
-                    <div className="rounded-lg border border-border/15 bg-muted/5 hover:bg-muted/15 hover:border-border/30 p-2.5 flex items-center gap-2 transition-all duration-200">
-                      <item.icon className="h-3.5 w-3.5 text-muted-foreground/80 shrink-0" />
-                      <span className="text-xs text-muted-foreground font-medium truncate">{item.label}</span>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          </section>
+          
 
         </div>
 
@@ -862,18 +800,9 @@ const Index = () => {
         </>
         )}
 
-        {/* Share MasterChess — site-wide share card */}
-        {user && (
-        <section className="px-4 pb-16">
-          <div className="max-w-2xl mx-auto">
-            <LazyMount minHeight={200}><React.Suspense fallback={null}><InviteFriendsCard variant="share" /></React.Suspense></LazyMount>
-          </div>
-        </section>
+        
 
-        )}
-
-        {/* Supporter / tip CTA — keeps the project ad-free */}
-        {user && <LazyMount minHeight={160}><React.Suspense fallback={null}><SupporterCTA /></React.Suspense></LazyMount>}
+        
 
         {/* FAQ — bottom of home, adds FAQPage rich snippet to Google */}
         <LazyMount minHeight={320}><React.Suspense fallback={null}><HomeFaqSection /></React.Suspense></LazyMount>

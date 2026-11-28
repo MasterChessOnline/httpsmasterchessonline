@@ -6,5 +6,5 @@
 ## Audit 2026-11-28 (see docs/PRODUCT_STRATEGY.md)
 - [x] Fix leaks: /auth link, lobby redirect, quick-match auto, fail-open queue, fake tournament success, meta "No puzzles"
 - [x] Safe saving of bot ratings/history
-- [ ] Simplify homepage
+- [x] Simplify homepage
 - [ ] Prune thin SEO pages / merge sitemaps
