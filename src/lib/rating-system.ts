@@ -136,9 +136,10 @@ export async function applyBotRatingChange(opts: {
   else if (opts.result === "loss") updates.bot_games_lost = (await getBotStat(opts.userId, "bot_games_lost")) + 1;
   else updates.bot_games_drawn = (await getBotStat(opts.userId, "bot_games_drawn")) + 1;
 
-  await supabase.from("profiles").update(updates as any).eq("user_id", opts.userId);
+  const { error: profErr } = await supabase.from("profiles").update(updates as any).eq("user_id", opts.userId);
+  if (profErr) console.error("Bot rating save failed", profErr);
 
-  await supabase.from("rating_history" as any).insert({
+  const { error: histErr } = await supabase.from("rating_history" as any).insert({
     user_id: opts.userId,
     rating_type: "bot",
     old_rating: finalCalc.oldRating,
@@ -148,11 +149,18 @@ export async function applyBotRatingChange(opts: {
     opponent_label: opts.botLabel,
     result: opts.result,
   });
+  if (histErr) console.error("Rating history save failed", histErr);
+  if (profErr || histErr) {
+    try {
+      const { toast } = await import("@/hooks/use-toast");
+      toast({ title: "Result not fully saved", description: "Your game finished, but the rating update could not be saved. Check your connection.", variant: "destructive" });
+    } catch { /* ignore */ }
+  }
 
   // Persist the full bot game so it appears in Bot game history & Analysis.
   if (opts.pgn && opts.playerColor && opts.resultString) {
     try {
-      const { data: inserted } = await supabase.from("bot_games" as any).insert({
+      const { data: inserted, error: gameErr } = await supabase.from("bot_games" as any).insert({
         user_id: opts.userId,
         bot_key: opts.botKey ?? null,
         bot_name: opts.botLabel,
@@ -165,6 +173,7 @@ export async function applyBotRatingChange(opts: {
         time_control_label: opts.timeControlLabel ?? "Casual",
         rating_change: finalCalc.change,
       } as any).select("id").single();
+      if (gameErr) console.error("Bot game save failed", gameErr);
       const botGameId = (inserted as any)?.id as string | undefined;
       // Award coins server-side based on the verified bot_games row.
       try {
