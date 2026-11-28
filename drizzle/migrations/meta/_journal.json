@@ -85,6 +85,13 @@
       "when": 1795904510300,
       "tag": "0011_roasts_safe_share_counter",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795904704074,
+      "tag": "0012_roasts_no_client_insert",
+      "breakpoints": true
     }
   ]
 }

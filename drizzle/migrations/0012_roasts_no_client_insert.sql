@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "roasts insert by anyone signed in" ON public.roasts;
