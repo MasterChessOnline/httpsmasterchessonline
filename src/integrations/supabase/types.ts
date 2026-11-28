@@ -6036,6 +6036,10 @@ export type Database = {
         Returns: boolean
       }
       heartbeat_online_game: { Args: { p_game_id: string }; Returns: undefined }
+      is_br_session_player: {
+        Args: { _session: string; _uid: string }
+        Returns: boolean
+      }
       is_club_member: {
         Args: { _club: string; _user: string }
         Returns: boolean
