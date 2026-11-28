@@ -67,6 +67,8 @@ const GameHistory = () => {
   const [botGames, setBotGames] = useState<BotGameRecord[]>([]);
   const [opponents, setOpponents] = useState<Record<string, OpponentProfile>>({});
   const [fetching, setFetching] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [source, setSource] = useState<HistorySource>(() => {
     try {
@@ -123,6 +125,7 @@ const GameHistory = () => {
   useEffect(() => {
     if (!user) return;
     setFetching(true);
+    setLoadError(false);
 
     // Fetch both online + bot games in parallel so switching tabs is instant.
     Promise.all([
@@ -140,6 +143,11 @@ const GameHistory = () => {
         .order("created_at", { ascending: false })
         .limit(200),
     ]).then(async ([online, bots]) => {
+      if (online.error || bots.error) {
+        setLoadError(true);
+        setFetching(false);
+        return;
+      }
       const list = (online.data as GameRecord[]) || [];
       setGames(list);
       setBotGames(((bots.data as unknown) as BotGameRecord[]) || []);
@@ -158,8 +166,8 @@ const GameHistory = () => {
         setOpponents(map);
       }
       setFetching(false);
-    });
-  }, [user]);
+    }).catch(() => { setLoadError(true); setFetching(false); });
+  }, [user, reloadKey]);
 
   const toggleFavorite = (id: string) => {
     setFavorites((prev) => {
@@ -512,6 +520,11 @@ const GameHistory = () => {
               {[1, 2, 3].map((i) => (
                 <div key={i} className="h-16 rounded-xl bg-muted/30 animate-pulse" />
               ))}
+            </div>
+          ) : loadError ? (
+            <div className="text-center py-16">
+              <p className="text-muted-foreground mb-4">Couldn't load your games.</p>
+              <Button onClick={() => setReloadKey((k) => k + 1)}>Try again</Button>
             </div>
           ) : enriched.length === 0 ? (
             <div className="text-center py-16">
