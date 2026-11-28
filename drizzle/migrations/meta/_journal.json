@@ -78,6 +78,13 @@
       "when": 1795904409124,
       "tag": "0010_tighten_unused_feature_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795904510300,
+      "tag": "0011_roasts_safe_share_counter",
+      "breakpoints": true
     }
   ]
 }

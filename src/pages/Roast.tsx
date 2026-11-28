@@ -118,13 +118,13 @@ export default function Roast() {
     if (navigator.share) {
       try {
         await navigator.share({ title: parsed?.headline ?? "Chess Roast", text: shareText, url: shareUrl });
-        if (roast) await supabase.from("roasts").update({ shares: (roast.shares ?? 0) + 1 }).eq("id", roast.id);
+        if (roast) await (supabase as any).rpc("increment_roast_shares", { _roast_id: roast.id });
         return;
       } catch {}
     }
     await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
     toast.success("Roast kopiran — nalepi na TikTok/IG/X");
-    if (roast) await supabase.from("roasts").update({ shares: (roast.shares ?? 0) + 1 }).eq("id", roast.id);
+    if (roast) await (supabase as any).rpc("increment_roast_shares", { _roast_id: roast.id });
   };
 
   const copyText = async () => {
