@@ -258,6 +258,8 @@ const playerEntries: SitemapEntry[] = [
   ...GRANDMASTERS.map((g) => ({ path: `/players/${g.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
 ];
 
+const xmlEsc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+
 function buildUrlset(entries: SitemapEntry[], withImages = false): string {
   const ns = withImages
     ? `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`
@@ -272,7 +274,7 @@ function buildUrlset(entries: SitemapEntry[], withImages = false): string {
         `    <lastmod>${today}</lastmod>`,
         e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
         e.priority ? `    <priority>${e.priority}</priority>` : null,
-        withImages && e.image ? `    <image:image><image:loc>${e.image.loc}</image:loc>${e.image.title ? `<image:title>${e.image.title}</image:title>` : ""}${e.image.caption ? `<image:caption>${e.image.caption}</image:caption>` : ""}</image:image>` : null,
+        withImages && e.image ? `    <image:image><image:loc>${xmlEsc(e.image.loc)}</image:loc>${e.image.title ? `<image:title>${xmlEsc(e.image.title)}</image:title>` : ""}${e.image.caption ? `<image:caption>${xmlEsc(e.image.caption)}</image:caption>` : ""}</image:image>` : null,
         `  </url>`,
       ].filter(Boolean).join("\n"),
     ),
