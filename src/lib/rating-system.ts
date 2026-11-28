@@ -216,7 +216,7 @@ export async function logOnlineRatingChange(opts: {
   opponentLabel?: string;
   result: GameResult;
 }) {
-  await supabase.from("rating_history" as any).insert({
+  const { error } = await supabase.from("rating_history" as any).insert({
     user_id: opts.userId,
     rating_type: "online",
     old_rating: opts.oldRating,
@@ -226,6 +226,8 @@ export async function logOnlineRatingChange(opts: {
     opponent_label: opts.opponentLabel ?? null,
     result: opts.result,
   });
+  // A duplicate row (23505) means this game is already logged — not a failure.
+  if (error && (error as any).code !== "23505") throw error;
 }
 
 async function getBotStat(userId: string, col: string): Promise<number> {

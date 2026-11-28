@@ -146,7 +146,11 @@ export function useOnlineGame() {
         result: rating.myResult,
       });
     } catch (err) {
-      console.warn("rating_history log failed (likely duplicate)", err);
+      console.error("rating_history log failed", err);
+      try {
+        const { toast } = await import("@/hooks/use-toast");
+        toast({ title: "Rating chart not updated", description: "Your game counted, but it could not be added to your rating chart.", variant: "destructive" });
+      } catch { /* ignore */ }
     }
     await refreshProfile();
 
