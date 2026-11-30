@@ -295,6 +295,7 @@ const Index = () => {
 
 
       <main>
+        <div className="conversion-home"><RoyalTakeoverSection /></div>
         {/* ── FIRST SCREEN — the cinematic MasterChess title over the board
               backdrop. This is the site's identity shot, so it stays; what was
               removed is the *duplication* under it (second headline, second CTA
@@ -415,7 +416,6 @@ const Index = () => {
         <div className="mt-6 max-w-2xl mx-auto px-4">
           <PrimeTimeBanner />
         </div>
-        <div className="conversion-home mt-8"><RoyalTakeoverSection /></div>
         {user || guestPlayed ? (
           <React.Suspense fallback={null}><DailyHookCard className="mt-6" /></React.Suspense>
         ) : null}
