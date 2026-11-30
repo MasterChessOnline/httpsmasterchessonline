@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
+import RoyalTakeoverSection from "@/components/home/RoyalTakeoverSection";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
@@ -408,6 +409,7 @@ const Index = () => {
         <div className="mt-6 max-w-2xl mx-auto px-4">
           <PrimeTimeBanner />
         </div>
+        <RoyalTakeoverSection />
         {user || guestPlayed ? (
           <React.Suspense fallback={null}><DailyHookCard className="mt-6" /></React.Suspense>
         ) : null}
