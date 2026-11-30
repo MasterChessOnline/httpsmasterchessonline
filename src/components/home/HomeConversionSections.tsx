@@ -38,8 +38,8 @@ export default function HomeConversionSections() {
             <div>
               <p className="flex items-center gap-2 text-xs font-bold uppercase text-primary"><Palette className="h-4 w-4" /> The collection</p>
               <h2 id="collection-title" className="font-display font-bold mt-4 text-3xl sm:text-4xl">Your board.<br />Your pieces.<br /><span className="text-primary">Your signature.</span></h2>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">Build a look that's yours. Collect chessboards, piece sets and profile cosmetics in the MasterChess shop.</p>
-              <p className="mt-4 text-xs font-semibold text-primary">Boards / Pieces / Profile cosmetics</p>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">Build a look that's yours. Play an hour on each of 7 consecutive days for the entire cosmetic shop free, plus original PGN chess courses you can keep and open in ChessBase.</p>
+              <p className="mt-4 text-xs font-semibold text-primary">Boards / Pieces / PGN courses</p>
               <Button asChild variant="outline" size="lg" className="mt-6 h-12 border-primary/35"><Link to="/shop">Explore the collection<ArrowRight /></Link></Button>
             </div>
           </div>
@@ -57,7 +57,7 @@ export default function HomeConversionSections() {
               </div>
             </div>
             <ul className="grid gap-0 divide-y divide-border border-y border-border">
-              {[{ title: "Save your progress", detail: "Your games and your chess journey." }, { title: "Track your rating", detail: "See how your play develops." }, { title: "Collect rewards", detail: "Earn your Master Token and unlock cosmetics." }].map(({ title, detail }) => (
+              {[{ title: "Save your progress", detail: "Your games and your chess journey." }, { title: "Track your rating", detail: "See how your play develops." }, { title: "Collect rewards", detail: "The whole cosmetic shop free, plus original PGN courses." }].map(({ title, detail }) => (
                 <li key={title} className="flex gap-3 py-5"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><div><p className="text-sm font-bold">{title}</p><p className="mt-1 text-xs text-muted-foreground">{detail}</p></div></li>
               ))}
             </ul>

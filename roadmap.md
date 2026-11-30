@@ -1,3 +1,4 @@
+- [x] Clearly list free cosmetic shop and original ChessBase-compatible PGN courses on homepage and shop; add all-course PGN download without removing existing free access.
 - [x] Replace homepage Prep Scout CTA with shop; add free original courses and downloadable PGN packs.
 - [x] Enable shop-owned boards/pieces to equip and persist; hide unsupported purchasable cosmetics.
 - [x] Harden game reward transactions, add coin history and verify concrete reward rules; checked forged price and duplicate claim rejection.

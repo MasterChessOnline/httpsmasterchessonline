@@ -16,7 +16,9 @@ function downloadPgn(id: string, ids: string[]) {
 export default function ShopLearning({ view }: { view: "courses" | "pgn" }) {
   const [active, setActive] = useState<ShopLesson | null>(null);
   return <section className="space-y-6" aria-label={view === "courses" ? "Free courses" : "Free PGN library"}>
-    <div><h2 className="font-display text-3xl font-bold">{view === "courses" ? "Learn it. Play it. Keep it." : "Your free chess library."}</h2><p className="mt-2 text-sm text-muted-foreground">{view === "courses" ? "Original guided practice. Always free, no coins needed." : "Original annotated PGN files. Download and keep them, or replay them in analysis."}</p></div>
+    <div><h2 className="font-display text-3xl font-bold">{view === "courses" ? "Your free PGN courses." : "Your free chess library."}</h2><p className="mt-2 text-sm text-muted-foreground">Four original introductory lessons with move-by-move notes: openings, knight forks, back-rank mate and promotion. Included in your free shop collection and available now, without waiting for your Token. Download standard PGN files for ChessBase or other PGN readers. These are MasterChess lessons, not commercial ChessBase courses.</p>
+      <Button className="mt-4" variant="outline" onClick={() => downloadPgn("all-courses", SHOP_LESSONS.map(lesson => lesson.id))}><Download />Download all courses · PGN</Button>
+    </div>
     <div className="grid gap-4 sm:grid-cols-2">
       {view === "courses" ? SHOP_LESSONS.map(lesson => <article key={lesson.id} className="rounded-lg border border-border bg-card p-5">
         <div className="flex justify-between gap-3"><BookOpen className="h-6 w-6 text-accent" /><span className="text-xs font-bold text-secondary">FREE</span></div>

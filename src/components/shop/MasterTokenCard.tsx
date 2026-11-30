@@ -74,9 +74,9 @@ export default function MasterTokenCard({ onClaimed }: { onClaimed?: () => void 
         </div>
         <div className="flex-1">
           <div className="text-xs font-bold uppercase tracking-widest text-primary">Master Token</div>
-          <h2 className="font-display text-2xl md:text-3xl font-bold">Play 1 hour a day for 7 days. Get the whole shop free.</h2>
+          <h2 className="font-display text-2xl md:text-3xl font-bold">7 days. 7 hours. The whole shop + PGN courses. Free.</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Every board and every piece set. Courses and PGN packs are already free. Time counts while you play games, puzzles, endgames or tournaments.
+            Play at least 1 hour on each of 7 consecutive UTC days to unlock every board and piece set. Your free collection also includes original opening, tactics and endgame lessons in PGN format, compatible with ChessBase. Courses and PGN packs remain free to explore while you earn your Token. Time counts while you play games, puzzles, endgames or tournaments.
           </p>
           <div className="mt-4 grid grid-cols-7 gap-1.5 max-w-md">
             {days.map((d, idx) => {
