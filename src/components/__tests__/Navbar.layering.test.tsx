@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import DepthLayers from "@/components/DepthLayers";
 import DynamicBackground from "@/components/DynamicBackground";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { I18nProvider } from "@/i18n/I18nProvider";
 
 // Stub framer-motion so animations don't interfere with assertions
 vi.mock("framer-motion", async () => {
@@ -22,7 +23,7 @@ vi.mock("framer-motion", async () => {
 // Auth not required for nav rendering — provide a noop wrapper
 const Wrap = ({ children }: { children: React.ReactNode }) => (
   <AuthProvider>
-    <MemoryRouter>{children}</MemoryRouter>
+    <I18nProvider><MemoryRouter>{children}</MemoryRouter></I18nProvider>
   </AuthProvider>
 );
 

@@ -1,181 +1,101 @@
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import HomeProofRow from "@/components/HomeProofRow";
+import RoyalTakeoverSection from "@/components/home/RoyalTakeoverSection";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
+import { useI18n } from "@/i18n/I18nProvider";
+import { trackSignupCta } from "@/lib/funnel";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Play, Crown, Swords, Globe, GraduationCap, ArrowRight, Check, Clock, Palette } from "lucide-react";
+import { ArrowRight, Check, Crown, Globe, Play, Swords, Palette } from "lucide-react";
 import knightImg from "@/assets/home-golden-knight.jpg";
-import boardImg from "@/assets/home-royal-board.jpg";
 import shadowImg from "@/assets/home-shadow-set.jpg";
-
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
-  transition: { duration: 0.6, ease: "easeOut" },
-} as const;
-
-const goldText = "bg-gradient-to-b from-amber-100 via-amber-300 to-amber-600 bg-clip-text text-transparent";
-const goldBtn = "h-14 bg-gradient-to-b from-amber-300 to-amber-500 px-8 text-base font-extrabold uppercase tracking-wide text-black shadow-[0_10px_40px_-10px_rgba(251,191,36,0.7)] hover:from-amber-200 hover:to-amber-400";
+import "@/components/home/homepage.css";
 
 const modes = [
-  { to: "/play/online", icon: Globe, title: "Play Online", text: "Challenge real players in live games.", cta: "Find a game" },
-  { to: "/play", icon: Swords, title: "Play Against Bots", text: "Pick a bot at your level and sharpen your play.", cta: "Choose a bot" },
-  { to: "/endgames", icon: GraduationCap, title: "Master Your Skills", text: "Endgame drills, daily challenges and lessons.", cta: "Start training" },
+  { to: "/play/online", icon: Globe, title: "Play Online", label: "THE COMPETITION", text: "Real opponents. Live games. Every move counts.", cta: "Play online", accent: "text-accent" },
+  { to: "/play", icon: Swords, title: "Play Against Bots", label: "YOUR NEXT CHALLENGE", text: "Choose your opponent. Find your level. Get better.", cta: "Choose a bot", accent: "text-primary" },
 ];
 
-export default function Index() {
+export default function HomeRedesign() {
+  const { user } = useAuth();
+  const { t } = useI18n();
+  const playPath = user ? "/play" : "/play-guest";
+  const signup = () => trackSignupCta("home_conversion");
+
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
-      <Seo
-        title="MasterChess — Play Free Online Chess"
-        description="Play free online chess on MasterChess: instant games, bots, endgame training and the Royal Takeover event."
-        path="/"
-        type="website"
-      />
+    <div className="conversion-home min-h-screen bg-background text-foreground">
+      <Seo title="MasterChess — Play Chess Online Free & Unlock Your Game" description="Play free chess as a guest, challenge real players or bots, and earn the Master Token: seven consecutive days of play unlock the cosmetic shop." path="/" type="website" />
       <Navbar />
-
       <main>
-        {/* HERO */}
-        <section className="relative isolate overflow-hidden bg-black">
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_40%,rgba(251,191,36,0.16),transparent_55%)]" />
-          <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 pb-12 pt-10 md:grid-cols-2 md:pb-20 md:pt-16">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="order-2 text-center md:order-1 md:text-left">
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-amber-300/80">Free · No ads · No engine help</p>
-              <h1 className="font-display text-[clamp(2.75rem,9vw,5.75rem)] font-black uppercase leading-[0.9] tracking-tight">
-                Master <br className="hidden md:block" />
-                <span className={goldText}>your game.</span>
-              </h1>
-              <p className="mx-auto mt-5 max-w-md text-lg text-muted-foreground md:mx-0">
-                Play. Compete. Improve. Unlock your chess universe.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
-                <Button asChild size="lg" className={goldBtn}>
-                  <Link to="/play-guest"><Play className="mr-2 h-5 w-5 fill-current" /> Play Chess</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="h-14 border-amber-300/40 px-8 text-base font-bold uppercase tracking-wide hover:bg-amber-400/10">
-                  <Link to="/signup"><Crown className="mr-2 h-5 w-5" /> Create free account</Link>
-                </Button>
+        <section className="home-hero relative isolate overflow-hidden" aria-labelledby="home-title">
+          <img src={knightImg} alt="Golden MasterChess knight" width={768} height={768} fetchPriority="high" className="home-hero-image" />
+          <div className="home-hero-shade" />
+          <div className="relative mx-auto flex min-h-[570px] max-w-6xl items-end px-5 pb-8 sm:min-h-[490px] sm:items-center sm:px-8 sm:py-12 2xl:min-h-[570px]">
+            <div className="w-full sm:max-w-[62%] lg:max-w-[58%]">
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase text-primary"><span className="home-rule h-px w-7" /> MasterChess · Free chess, your way</p>
+              <h1 id="home-title" className="home-display text-4xl uppercase leading-[1.05] sm:text-5xl lg:text-7xl">{t("home.conversion.master", "Master")}<br /><span className="home-gold">{t("home.conversion.game", "your game.")}</span></h1>
+              <p className="home-secondary-copy mt-4 max-w-sm text-base leading-relaxed">{t("home.conversion.description", "Play. Compete. Improve. Unlock your chess universe.")}</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button asChild size="lg" className="h-12 px-7 text-sm font-extrabold uppercase"><Link to={playPath}><Play className="fill-current" />{t("home.conversion.play", "Play chess")}</Link></Button>
+                <Button asChild size="lg" variant="outline" className="h-12 border-primary/35 px-5 text-sm font-bold"><Link to={user ? "/dashboard" : "/signup"} onClick={user ? undefined : signup}>{user ? "My progress" : t("home.conversion.signup", "Create free account")}<ArrowRight /></Link></Button>
               </div>
-              <HomeProofRow />
-            </motion.div>
-            <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="order-1 mx-auto w-full max-w-[18rem] sm:max-w-sm md:order-2 md:max-w-none">
-              <motion.img
-                src={knightImg}
-                alt="Golden chess knight"
-                width={1024}
-                height={1024}
-                fetchPriority="high"
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="w-full [mask-image:radial-gradient(circle,black_55%,transparent_72%)]"
-              />
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ROYAL TAKEOVER */}
-        <section className="px-4 py-16 md:py-24">
-          <motion.div {...fadeUp} className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-amber-300/25">
-            <img src={boardImg} alt="Black and gold chessboard" width={1280} height={720} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/20" />
-            <div className="relative max-w-xl p-7 sm:p-12 md:p-16">
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-400/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-300">
-                <Clock className="h-3.5 w-3.5" /> Limited event
-              </span>
-              <h2 className="mt-5 font-display text-4xl font-black uppercase leading-none sm:text-6xl">
-                The Royal <span className={goldText}>Takeover</span>
-              </h2>
-              <p className="mt-4 text-sm font-extrabold uppercase tracking-[0.2em] text-amber-200">7 days. 7 hours. The entire shop. Free.</p>
-              <p className="mt-4 text-muted-foreground">
-                Play for 60 minutes each day for 7 days and unlock exclusive chess cosmetics completely free.
-              </p>
-              <Button asChild size="lg" className={`mt-8 ${goldBtn}`}>
-                <Link to="/shop">Explore the event <ArrowRight className="ml-2 h-5 w-5" /></Link>
-              </Button>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* PLAY YOUR WAY */}
-        <section className="px-4 pb-16 md:pb-24">
-          <div className="mx-auto max-w-6xl">
-            <motion.h2 {...fadeUp} className="text-center font-display text-3xl font-black uppercase sm:text-5xl">
-              Your next game <span className={goldText}>starts here.</span>
-            </motion.h2>
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {modes.map((m, i) => (
-                <motion.div key={m.to} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.1 }}>
-                  <Link to={m.to} className="group flex h-full flex-col rounded-2xl border border-white/10 bg-gradient-to-b from-card to-black p-7 transition hover:-translate-y-1 hover:border-amber-300/50 hover:shadow-[0_20px_60px_-25px_rgba(251,191,36,0.6)]">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-400/10 ring-1 ring-amber-300/30">
-                      <m.icon className="h-6 w-6 text-amber-300" />
-                    </div>
-                    <h3 className="mt-5 text-xl font-extrabold uppercase tracking-wide">{m.title}</h3>
-                    <p className="mt-2 flex-1 text-sm text-muted-foreground">{m.text}</p>
-                    <span className="mt-6 inline-flex items-center text-sm font-bold uppercase tracking-wide text-amber-300">
-                      {m.cta} <ArrowRight className="ml-1.5 h-4 w-4 transition group-hover:translate-x-1" />
-                    </span>
-                  </Link>
-                </motion.div>
-              ))}
+              <p className="home-secondary-copy mt-4 flex items-center gap-2 text-xs"><Check className="h-3.5 w-3.5 text-secondary" />{user ? "Your next game is one move away." : "No account needed to start playing."}</p>
             </div>
           </div>
         </section>
 
-        {/* CUSTOMIZATION */}
-        <section className="border-y border-white/5 bg-black px-4 py-16 md:py-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
-            <motion.img {...fadeUp} src={shadowImg} alt="Obsidian chess pieces with gold edges" width={1024} height={768} loading="lazy" className="w-full rounded-2xl" />
-            <motion.div {...fadeUp} className="text-center md:text-left">
-              <Palette className="mx-auto h-8 w-8 text-amber-300 md:mx-0" />
-              <h2 className="mt-4 font-display text-3xl font-black uppercase sm:text-5xl">
-                Make chess <span className={goldText}>your own.</span>
-              </h2>
-              <p className="mt-4 text-muted-foreground">
-                Unlock boards, pieces, profile cosmetics and exclusive rewards as you explore MasterChess.
-              </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2 md:justify-start">
-                {["Boards", "Pieces", "Effects", "Frames", "Avatars", "Titles"].map((c) => (
-                  <span key={c} className="rounded-full border border-white/10 px-3 py-1 text-xs font-semibold text-muted-foreground">{c}</span>
-                ))}
-              </div>
-              <Button asChild size="lg" variant="outline" className="mt-8 h-14 border-amber-300/40 px-8 font-bold uppercase tracking-wide hover:bg-amber-400/10">
-                <Link to="/shop">Explore collection <ArrowRight className="ml-2 h-5 w-5" /></Link>
-              </Button>
-            </motion.div>
+        <RoyalTakeoverSection />
+
+        <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16" aria-labelledby="play-title">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div><p className="text-xs font-bold uppercase text-primary">Pick your opponent</p><h2 id="play-title" className="home-display mt-3 text-3xl sm:text-4xl">Your move.</h2></div>
+            <Button asChild variant="link" className="px-0"><Link to="/endgames">Train your endgames<ArrowRight /></Link></Button>
+          </div>
+          <div className="mt-7 grid gap-4 sm:grid-cols-2">
+            {modes.map(({ to, icon: Icon, title, label, text, cta, accent }) => (
+              <article key={to} className="home-mode group flex min-h-[255px] flex-col rounded-lg border border-border p-6 transition duration-200 hover:border-primary/50">
+                <div className="flex items-center justify-between"><Icon className={`h-7 w-7 ${accent}`} /><span className="text-xs font-semibold text-muted-foreground">{label}</span></div>
+                <h3 className="home-display mt-5 text-2xl">{title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                <Button asChild variant="outline" className="mt-6 w-full justify-between border-border sm:w-fit sm:min-w-44"><Link to={to}>{cta}<ArrowRight /></Link></Button>
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* REGISTRATION */}
-        <section className="px-4 py-16 md:py-24">
-          <motion.div {...fadeUp} className="mx-auto max-w-3xl rounded-3xl border border-amber-300/25 bg-[radial-gradient(ellipse_at_top,rgba(251,191,36,0.14),transparent_70%)] p-8 text-center sm:p-14">
-            <h2 className="font-display text-3xl font-black uppercase sm:text-5xl">
-              Your chess journey <span className={goldText}>starts here.</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Create your free account to save your progress, track your rating, collect rewards and unlock your MasterChess experience.
-            </p>
-            <ul className="mx-auto mt-7 grid max-w-lg gap-3 text-left sm:grid-cols-3 sm:text-center">
-              {["Save your chess progress", "Unlock rewards", "Build your chess profile"].map((b) => (
-                <li key={b} className="flex items-center gap-2 text-sm font-semibold sm:flex-col">
-                  <Check className="h-5 w-5 shrink-0 text-amber-300" /> {b}
-                </li>
+        <section className="border-y border-border bg-card/40" aria-labelledby="collection-title">
+          <div className="mx-auto grid max-w-6xl items-center gap-7 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-2 md:gap-12">
+            <img src={shadowImg} alt="Shadow chess set with sculpted black pieces and gold details" width={1024} height={768} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />
+            <div>
+              <p className="flex items-center gap-2 text-xs font-bold uppercase text-primary"><Palette className="h-4 w-4" /> The collection</p>
+              <h2 id="collection-title" className="home-display mt-4 text-3xl sm:text-4xl">Your board.<br />Your pieces.<br /><span className="text-primary">Your signature.</span></h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">Build a look that's yours. Collect chessboards, piece sets and profile cosmetics in the MasterChess shop.</p>
+              <p className="mt-4 text-xs font-semibold text-primary">Boards / Pieces / Profile cosmetics</p>
+              <Button asChild variant="outline" size="lg" className="mt-6 h-12 border-primary/35"><Link to="/shop">Explore the collection<ArrowRight /></Link></Button>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16" aria-labelledby="account-title">
+          <div className="grid items-center gap-8 md:grid-cols-[1.2fr_1fr]">
+            <div>
+              <Crown className="h-6 w-6 text-primary" />
+              <h2 id="account-title" className="home-display mt-4 text-3xl sm:text-4xl">{user ? "Make every game count." : "Don't lose your next win."}</h2>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">{user ? "Keep building your rating, collect rewards and make your chess experience your own." : "Play as a guest. Stay for the journey. A free account keeps your progress and rewards in one place."}</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button asChild size="lg" className="h-12 px-6"><Link to={user ? "/dashboard" : "/signup"} onClick={user ? undefined : signup}>{user ? "View my progress" : "Create free account"}<ArrowRight /></Link></Button>
+                <Button asChild variant="ghost" size="lg" className="h-12"><Link to={playPath}>{user ? "Play chess" : "Keep playing as guest"}</Link></Button>
+              </div>
+            </div>
+            <ul className="grid gap-0 divide-y divide-border border-y border-border">
+              {[{ title: "Save your progress", detail: "Your games and your chess journey." }, { title: "Track your rating", detail: "See how your play develops." }, { title: "Collect rewards", detail: "Earn your Master Token and unlock cosmetics." }].map(({ title, detail }) => (
+                <li key={title} className="flex gap-3 py-5"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><div><p className="text-sm font-bold">{title}</p><p className="mt-1 text-xs text-muted-foreground">{detail}</p></div></li>
               ))}
             </ul>
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg" className={goldBtn}>
-                <Link to="/signup">Create free account</Link>
-              </Button>
-              <Button asChild size="lg" variant="ghost" className="h-14 px-8 font-bold uppercase tracking-wide">
-                <Link to="/play-guest">Play as guest</Link>
-              </Button>
-            </div>
-          </motion.div>
+          </div>
         </section>
       </main>
-
       <Footer />
     </div>
   );

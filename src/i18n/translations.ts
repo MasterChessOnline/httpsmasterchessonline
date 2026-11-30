@@ -118,6 +118,11 @@ const fr: Dict = {};
 
 const EXTRA: Record<Lang, Dict> = {
   en: {
+    "home.conversion.master": "Master",
+    "home.conversion.game": "your game.",
+    "home.conversion.description": "Play. Compete. Improve. Unlock your chess universe.",
+    "home.conversion.play": "Play chess",
+    "home.conversion.signup": "Create free account",
     "home.tagline": "Your Game. Your Progress. Your MasterChess.",
     "home.sub": "Play chess online for free, train your openings and challenge players from around the world.",
     "home.play": "Play Chess Now",
@@ -133,6 +138,11 @@ const EXTRA: Record<Lang, Dict> = {
     "nav.logOut": "Log out",
   },
   es: {
+    "home.conversion.master": "Domina",
+    "home.conversion.game": "tu juego.",
+    "home.conversion.description": "Juega. Compite. Mejora. Desbloquea tu universo de ajedrez.",
+    "home.conversion.play": "Jugar ajedrez",
+    "home.conversion.signup": "Crear cuenta gratis",
     "home.tagline": "Tu partida. Tu progreso. Tu MasterChess.",
     "home.sub": "Juega al ajedrez online gratis, entrena tus aperturas y desafía a jugadores de todo el mundo.",
     "home.play": "Jugar ahora",
@@ -148,6 +158,11 @@ const EXTRA: Record<Lang, Dict> = {
     "nav.logOut": "Salir",
   },
   pt: {
+    "home.conversion.master": "Domine",
+    "home.conversion.game": "seu jogo.",
+    "home.conversion.description": "Jogue. Compita. Evolua. Desbloqueie seu universo de xadrez.",
+    "home.conversion.play": "Jogar xadrez",
+    "home.conversion.signup": "Criar conta grátis",
     "home.tagline": "Seu jogo. Seu progresso. Seu MasterChess.",
     "home.sub": "Jogue xadrez online grátis, treine suas aberturas e desafie jogadores do mundo todo.",
     "home.play": "Jogar agora",
@@ -163,6 +178,11 @@ const EXTRA: Record<Lang, Dict> = {
     "nav.logOut": "Sair",
   },
   de: {
+    "home.conversion.master": "Meistere",
+    "home.conversion.game": "dein Spiel.",
+    "home.conversion.description": "Spiele. Gewinne. Lerne. Entdecke deine Schachwelt.",
+    "home.conversion.play": "Schach spielen",
+    "home.conversion.signup": "Gratis registrieren",
     "home.tagline": "Dein Spiel. Dein Fortschritt. Dein MasterChess.",
     "home.sub": "Spiele kostenlos Schach online, trainiere deine Eröffnungen und fordere Spieler aus aller Welt heraus.",
     "home.play": "Jetzt spielen",
@@ -178,6 +198,11 @@ const EXTRA: Record<Lang, Dict> = {
     "nav.logOut": "Abmelden",
   },
   fr: {
+    "home.conversion.master": "Maîtrise",
+    "home.conversion.game": "ton jeu.",
+    "home.conversion.description": "Joue. Défie. Progresse. Débloque ton univers des échecs.",
+    "home.conversion.play": "Jouer aux échecs",
+    "home.conversion.signup": "Créer un compte gratuit",
     "home.tagline": "Ta partie. Ta progression. Ton MasterChess.",
     "home.sub": "Joue aux échecs en ligne gratuitement, travaille tes ouvertures et défie des joueurs du monde entier.",
     "home.play": "Jouer maintenant",
@@ -193,6 +218,11 @@ const EXTRA: Record<Lang, Dict> = {
     "nav.logOut": "Déconnexion",
   },
   ru: {
+    "home.conversion.master": "Совершенствуй",
+    "home.conversion.game": "свою игру.",
+    "home.conversion.description": "Играй. Соревнуйся. Развивайся. Открой свой шахматный мир.",
+    "home.conversion.play": "Играть в шахматы",
+    "home.conversion.signup": "Создать аккаунт",
     "home.tagline": "Твоя игра. Твой прогресс. Твой MasterChess.",
     "home.sub": "Играй в шахматы онлайн бесплатно, тренируй дебюты и бросай вызов игрокам со всего мира.",
     "home.play": "Играть сейчас",
@@ -208,6 +238,11 @@ const EXTRA: Record<Lang, Dict> = {
     "nav.logOut": "Выйти",
   },
   sr: {
+    "home.conversion.master": "Savladaj",
+    "home.conversion.game": "svoju igru.",
+    "home.conversion.description": "Igraj. Takmiči se. Napreduj. Otključaj svoj šahovski svet.",
+    "home.conversion.play": "Igraj šah",
+    "home.conversion.signup": "Napravi besplatan nalog",
     "home.tagline": "Tvoja partija. Tvoj napredak. Tvoj MasterChess.",
     "home.sub": "Igraj šah online besplatno, vežbaj otvaranja i izazovi igrače iz celog sveta.",
     "home.play": "Igraj sada",
