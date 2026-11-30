@@ -31,7 +31,7 @@ const DonationMilestoneBodyAttr = lazy(() => import("@/components/DonationMilest
 const SiteRatingJsonLd = lazy(() => import("@/components/SiteRatingJsonLd"));
 const ReferralTracker = lazy(() => import("@/hooks/useReferralTracker"));
 // Critical / eager route — safe Home shell first, rich Home upgrades after idle.
-import Index from "./pages/IndexFull";
+import Index from "./pages/HomeRedesign";
 import NotFound from "./pages/NotFound";
 const Play = lazy(() => import("./pages/Play"));
 const PlayOnline = lazy(() => import("./pages/PlayOnline"));
