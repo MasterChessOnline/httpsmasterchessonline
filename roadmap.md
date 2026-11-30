@@ -1,4 +1,5 @@
 - [x] Implement uploaded homepage brief with existing play, signup and shop flows; verify mobile and desktop.
+- [x] Restore original homepage appearance while retaining current play, shop event, collection and account actions.
 
 - [ ] Build Prep Scout with public player search, identity selection, opening statistics, game replay and PGN import/export.
 - [ ] Replace lesson/course navigation with Prep Scout and add a New entry on Home.

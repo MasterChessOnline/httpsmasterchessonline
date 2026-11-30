@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import RoyalTakeoverSection from "@/components/home/RoyalTakeoverSection";
+import HomeConversionSections from "@/components/home/HomeConversionSections";
+import "@/components/home/homepage.css";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
@@ -73,7 +75,6 @@ const WhyMasterChess = React.lazy(() => import("@/components/landing/WhyMasterCh
 // the entry bundle stays small, which is what mobile first paint actually feels.
 const InstantHeroBoard = React.lazy(() => import("@/components/InstantHeroBoard"));
 const DailyHookCard = React.lazy(() => import("@/components/DailyHookCard"));
-const GuestHomeSections = React.lazy(() => import("@/components/home/GuestHomeSections"));
 const DailyPuzzleWidget = React.lazy(() => import("@/components/DailyPuzzleWidget"));
 const DailyMissions = React.lazy(() => import("@/components/DailyMissions"));
 const DailyKingBanner = React.lazy(() => import("@/components/DailyKingBanner"));
@@ -350,7 +351,12 @@ const Index = () => {
                     </Button>
                   </Link>
 
-                  <div className="flex w-full justify-center sm:w-auto">
+                  <div className="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+                    <Button asChild variant="outline" className="h-12 w-full sm:w-auto sm:px-8 rounded-xl border-primary/40">
+                      <Link to={user ? "/dashboard" : "/signup"} onClick={user ? undefined : () => trackSignupCta("home_hero")}>
+                        <Crown className="h-4 w-4" />{user ? "My progress" : t("home.createAccount")}
+                      </Link>
+                    </Button>
                     <Link to="/prep" className="w-full sm:w-auto">
                       <Button variant="outline" className="h-12 w-full sm:px-8 rounded-xl border-primary/40">
                         <Target className="h-4 w-4 mr-2" />
@@ -409,17 +415,13 @@ const Index = () => {
         <div className="mt-6 max-w-2xl mx-auto px-4">
           <PrimeTimeBanner />
         </div>
-        <RoyalTakeoverSection />
+        <div className="conversion-home mt-8"><RoyalTakeoverSection /></div>
         {user || guestPlayed ? (
           <React.Suspense fallback={null}><DailyHookCard className="mt-6" /></React.Suspense>
         ) : null}
 
-        {/* ── GUESTS: five short sections, all pointing at one action. ── */}
-        {!user && (
-          <div className="mt-14">
-            <React.Suspense fallback={null}><GuestHomeSections topPlayers={topPlayers} /></React.Suspense>
-          </div>
-        )}
+        {/* Current play, collection and account actions in the original visual style. */}
+        <HomeConversionSections />
 
 
         {/* ── SECOND STEP: challenge the creator + install. Members only —
