@@ -1,11 +1,11 @@
-import { Crown, Search, Trophy, Swords, User } from "lucide-react";
+import { Crown, ShoppingBag, Trophy, Swords, User } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useEffect, useRef } from "react";
 
 const BASE_ITEMS = [
   { icon: Crown, label: "Home", href: "/" },
-  { icon: Search, label: "Prep Scout", href: "/prep" },
+  { icon: ShoppingBag, label: "Shop", href: "/shop" },
   { icon: Trophy, label: "Compete", href: "/tournaments" },
 ];
 const GUEST_LAST = { icon: User, label: "Profile", href: "/profile" };

@@ -76,7 +76,7 @@ export default function MasterTokenCard({ onClaimed }: { onClaimed?: () => void 
           <div className="text-xs font-bold uppercase tracking-widest text-primary">Master Token</div>
           <h2 className="font-display text-2xl md:text-3xl font-bold">Play 1 hour a day for 7 days. Get the whole shop free.</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Every board, every piece set, every effect. Time counts while you play games, puzzles, endgames or tournaments.
+            Every board and every piece set. Courses and PGN packs are already free. Time counts while you play games, puzzles, endgames or tournaments.
           </p>
           <div className="mt-4 grid grid-cols-7 gap-1.5 max-w-md">
             {days.map((d, idx) => {

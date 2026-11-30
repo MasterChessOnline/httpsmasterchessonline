@@ -422,6 +422,7 @@ export type Database = {
           bot_name: string
           bot_rating: number
           created_at: string
+          finished_at: string | null
           id: string
           move_count: number
           outcome: string
@@ -429,6 +430,8 @@ export type Database = {
           player_color: string
           rating_change: number | null
           result: string
+          server_verified: boolean
+          started_at: string | null
           time_control_label: string
           user_id: string
         }
@@ -437,6 +440,7 @@ export type Database = {
           bot_name: string
           bot_rating: number
           created_at?: string
+          finished_at?: string | null
           id?: string
           move_count?: number
           outcome: string
@@ -444,6 +448,8 @@ export type Database = {
           player_color: string
           rating_change?: number | null
           result: string
+          server_verified?: boolean
+          started_at?: string | null
           time_control_label?: string
           user_id: string
         }
@@ -452,6 +458,7 @@ export type Database = {
           bot_name?: string
           bot_rating?: number
           created_at?: string
+          finished_at?: string | null
           id?: string
           move_count?: number
           outcome?: string
@@ -459,6 +466,8 @@ export type Database = {
           player_color?: string
           rating_change?: number | null
           result?: string
+          server_verified?: boolean
+          started_at?: string | null
           time_control_label?: string
           user_id?: string
         }
@@ -2088,6 +2097,69 @@ export type Database = {
           content?: string
           created_at?: string
           id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      master_shop_catalog: {
+        Row: {
+          active: boolean
+          item_key: string
+          item_type: string
+          price: number
+        }
+        Insert: {
+          active?: boolean
+          item_key: string
+          item_type: string
+          price: number
+        }
+        Update: {
+          active?: boolean
+          item_key?: string
+          item_type?: string
+          price?: number
+        }
+        Relationships: []
+      }
+      mastercoin_transactions: {
+        Row: {
+          amount: number
+          balance_after: number
+          created_at: string
+          description: string
+          fingerprint: string | null
+          id: string
+          opponent_id: string | null
+          outcome: string | null
+          source: string
+          source_id: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          balance_after: number
+          created_at?: string
+          description: string
+          fingerprint?: string | null
+          id?: string
+          opponent_id?: string | null
+          outcome?: string | null
+          source: string
+          source_id: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          balance_after?: number
+          created_at?: string
+          description?: string
+          fingerprint?: string | null
+          id?: string
+          opponent_id?: string | null
+          outcome?: string | null
+          source?: string
+          source_id?: string
           user_id?: string
         }
         Relationships: []
@@ -6106,6 +6178,15 @@ export type Database = {
         Returns: undefined
       }
       log_play_minute: { Args: never; Returns: number }
+      mastercoin_reward: {
+        Args: {
+          p_mode?: string
+          p_opponent_rating: number
+          p_player_rating: number
+          p_result: string
+        }
+        Returns: number
+      }
       move_to_dlq: {
         Args: {
           dlq_name: string

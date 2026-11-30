@@ -7,6 +7,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChessBoard from "@/components/chess/ChessBoard";
+import "@/components/chess/game-layout.css";
 import { BOARD_CONTAINER_CLASS, BOARD_CONTAINER_FOCUS_CLASS } from "@/lib/board-sizing";
 import CapturedPieces from "@/components/chess/CapturedPieces";
 // LiveCoach removed per user request
@@ -1136,9 +1137,9 @@ const Play = () => {
   return (
     <div className="min-h-screen bg-background" style={{ fontFamily: "var(--font-body)" }}>
       <Navbar />
-      <main className="container mx-auto px-2 sm:px-4 pt-16 sm:pt-24 pb-24 lg:pb-16">
+      <main className="game-play-area container mx-auto px-2 sm:px-4 pb-24 lg:pb-16">
         {/* Header */}
-        <div className="text-center mb-2 sm:mb-4">
+        <div className="game-heading text-center mb-2 sm:mb-4">
           <div className="flex justify-center gap-1.5 mb-1.5 flex-wrap">
             <Badge className="bg-primary/20 text-primary border-primary/30 text-[10px] sm:text-xs">
               <Swords className="w-3 h-3 mr-1" /> Live Game
@@ -1194,9 +1195,9 @@ const Play = () => {
           )}
         </AnimatePresence>
 
-        <div className="mx-auto w-full max-w-[1440px] flex flex-col items-center gap-4 lg:gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start lg:justify-items-center">
+        <div className="game-play-grid mx-auto max-w-[1600px]">
           {/* Board column — bigger focus, controls slimmer beside it */}
-          <div className="w-full max-w-[min(96vw,560px)] lg:max-w-[min(calc(100svh-8rem),64vw,820px)] xl:max-w-[min(calc(100svh-5rem),66vw,940px)] 2xl:max-w-[min(calc(100svh-5rem),1040px)] space-y-1.5 relative">
+          <div className="game-board-column space-y-1.5 relative">
 
 
 
@@ -1370,7 +1371,7 @@ const Play = () => {
           </div>
 
           {/* Controls column */}
-          <div className="w-full lg:w-[260px] lg:sticky lg:top-20 lg:max-h-[calc(100svh-6rem)] lg:overflow-y-auto space-y-3 pr-1">
+          <div className="game-sidebar lg:sticky lg:top-4 lg:max-h-[calc(100svh-6rem)] lg:overflow-y-auto space-y-3 pr-1">
             {/* Continue course (when game was launched from Opening Trainer) */}
             {returnToOpening && (
               <Link

@@ -11,6 +11,7 @@ import ChessClock, { TIME_CONTROLS } from "@/components/ChessClock";
 import { useOnlineGame } from "@/hooks/use-online-game";
 import ChessBoard from "@/components/chess/ChessBoard";
 import { BOARD_CONTAINER_CLASS, BOARD_CONTAINER_FOCUS_CLASS } from "@/lib/board-sizing";
+import "@/components/chess/game-layout.css";
 import PromotionDialog, { type PromotionPiece } from "@/components/chess/PromotionDialog";
 import { useToast } from "@/hooks/use-toast";
 import RatingChange from "@/components/RatingChange";
@@ -1097,10 +1098,10 @@ const PlayOnline = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="px-1 sm:px-3 pt-14 sm:pt-16 pb-24 lg:pb-3">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_15rem] gap-4 lg:items-start max-w-[1800px] mx-auto">
+      <main className="game-play-area px-1 sm:px-3 pb-24 lg:pb-3">
+        <div className="game-play-grid max-w-[1800px] mx-auto">
           {/* Board + Clocks — fills the full viewport */}
-          <div className="min-w-0 flex flex-col items-center">
+          <div className="game-board-column flex flex-col items-center">
             <div className={`${BOARD_CONTAINER_CLASS} space-y-1.5`}>
             {/* Opponent info */}
             <div className="flex items-center justify-between rounded-lg border border-border/50 bg-card/80 px-3 py-2">
@@ -1268,7 +1269,7 @@ const PlayOnline = () => {
           </div>
 
           {/* Sidebar: Status, Moves, Chat, Controls */}
-          <div className="w-full space-y-3">
+          <div className="game-sidebar space-y-3">
             {/* Status */}
             <div className={`rounded-xl border p-3 text-center text-sm font-medium ${isGameOver ? "border-primary/30 bg-primary/5 text-primary" : "border-border/50 bg-card/80 text-foreground"}`}>
               {statusText}

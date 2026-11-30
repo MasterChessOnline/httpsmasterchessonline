@@ -1,3 +1,10 @@
+- [x] Replace homepage Prep Scout CTA with shop; add free original courses and downloadable PGN packs.
+- [x] Enable shop-owned boards/pieces to equip and persist; hide unsupported purchasable cosmetics.
+- [x] Harden game reward transactions, add coin history and verify concrete reward rules; checked forged price and duplicate claim rejection.
+- [x] Improve board fit and test local gameplay at desktop/mobile/landscape sizes; verified tap, drag event handling, illegal moves, mate, resignation and focus mode.
+- [ ] Enable rewards for bot gameplay: blocked until bot moves and completion are verified by a trusted server session; local PGN uploads remain non-rewardable.
+- [ ] Verify online reward payouts after real wins/draws/losses and two-player draw/premove/clock flows: needs two available authenticated players and completed eligible games; no fake games created.
+
 - [x] Implement uploaded homepage brief with existing play, signup and shop flows; verify mobile and desktop.
 - [x] Restore original homepage appearance while retaining current play, shop event, collection and account actions.
 

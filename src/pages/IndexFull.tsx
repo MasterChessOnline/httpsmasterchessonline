@@ -357,10 +357,10 @@ const Index = () => {
                         <Crown className="h-4 w-4" />{user ? "My progress" : t("home.createAccount")}
                       </Link>
                     </Button>
-                    <Link to="/prep" className="w-full sm:w-auto">
+                    <Link to="/shop" className="w-full sm:w-auto">
                       <Button variant="outline" className="h-12 w-full sm:px-8 rounded-xl border-primary/40">
-                        <Target className="h-4 w-4 mr-2" />
-                        {t("home.prep")}
+                        <Crown className="h-4 w-4 mr-2" />
+                        Master Shop · Free rewards
                       </Button>
                     </Link>
 

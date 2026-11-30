@@ -6,3 +6,6 @@
 - i18n: key pages (home hero, nav auth, endgames hub, Prep Scout) use `t()` from src/i18n with es/pt/de/fr/ru/sr; language comes from ?lang=, saved choice, then browser language, so crawlers and default visitors still get English.
 - Master Token (free whole shop after 7 consecutive UTC days with >=1h on play pages) is enforced server-side by claim_free_shop/shop_token_streak; client pings log_play_minute once per minute, capped and rate-limited, so the reward can't be faked from the browser.
 - Home routes render IndexFull.tsx; HomeConversionSections preserves current play, collection and account actions inside the original homepage, while HomeRedesign.tsx stays unused to keep presentation separate from gameplay logic.
+- Shop only sells registry-backed equippable boards/pieces; original training PGNs and guided courses share shop-learning.ts so downloads and practice use the same legal move sequences.
+- MasterCoins transactions and prices are server-authoritative with per-game idempotency and a private ledger; local bot PGNs cannot earn coins until trusted server gameplay verifies their moves.
+- Live bot and online layouts use game-layout.css and board-sizing.ts with a centered board track; coordinate labels are positioned outside the square grid so small landscape boards cannot stretch.

@@ -13,12 +13,7 @@
  *   - a generous desktop cap that grows with viewport on lg/xl/2xl screens
  */
 export const BOARD_CONTAINER_CLASS =
-  "w-full mx-auto " +
-  "max-w-[min(100vw-1rem,calc(100svh-12rem),660px)] " +
-  // Slim side panel (~17rem) → board gets the rest of the screen for focus.
-  "lg:max-w-[min(calc(100svh-6rem),calc(100vw-18rem),940px)] " +
-  "xl:max-w-[min(calc(100svh-5rem),calc(100vw-17rem),1060px)] " +
-  "2xl:max-w-[min(calc(100svh-5rem),1180px)]";
+  "w-full min-w-0 mx-auto max-w-[min(calc(100vw-1rem),max(160px,calc(100svh-12rem)),760px)]";
 
 
 

@@ -224,7 +224,9 @@ function ChessBoardImpl({
     const piece = game.get(square as Square);
     if (!piece) { e.preventDefault(); return; }
     setDragFrom(square);
-    onSquareClick(square as Square);
+    // A pointer press may already select the source. Selecting it twice
+    // toggles it off in the parent and makes the subsequent drop a no-op.
+    if (selectedSquare !== square) onSquareClick(square as Square);
     try {
       e.dataTransfer.effectAllowed = "move";
       e.dataTransfer.setData("text/plain", square);
@@ -257,9 +259,9 @@ function ChessBoardImpl({
         ))}
       </div>
 
-      <div className="flex">
+      <div className="relative flex items-start px-4 sm:px-7">
         {/* Rank labels left */}
-        <div className="flex flex-col w-4 sm:w-7 flex-shrink-0">
+        <div className="absolute left-0 top-0 bottom-0 flex flex-col w-4 sm:w-7">
           {displayRanks.map((r) => (
             <span key={`l-${r}`} className={rankLabelClass}>{r}</span>
           ))}
@@ -269,13 +271,13 @@ function ChessBoardImpl({
         {/* Board */}
         <motion.div
           animate={shakeControls}
-          className="flex-1 rounded-lg overflow-hidden shadow-card border border-border/30 relative"
+          className="flex-1 min-w-0 min-h-0 aspect-square rounded-lg overflow-hidden shadow-card border border-border/30 relative"
           role="grid"
           aria-label="Chess board"
           onContextMenu={(e) => e.preventDefault()}
         >
           {displayRanks.map((rank) => (
-            <div key={rank} className="flex" role="row">
+            <div key={rank} className="flex h-[12.5%] min-h-0" role="row">
               {displayFiles.map((file) => {
                 const square = `${file}${rank}` as Square;
                 const origRi = RANKS.indexOf(rank);
@@ -313,7 +315,7 @@ function ChessBoardImpl({
                     key={square}
                     role="gridcell"
                     aria-label={`${file}${rank}${piece ? ` ${piece.color === "w" ? "White" : "Black"} ${piece.type}` : ""}`}
-                    className={`aspect-square w-[12.5%] flex items-center justify-center select-none transition-colors duration-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-inset relative overflow-visible
+                    className={`h-full min-h-0 min-w-0 w-[12.5%] p-0 leading-none flex items-center justify-center select-none transition-colors duration-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-inset relative overflow-visible
                       ${bgClass}
                       ${isSelected ? "shadow-[inset_0_0_16px_hsl(43_80%_55%/0.3)]" : ""}
                       ${isLegal || (isPlayerTurn && !isGameOver) || (premoveMode && (piece || isLegal)) ? "cursor-pointer active:scale-95" : "cursor-default"}
@@ -625,7 +627,7 @@ function ChessBoardImpl({
         </motion.div>
 
         {/* Rank labels right */}
-        <div className="flex flex-col w-4 sm:w-7 flex-shrink-0">
+        <div className="absolute right-0 top-0 bottom-0 flex flex-col w-4 sm:w-7">
           {displayRanks.map((r) => (
             <span key={`r-${r}`} className={rankLabelClass}>{r}</span>
           ))}

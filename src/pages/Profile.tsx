@@ -36,6 +36,7 @@ import PresenceDot from "@/components/profile/PresenceDot";
 import MainOpeningChip from "@/components/profile/MainOpeningChip";
 import FollowStats from "@/components/profile/FollowStats";
 import DiscoverPlayers from "@/components/profile/DiscoverPlayers";
+import MasterCoinHistory from "@/components/profile/MasterCoinHistory";
 
 interface ProfileData {
   id: string;
@@ -546,6 +547,7 @@ const Profile = () => {
           </div>
 
           {/* Official recognitions (coach, special awards) */}
+          {isOwnProfile && <MasterCoinHistory userId={profileData.user_id} />}
           {profileData.user_id && <AwardsPanel userId={profileData.user_id} />}
 
           {/* Achievement Badges */}

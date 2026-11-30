@@ -139,7 +139,7 @@ export default function MatchResultModal({ open, data, onClose, onRematch, onRev
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-amber-200">
                     <Coins className="h-5 w-5" />
-                    <span className="text-sm font-semibold uppercase tracking-wider">Coins earned</span>
+                    <span className="text-sm font-semibold uppercase tracking-wider">MasterCoins earned</span>
                   </div>
                   <motion.span
                     initial={{ scale: 0.5 }}
@@ -159,7 +159,7 @@ export default function MatchResultModal({ open, data, onClose, onRematch, onRev
                 ) : null}
                 {typeof data.newBalance === "number" && (
                   <div className="mt-1 text-xs text-zinc-400">
-                    New balance: <span className="font-semibold text-amber-200">{data.newBalance.toLocaleString()}</span> coins
+                    New balance: <span className="font-semibold text-amber-200">{data.newBalance.toLocaleString()}</span> MC
                   </div>
                 )}
               </motion.div>

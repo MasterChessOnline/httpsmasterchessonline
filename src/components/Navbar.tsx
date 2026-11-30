@@ -63,7 +63,7 @@ const NAV_SECTIONS: NavSection[] = [
     accent: "271 91% 65%",
     accentRgb: "168,85,247",
     items: [
-      { label: "Prep Scout · New", href: "/prep", icon: Search, desc: "Research players & opening repertoires", highlight: true },
+      { label: "Master Shop · Free rewards", href: "/shop", icon: Crown, desc: "Cosmetics, free courses & PGN library", highlight: true },
       { label: "AI Coach", href: "/coach", icon: Brain, desc: "Ask anything, review games" },
       { label: "Openings", href: "/openings", icon: BookOpen, desc: "Explore & drill openings" },
       { label: "Opening Guides", href: "/opening-guides", icon: FileText, desc: "960 guides: traps, plans, answers" },

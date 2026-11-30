@@ -25,7 +25,8 @@ export default function DailyEndgameRibbon() {
 
   const onEndgamePage = location.pathname.startsWith("/endgames");
   const inGame = typeof document !== "undefined" && document.body.dataset.gameActive === "true";
-  if (hidden || onEndgamePage || inGame) return null;
+  const onPlayPage = location.pathname === "/play" || location.pathname.startsWith("/play/") || location.pathname === "/play-guest";
+  if (hidden || onEndgamePage || inGame || onPlayPage) return null;
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-40 lg:top-16">
