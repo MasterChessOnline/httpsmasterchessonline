@@ -1,4 +1,5 @@
 import { Toaster } from "@/components/ui/toaster";
+import PlayTimeTracker from "@/components/shop/PlayTimeTracker";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -715,6 +716,7 @@ const App = () => {
             <div className="pb-16 md:pb-0">
               <AnimatedRoutes />
             </div>
+            <PlayTimeTracker />
             <AppChrome />
             <AppMobileNav />
             <RootDeferredOverlays />

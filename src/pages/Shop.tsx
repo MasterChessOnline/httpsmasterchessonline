@@ -12,6 +12,7 @@ import { toast } from "@/hooks/use-toast";
 import { getShopPreview } from "@/lib/shop-previews";
 import BoardSwatch from "@/components/previews/BoardSwatch";
 import PieceSetPreview from "@/components/previews/PieceSetPreview";
+import MasterTokenCard from "@/components/shop/MasterTokenCard";
 import CreateAccountBanner from "@/components/CreateAccountBanner";
 
 export default function Shop() {
@@ -92,6 +93,8 @@ export default function Shop() {
           headline="Create free account to get 500 coins"
           className="mb-6"
         />
+
+        <MasterTokenCard onClaimed={() => user && getInventory(user.id).then((arr) => setOwned(new Set(arr)))} />
 
         {/* Categories */}
         <div className="mb-6 -mx-4 px-4 overflow-x-auto">

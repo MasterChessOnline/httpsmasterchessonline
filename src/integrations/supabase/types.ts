@@ -3581,6 +3581,45 @@ export type Database = {
         }
         Relationships: []
       }
+      shop_token_claims: {
+        Row: {
+          claimed_at: string
+          items_granted: number
+          user_id: string
+        }
+        Insert: {
+          claimed_at?: string
+          items_granted?: number
+          user_id: string
+        }
+        Update: {
+          claimed_at?: string
+          items_granted?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      shop_token_days: {
+        Row: {
+          day: string
+          last_ping: string
+          seconds: number
+          user_id: string
+        }
+        Insert: {
+          day: string
+          last_ping?: string
+          seconds?: number
+          user_id: string
+        }
+        Update: {
+          day?: string
+          last_ping?: string
+          seconds?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       site_config: {
         Row: {
           key: string
@@ -5696,6 +5735,7 @@ export type Database = {
       claim_daily_mission: { Args: { p_key: string }; Returns: Json }
       claim_daily_reward: { Args: never; Returns: Json }
       claim_daily_spin: { Args: never; Returns: Json }
+      claim_free_shop: { Args: { p_items: Json }; Returns: Json }
       claim_queue_opponent: {
         Args: { p_time_control_label: string }
         Returns: Json
@@ -6065,6 +6105,7 @@ export type Database = {
         Args: { _code: string; _referrer?: string; _ua?: string }
         Returns: undefined
       }
+      log_play_minute: { Args: never; Returns: number }
       move_to_dlq: {
         Args: {
           dlq_name: string
@@ -6140,6 +6181,7 @@ export type Database = {
       }
       server_now: { Args: never; Returns: string }
       settle_bets_for_game: { Args: { p_game_id: string }; Returns: Json }
+      shop_token_streak: { Args: { p_user: string }; Returns: number }
       slugify: { Args: { txt: string }; Returns: string }
       spin_wheel_legendary: { Args: never; Returns: Json }
       spin_wheel_paid: { Args: never; Returns: Json }
