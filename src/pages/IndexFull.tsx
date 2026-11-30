@@ -295,7 +295,6 @@ const Index = () => {
 
 
       <main>
-        <div className="conversion-home"><RoyalTakeoverSection /></div>
         {/* ── FIRST SCREEN — the cinematic MasterChess title over the board
               backdrop. This is the site's identity shot, so it stays; what was
               removed is the *duplication* under it (second headline, second CTA
@@ -400,6 +399,8 @@ const Index = () => {
           </div>
 
         </div>
+
+        <div className="conversion-home"><RoyalTakeoverSection /></div>
 
         {/* ── INSTANT PLAY: a real board right under the CTA, so a curious
               visitor can start without an account. Members skip it — they get
