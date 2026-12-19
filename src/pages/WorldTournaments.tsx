@@ -26,7 +26,7 @@ interface ApiResp {
   error?: string;
 }
 
-const ENDPOINT = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/world-tournaments`;
+const ENDPOINT = `${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/world-tournaments`;
 const CACHE_KEY = "world-tournaments-cache-v1";
 const CACHE_TTL_MS = 1000 * 60 * 60 * 6; // 6h
 

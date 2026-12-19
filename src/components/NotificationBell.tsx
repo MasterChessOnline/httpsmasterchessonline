@@ -1,7 +1,7 @@
 // In-app notification inbox in the navbar: unread counter, live updates
 // and one-tap mark-as-read. Used for awards, coach recognition, etc.
 import { useEffect, useState, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Bell, GraduationCap, Award, Info } from "lucide-react";

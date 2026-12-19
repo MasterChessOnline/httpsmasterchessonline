@@ -2,7 +2,7 @@
 // first chest, do first spin. Persisted in localStorage; auto-hides when
 // all three are done. Designed for Dashboard placement.
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Circle, Swords, Gift, Sparkles, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";

@@ -3,7 +3,7 @@ import { useGameMode } from "@/hooks/use-game-mode";
 import BotAvatar from "@/components/BotAvatar";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Chess, Square } from "chess.js";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChessBoard from "@/components/chess/ChessBoard";
@@ -107,7 +107,7 @@ const Play = () => {
   const [botMoveQuality, setBotMoveQuality] = useState<Array<{ cp: number; quality: ReturnType<typeof classifyCpLoss> }>>([]);
 
   const [timeControlIdx, setTimeControlIdx] = useState(6);
-  const timeControl = TIME_CONTROLS[timeControlIdx];
+  const timeControl = TIME_CONTROLS[timeControlIdx]!;
   const unlimited = timeControl.seconds === 0;
   const [whiteTime, setWhiteTime] = useState(timeControl.seconds);
   const [blackTime, setBlackTime] = useState(timeControl.seconds);
@@ -179,7 +179,7 @@ const Play = () => {
     const posKey = getPositionKey();
     const count = positionHistory.current.filter(p => p === posKey).length;
     if (count >= 3) return { isDraw: true, reason: "by threefold repetition" };
-    const halfMoves = parseInt(game.fen().split(" ")[4]);
+    const halfMoves = parseInt(game.fen().split(" ")[4]!);
     if (halfMoves >= 100) return { isDraw: true, reason: "by 50-move rule" };
     if (game.isInsufficientMaterial()) return { isDraw: true, reason: "by insufficient material" };
     if (game.isStalemate()) return { isDraw: true, reason: "by stalemate" };
@@ -347,7 +347,7 @@ const Play = () => {
   const isPromotionMove = (from: Square, to: Square): boolean => {
     const piece = game.get(from);
     if (!piece || piece.type !== "p") return false;
-    const toRank = parseInt(to[1]);
+    const toRank = parseInt(to[1]!);
     return (piece.color === "w" && toRank === 8) || (piece.color === "b" && toRank === 1);
   };
 
@@ -577,8 +577,8 @@ const Play = () => {
     setBotMoveQuality([]);
     ratingAppliedRef.current = false;
     positionHistory.current = [];
-    setWhiteTime(TIME_CONTROLS[timeControlIdx].seconds);
-    setBlackTime(TIME_CONTROLS[timeControlIdx].seconds);
+    setWhiteTime(TIME_CONTROLS[timeControlIdx]!.seconds);
+    setBlackTime(TIME_CONTROLS[timeControlIdx]!.seconds);
   };
 
   // `/play?bot=<id>` → start that bot immediately (used by bot profiles and by
@@ -645,8 +645,8 @@ const Play = () => {
 
   const changeTimeControl = (idx: number) => {
     setTimeControlIdx(idx);
-    setWhiteTime(TIME_CONTROLS[idx].seconds);
-    setBlackTime(TIME_CONTROLS[idx].seconds);
+    setWhiteTime(TIME_CONTROLS[idx]!.seconds);
+    setBlackTime(TIME_CONTROLS[idx]!.seconds);
   };
 
   const changeDifficulty = (d: Difficulty) => {
@@ -1024,7 +1024,7 @@ const Play = () => {
   // ===================== MATCHUP SCREEN =====================
   if (gamePhase === "matchup") {
     const playerName = profile?.display_name || profile?.username || "You";
-    const playerInitial = (playerName && playerName.length > 0 ? playerName[0] : "P").toUpperCase();
+    const playerInitial = (playerName && playerName.length > 0 ? playerName[0]! : "P").toUpperCase();
     const playerRating = (profile as any)?.bot_rating || 1200;
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center" style={{ fontFamily: "var(--font-body)" }}>
@@ -1264,7 +1264,7 @@ const Play = () => {
                 className={BOARD_CONTAINER_CLASS}
                 overlay={
                   <>
-                    {!gameOverInfo && <GameStatusOverlay kind={statusKind} subtitle={statusSubtitle} />}
+                    {!gameOverInfo && <GameStatusOverlay kind={statusKind} {...(statusSubtitle !== undefined ? { subtitle: statusSubtitle } : {})} />}
                     {gameOverInfo && (
                       <GameOverOverlay
                         type={gameOverInfo.type}

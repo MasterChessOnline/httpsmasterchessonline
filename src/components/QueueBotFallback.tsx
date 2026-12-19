@@ -5,7 +5,7 @@
 // bot. Nothing is faked: the card says it is a bot, and it says the queue is
 // left when they start it. Behind the `bot_fallback` feature flag.
 import { useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Bot, ChevronRight } from "lucide-react";
 import { useFeatureFlag } from "@/lib/flags";

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AI_LEVELS, type Difficulty } from "@/lib/chess-ai";
 import { TIME_CONTROLS } from "@/components/ChessClock";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import BotAvatar from "@/components/BotAvatar";
 import { BOT_PROFILES, type BotProfile } from "@/lib/bots/profiles";
 

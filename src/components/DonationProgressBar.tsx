@@ -1,6 +1,6 @@
 // Compact public progress bar for the donation goal.
 // Two variants: 'card' (homepage) and 'inline' (footer).
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Heart } from "lucide-react";
 import { useDonationProgress } from "@/hooks/use-donation-progress";
 

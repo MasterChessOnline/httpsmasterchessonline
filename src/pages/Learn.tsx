@@ -1,6 +1,6 @@
 import Seo from "@/components/Seo";
 import { useState, useCallback, useMemo } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Chess } from "chess.js";
 import Navbar from "@/components/Navbar";
@@ -63,13 +63,13 @@ function buildPracticeLineVariation(lesson: Lesson): LessonVariation | null {
 
     const findNext = () => {
       for (let i = 0; i < practice.autoResponses.length; i++) {
-        const san = practice.autoResponses[i];
+        const san = practice.autoResponses[i]!;
         if (!usedResponse.has(i) && tryMove(san)) {
           return { type: "response" as const, idx: i, san, explanation: `${san} — keeps the main line going.` };
         }
       }
       for (let i = 0; i < practice.moves.length; i++) {
-        const move = practice.moves[i];
+        const move = practice.moves[i]!;
         if (!usedPlayer.has(i) && tryMove(move.move)) {
           return { type: "player" as const, idx: i, san: move.move, explanation: move.explanation || `${move.move} — main course move.` };
         }
@@ -98,7 +98,7 @@ function buildPracticeLineVariation(lesson: Lesson): LessonVariation | null {
 
   return {
     name: lesson.title,
-    startFen: best.startFen,
+    ...(best.startFen !== undefined ? { startFen: best.startFen } : {}),
     moves: best.moves,
   };
 }
@@ -492,7 +492,7 @@ function CourseDetail({ course, onBack, onSelectLesson, isCompleted, isBookmarke
   const isMasterclass = course.tier === "masterclass";
 
   const getLessonStatus = (idx: number) => {
-    const completed = isCompleted(course.lessons[idx].id);
+    const completed = isCompleted(course.lessons[idx]!.id);
     // All courses now use browse-anywhere card grid (no sequential locks)
     return { completed, premiumLocked: false, sequentialLocked: false, locked: false };
   };
@@ -708,7 +708,7 @@ function LessonView({ course, lessonIdx, onBack, onNext, onPrev, isCompleted: is
 }) {
   
   const [showVideo, setShowVideo] = useState(false);
-  const lesson = course.lessons[lessonIdx];
+  const lesson = course.lessons[lessonIdx]!;
   const totalLessons = course.lessons.length;
   const completed = isCompletedFn(lesson.id);
   const bookmarked = isBookmarkedFn(lesson.id);
@@ -725,14 +725,14 @@ function LessonView({ course, lessonIdx, onBack, onNext, onPrev, isCompleted: is
         explanation: `${san} — main course move.`,
       }));
       // startFen undefined → board opens from move 0 every time.
-      return [{ name: lesson.title, startFen: undefined, moves }];
+      return [{ name: lesson.title, moves }];
     }
     // 2. PracticeLine reconstructed
     const practiceVariation = buildPracticeLineVariation(lesson);
     if (practiceVariation?.moves.length) return [practiceVariation];
     // 3. Explicit lesson variations
     if (lessonData?.variations && lessonData.variations.length > 0) return lessonData.variations;
-    if (lessonData?.moves?.length) return [{ name: "", startFen: lessonData.startFen, moves: lessonData.moves }];
+    if (lessonData?.moves?.length) return [{ name: "", ...(lessonData.startFen !== undefined ? { startFen: lessonData.startFen } : {}), moves: lessonData.moves }];
     // 4. Static FEN fallback (non-MasterKurs only)
     if (!isMasterclass && lesson.fen) return [{ name: "Position", startFen: lesson.fen, moves: [] }];
     return [{ name: "Starting position", moves: [] }];
@@ -776,11 +776,11 @@ function LessonView({ course, lessonIdx, onBack, onNext, onPrev, isCompleted: is
       </div>
 
       {/* Video lesson (auto-playing board) */}
-      {variations[0]?.moves?.length > 0 && (
+      {(variations[0]?.moves?.length ?? 0) > 0 && (
         <div className="mb-6">
           <AutoBoardPlayer
-            startFen={variations[0].startFen}
-            moves={variations[0].moves}
+            startFen={variations[0]!.startFen}
+            moves={variations[0]!.moves}
             orientation={["masterkurs-najdorf", "masterkurs-caro-kann", "masterkurs-kid", "masterkurs-kalashnikov"].includes(course.id) ? "black" : "white"}
             onTryIt={() => document.getElementById("exercise-section")?.scrollIntoView({ behavior: "smooth" })}
           />
@@ -826,7 +826,7 @@ function LessonView({ course, lessonIdx, onBack, onNext, onPrev, isCompleted: is
             <h3 className="font-display text-base font-semibold text-foreground mb-3 flex items-center gap-2">
               <Target className="w-4 h-4 text-primary" /> Interactive Exercise
             </h3>
-            <VariationsExercise variations={variations} fallbackFen={isMasterclass ? undefined : lesson.fen} orientation={orientation} courseId={course.id} courseTitle={course.title} />
+            <VariationsExercise variations={variations} {...(!isMasterclass && lesson.fen !== undefined ? { fallbackFen: lesson.fen } : {})} orientation={orientation} courseId={course.id} courseTitle={course.title} />
           </div>
         );
       })()}

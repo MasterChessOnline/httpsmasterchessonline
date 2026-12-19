@@ -2,7 +2,7 @@
 // Public on purpose: a shared link to a live game is a page a guest can land on
 // with zero friction, which is exactly what we want from social traffic.
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "@/lib/router-compat";
 import { Eye, Loader2, Timer, ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";

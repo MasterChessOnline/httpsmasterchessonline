@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Stack is TanStack Start (file routes in src/routes, Tailwind v4 in src/styles.css); every page route is `ssr: false` with a lazy page from src/pages and global chrome sits in `<ClientOnly>`, because pages read browser storage during render. Routing calls go through src/lib/router-compat.
+- Backend logic lives in Lovable Cloud edge functions; only functions with no fixed URL, schedule or outside caller move to `src/lib/*.functions.ts` server functions, so scheduled jobs and webhooks never break.
 - Navbar keeps account tools in a desktop popover or compact navigation drawer and shares the same top authentication controls at every screen size; this avoids duplicating account behavior and header crowding.
 - Prep Scout uses a bounded public read-only edge endpoint for external player records; official and online identities stay separate to avoid false identity matches.
 - Preparation statistics and local PGN validation use chess.js and completed games only, with no engine calls; imported files remain on-device for privacy and fair play.- Opening×intent matrix pages: only `listIndexedMatrixPaths()` (top 20 openings × 5 core intents) are indexable and in the sitemap; the rest render with noindex, to avoid thin-content penalties.

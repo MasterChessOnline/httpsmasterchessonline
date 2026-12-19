@@ -31,7 +31,7 @@ const LEVEL_TITLES: Record<number, string> = {
 function getTitleForLevel(level: number): string {
   const keys = Object.keys(LEVEL_TITLES).map(Number).sort((a, b) => b - a);
   for (const k of keys) {
-    if (level >= k) return LEVEL_TITLES[k];
+    if (level >= k) return LEVEL_TITLES[k]!;
   }
   return "Beginner";
 }
@@ -121,5 +121,5 @@ export function getDailyMissions(): DailyMission[] {
       { id: "analyze1", title: "Analyze a Game", description: "Use the analysis board", icon: "🔍", target: 1, xpReward: 25, type: "analysis" },
     ],
   ];
-  return sets[dayOfYear % sets.length];
+  return sets[dayOfYear % sets.length]!;
 }

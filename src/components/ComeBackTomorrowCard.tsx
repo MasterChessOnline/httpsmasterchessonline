@@ -7,7 +7,7 @@
 //   3. Opponent alerts — a ping when a real player is actually waiting.
 // Everything here is real data. No fake counts, no fake players.
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Bell, BellRing, Check, Clock, Flame, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";

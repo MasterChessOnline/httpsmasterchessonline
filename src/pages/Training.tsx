@@ -1,6 +1,6 @@
 import Seo from "@/components/Seo";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Chess, Square } from "chess.js";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -206,11 +206,11 @@ const Training = () => {
       const isWhite = g.white_player_id === user.id;
       const candidates = fens.filter((f) => f.moveNumber >= 8 && f.moveNumber <= 25 && (isWhite ? f.side === "w" : f.side === "b"));
       if (candidates.length === 0) continue;
-      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      const pick = candidates[Math.floor(Math.random() * candidates.length)]!;
       const c = new Chess(pick.fen);
       const moves = c.moves({ verbose: true });
       if (moves.length === 0) continue;
-      const choice = moves.find(m => m.san.includes("+")) || moves.find(m => m.captured) || moves[0];
+      const choice = moves.find(m => m.san.includes("+")) || moves.find(m => m.captured) || moves[0]!;
       built.push({
         id: `p-${g.id}-${pick.moveNumber}`,
         mode: targetMode,
@@ -235,7 +235,7 @@ const Training = () => {
     const fresh = pool.filter((p) => !seenIds.has(p.id));
     const choices = fresh.length > 0 ? fresh : pool; // wrap around if exhausted
     if (choices.length === 0) return null;
-    return choices[Math.floor(Math.random() * choices.length)];
+    return choices[Math.floor(Math.random() * choices.length)]!;
   }
 
   async function buildPool(): Promise<TrainingPosition[]> {
@@ -315,7 +315,7 @@ const Training = () => {
       if (legalMoves.includes(square)) {
         const piece = chess.get(selectedSquare);
         const promotion = piece?.type === "p" && (square[1] === "8" || square[1] === "1") ? "q" : undefined;
-        const move = chess.move({ from: selectedSquare, to: square, promotion });
+        const move = chess.move({ from: selectedSquare, to: square, ...(promotion !== undefined ? { promotion } : {}) });
         if (move) {
           const uci = selectedSquare + square + (promotion || "");
           processUserMove(uci);

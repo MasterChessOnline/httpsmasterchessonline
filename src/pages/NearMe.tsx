@@ -4,7 +4,7 @@ import { MapPin, Star, ExternalLink, Loader2, Crown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import ChessVenueMap, { Venue } from "@/components/ChessVenueMap";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 type Place = Venue & { address: string; rating?: number; userRatingCount?: number; mapsUri?: string };
 

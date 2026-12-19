@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import DailyMissions from "@/components/DailyMissions";
 import StreakRewardsCard from "@/components/StreakRewardsCard";
 import { useAuth } from "@/contexts/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useDailyStreak } from "@/hooks/use-daily-streak";
 
 const Missions = () => {

@@ -4,7 +4,7 @@
 // player is visible and one tap starts the game.
 // No fake seeks, no bots — only rows real users created.
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { Swords, Timer, Loader2, Plus, Trash2, Eye, Users } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -106,7 +106,7 @@ export default function Lobby() {
 
   const createSeek = async () => {
     if (!user) { navigate(`/signup?redirect=${encodeURIComponent("/lobby")}`); return; }
-    const tc = TIME_CONTROLS.find((t) => t.label === tcLabel) || TIME_CONTROLS[5];
+    const tc = TIME_CONTROLS.find((t) => t.label === tcLabel) || TIME_CONTROLS[5]!;
     setCreating(true);
     const { error } = await (supabase as any).from("open_challenges").insert({
       creator_id: user.id,

@@ -1,3 +1,4 @@
+import { youtubeLiveCheck } from "@/lib/youtubeLiveCheck.functions";
 import Seo from "@/components/Seo";
 import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
@@ -62,8 +63,8 @@ export default function StreamHub() {
   useEffect(() => {
     const checkLive = async () => {
       try {
-        const { data, error } = await supabase.functions.invoke("youtube-live-check");
-        if (data && !error) {
+        const data = await youtubeLiveCheck();
+        {
           setIsLive(data.isLive);
           if (data.videoId) setLiveVideoId(data.videoId);
           if (data.viewerCount) setViewerCount(data.viewerCount);
@@ -91,7 +92,7 @@ export default function StreamHub() {
     setVotedPoll(true);
   };
 
-  const latestVideoId = recentVideos.length > 0 ? recentVideos[0].id : null;
+  const latestVideoId = recentVideos.length > 0 ? recentVideos[0]!.id : null;
   const embedUrl = isLive && liveVideoId
     ? `https://www.youtube.com/embed/${liveVideoId}?autoplay=1&mute=0`
     : latestVideoId

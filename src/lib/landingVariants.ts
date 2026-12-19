@@ -69,7 +69,7 @@ export function getLandingVariant(): LandingVariant {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (isKey(stored)) return LANDING_VARIANTS[stored];
     // Even split across the three copy directions.
-    key = (["a", "b", "c"] as LandingVariantKey[])[Math.floor(Math.random() * 3)];
+    key = (["a", "b", "c"] as LandingVariantKey[])[Math.floor(Math.random() * 3)]!;
     localStorage.setItem(STORAGE_KEY, key);
   } catch {
     /* private mode — fall back to variant A */

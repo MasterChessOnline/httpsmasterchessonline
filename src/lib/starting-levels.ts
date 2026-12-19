@@ -69,5 +69,5 @@ export const STARTING_LEVELS: StartingLevel[] = [
 export const DEFAULT_STARTING_LEVEL_KEY: StartingLevel["key"] = "intermediate";
 
 export function getStartingLevel(key: string): StartingLevel {
-  return STARTING_LEVELS.find((l) => l.key === key) ?? STARTING_LEVELS[1];
+  return STARTING_LEVELS.find((l) => l.key === key) ?? STARTING_LEVELS[1]!;
 }

@@ -2,7 +2,7 @@
 // Pulls: GSC (clicks/impressions/queries/pages), site-wide totals from Supabase
 // (users, games, openings indexed), and exposes "Re-ping IndexNow" button.
 import { useEffect, useState, useCallback } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import Navbar from "@/components/Navbar";

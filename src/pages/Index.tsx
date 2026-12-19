@@ -6,7 +6,7 @@ import HomeProofRow from "@/components/HomeProofRow";
 import LiveActivityBar from "@/components/LiveActivityBar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Crown, Play, Swords, Flame, GraduationCap, Users, Zap, ArrowRight } from "lucide-react";
 
 const quickLinks = [

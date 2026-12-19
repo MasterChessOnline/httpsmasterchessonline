@@ -1,7 +1,7 @@
 // Replaces dead "no live games" states with 3 actionable CTAs.
 // Goal: convert wait-time / empty-room frustration into useful next steps.
 // No fake players, no ghost activity — just real actions the user can take.
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Swords, Share2, Target, Copy, Check, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";

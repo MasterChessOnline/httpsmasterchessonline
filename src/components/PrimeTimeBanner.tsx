@@ -4,7 +4,7 @@
 // The only "social proof" here is real: the number of signed-in players who
 // pressed "I'll play tonight" today. No fake players, no fake counts.
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Clock, Swords, Check, Bell } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";

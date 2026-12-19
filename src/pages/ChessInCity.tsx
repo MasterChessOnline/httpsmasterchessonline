@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { MapPin, Star, ExternalLink, ArrowLeft, Crown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";

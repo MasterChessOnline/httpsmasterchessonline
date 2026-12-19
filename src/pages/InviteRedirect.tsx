@@ -2,7 +2,7 @@
 // the visitor to the tournaments page. The code is read on register and
 // credits the inviter (+50 Master Coins).
 import { useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "@/lib/router-compat";
 
 export default function InviteRedirect() {
   const { code } = useParams<{ code: string }>();

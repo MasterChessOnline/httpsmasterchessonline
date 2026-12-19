@@ -79,7 +79,7 @@ export default function GameEndOverlay({
     return Array.from({ length: 80 }).map((_, i) => ({
       delay: Math.random() * 0.4,
       x: (Math.random() - 0.5) * 900,
-      color: colors[i % colors.length],
+      color: colors[i % colors.length]!,
     }));
   }, []);
 

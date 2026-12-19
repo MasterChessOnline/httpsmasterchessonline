@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Clock, TrendingUp } from "lucide-react";
 import Navbar from "@/components/Navbar";

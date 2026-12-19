@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Crown, Swords, Award, Sparkles, Share2, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 

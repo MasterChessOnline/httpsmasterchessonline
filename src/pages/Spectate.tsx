@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import { Eye, Clock, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import DynamicBackground from "@/components/DynamicBackground";
 import EmptyLobbyActions from "@/components/EmptyLobbyActions";
 

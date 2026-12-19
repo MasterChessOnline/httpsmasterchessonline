@@ -1,7 +1,7 @@
 // One consistent "Create free account" block for every page a guest can reach.
 // Kept intentionally boring and repeatable: same words, same button, everywhere —
 // that repetition is what actually converts drive-by ad traffic.
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { UserPlus, Trophy, Timer, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 

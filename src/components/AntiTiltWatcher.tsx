@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useAntiTilt, dismissTiltWarning } from "@/hooks/use-anti-tilt";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, Coffee, Brain, X } from "lucide-react";

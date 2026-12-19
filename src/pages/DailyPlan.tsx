@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Flame, CheckCircle2, Circle, Swords, Eye, BookOpen, Target, Sparkles, Trophy, ChevronRight } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";

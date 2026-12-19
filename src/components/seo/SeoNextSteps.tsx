@@ -5,7 +5,7 @@
  * don't offer it they leave. This gives three: keep learning, play right now,
  * and keep the progress by creating a free account.
  */
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Swords, UserPlus } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 

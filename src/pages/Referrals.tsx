@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import ShareBar from "@/components/ShareBar";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import {
   Users, Gift, Copy, Check, Crown, Sparkles, MousePointerClick,
@@ -168,7 +168,7 @@ const Referrals = () => {
                 </div>
               </div>
 
-              <ShareBar url={link} title={message.split("\n")[0]} />
+              <ShareBar url={link} title={message.split("\n")[0]!} />
             </motion.div>
           </>
         ) : (

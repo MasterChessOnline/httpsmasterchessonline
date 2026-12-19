@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "@/lib/router-compat";
 import { Chess, Square } from "chess.js";
 import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";

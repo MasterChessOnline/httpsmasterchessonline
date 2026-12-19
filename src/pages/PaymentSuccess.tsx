@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Heart, Loader2, Crown, ArrowRight } from "lucide-react";

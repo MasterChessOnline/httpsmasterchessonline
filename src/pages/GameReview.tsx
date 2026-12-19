@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { SkipBack, SkipForward, ChevronLeft, ChevronRight, Upload, Eye, Loader2 } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import EvalReviewPanel from "@/components/chess/EvalReviewPanel";

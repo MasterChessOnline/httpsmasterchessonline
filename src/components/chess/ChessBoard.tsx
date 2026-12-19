@@ -16,10 +16,10 @@ function getSlideOffset(
   to: string,
   flipped: boolean
 ): { x: string; y: string } {
-  const fromFile = FILES.indexOf(from[0]);
-  const fromRank = RANKS.indexOf(parseInt(from[1]));
-  const toFile = FILES.indexOf(to[0]);
-  const toRank = RANKS.indexOf(parseInt(to[1]));
+  const fromFile = FILES.indexOf(from[0] ?? "");
+  const fromRank = RANKS.indexOf(parseInt(from[1] ?? ""));
+  const toFile = FILES.indexOf(to[0] ?? "");
+  const toRank = RANKS.indexOf(parseInt(to[1] ?? ""));
 
   let dx = fromFile - toFile;
   let dy = fromRank - toRank;
@@ -53,7 +53,7 @@ interface ChessBoardProps {
 function findKingSquare(board: ReturnType<Chess["board"]>, color: "w" | "b"): string | null {
   for (let r = 0; r < 8; r++) {
     for (let f = 0; f < 8; f++) {
-      const sq = board[r][f];
+      const sq = board[r]![f];
       if (sq && sq.type === "k" && sq.color === color) {
         return `${FILES[f]}${RANKS[r]}`;
       }
@@ -173,8 +173,8 @@ function ChessBoardImpl({
 
   // Convert square name (e.g. "e4") to centroid coords in the SVG viewBox (0–800)
   const squareToXY = (sq: string): { x: number; y: number } => {
-    const f = displayFiles.indexOf(sq[0]);
-    const r = displayRanks.indexOf(parseInt(sq[1]));
+    const f = displayFiles.indexOf(sq[0] ?? "");
+    const r = displayRanks.indexOf(parseInt(sq[1] ?? ""));
     return { x: f * 100 + 50, y: r * 100 + 50 };
   };
 
@@ -283,7 +283,7 @@ function ChessBoardImpl({
                 const origRi = RANKS.indexOf(rank);
                 const origFi = FILES.indexOf(file);
                 const isLight = (origRi + origFi) % 2 === 0;
-                const piece = board[origRi][origFi];
+                const piece = board[origRi]?.[origFi];
                 const isSelected = selectedSquare === square;
                 const isLegal = legalMoves.includes(square);
                 const isLastMv = lastMove && (lastMove.from === square || lastMove.to === square);
@@ -411,11 +411,9 @@ function ChessBoardImpl({
                             ? { type: "tween", duration: 0.18, ease: [0.4, 0, 0.2, 1] }
                             : { type: "tween", duration: 0.08, ease: "easeOut" }
                         }
-                        whileHover={
-                          isPlayerTurn && !isGameOver
-                            ? { scale: 1.12, y: -2, transition: { duration: 0.12, ease: "easeOut" } }
-                            : undefined
-                        }
+                        {...(isPlayerTurn && !isGameOver
+                          ? { whileHover: { scale: 1.12, y: -2, transition: { duration: 0.12, ease: "easeOut" } } }
+                          : {})}
                         draggable={!isGameOver && allowDrag}
                         onDragStart={(e) => handlePieceDragStart(e as unknown as React.DragEvent, square)}
                         onDragEnd={handlePieceDragEnd}
@@ -459,8 +457,8 @@ function ChessBoardImpl({
                               // square never shows a broken-image icon.
                               const img = e.currentTarget;
                               const parent = img.parentElement;
-                              if (!parent || parent.dataset.fallback === "1") return;
-                              parent.dataset.fallback = "1";
+                              if (!parent || parent.dataset["fallback"] === "1") return;
+                              parent.dataset["fallback"] = "1";
                               img.style.display = "none";
                               const span = document.createElement("span");
                               span.textContent = pd.symbol;

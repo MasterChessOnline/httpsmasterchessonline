@@ -2,9 +2,9 @@
 // Add it to your env (e.g. "G-XXXXXXXXXX") and the GA4 tag loads sitewide.
 // Includes SPA pageview tracking on every route change.
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 
-const GA_ID = import.meta.env.VITE_GA4_ID as string | undefined;
+const GA_ID = import.meta.env["VITE_GA4_ID"] as string | undefined;
 
 declare global {
   interface Window {

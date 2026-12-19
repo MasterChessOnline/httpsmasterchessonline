@@ -73,7 +73,7 @@ function getPositionBonus(piece: string, index: number, isWhite: boolean): numbe
   const table = POSITION_TABLES[piece];
   if (!table) return 0;
   const i = isWhite ? index : 63 - index;
-  return table[i];
+  return table[i]!;
 }
 
 // Fast incremental evaluation without mobility (used in search)
@@ -88,7 +88,7 @@ function evaluateMaterial(game: Chess): number {
 
   for (let r = 0; r < 8; r++) {
     for (let c = 0; c < 8; c++) {
-      const piece = board[r][c];
+      const piece = board[r]![c];
       if (!piece) continue;
       const value = PIECE_VALUES[piece.type] || 0;
       const posBonus = getPositionBonus(piece.type, r * 8 + c, piece.color === "w");
@@ -238,7 +238,7 @@ export function getAIMove(game: Chess, difficulty: Difficulty): string | null {
     const moves = game.moves();
     if (!moves || moves.length === 0) return null;
 
-    const level = AI_LEVELS.find((l) => l.value === difficulty) ?? AI_LEVELS[0];
+    const level = AI_LEVELS.find((l) => l.value === difficulty) ?? AI_LEVELS[0]!;
 
   // Random mistake chance
   if (Math.random() < level.mistakeChance) {
@@ -253,9 +253,9 @@ export function getAIMove(game: Chess, difficulty: Difficulty): string | null {
       evaluated.sort((a, b) => isWhite ? b.score - a.score : a.score - b.score);
       const mid = Math.floor(evaluated.length / 2);
       const range = Math.max(1, Math.floor(evaluated.length / 4));
-      return evaluated[mid + Math.floor(Math.random() * range) - Math.floor(range / 2)]?.move ?? moves[0];
+      return evaluated[mid + Math.floor(Math.random() * range) - Math.floor(range / 2)]?.move ?? moves[0]!;
     }
-    return moves[Math.floor(Math.random() * moves.length)];
+    return moves[Math.floor(Math.random() * moves.length)]!;
   }
 
   const depth = level.depth;
@@ -264,7 +264,7 @@ export function getAIMove(game: Chess, difficulty: Difficulty): string | null {
   // Use move ordering at root level too
   const orderedMoves = orderMoves(game, moves);
 
-  let bestMove = orderedMoves[0];
+  let bestMove = orderedMoves[0]!;
   let bestEval = isWhite ? -Infinity : Infinity;
 
   for (const move of orderedMoves) {
@@ -283,7 +283,7 @@ export function getAIMove(game: Chess, difficulty: Difficulty): string | null {
     console.error("[chess-ai] getAIMove failed, falling back to random move", err);
     try {
       const fallback = game.moves();
-      return fallback.length > 0 ? fallback[Math.floor(Math.random() * fallback.length)] : null;
+      return fallback.length > 0 ? fallback[Math.floor(Math.random() * fallback.length)]! : null;
     } catch {
       return null;
     }

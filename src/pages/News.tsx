@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Plus, Flame, Clock, Crown } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -41,7 +41,7 @@ export default function News() {
   useEffect(() => {
     let alive = true;
     setLoading(true);
-    listNewsPosts({ kind: tab === "all" ? undefined : tab, sort, limit: 80 })
+    listNewsPosts({ ...(tab === "all" ? {} : { kind: tab }), sort, limit: 80 })
       .then(async (rows) => {
         if (!alive) return;
         const feat = rows.find((p) => p.featured) ?? null;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "@/lib/router-compat";
 import ReactMarkdown from "react-markdown";
 import { ArrowLeft, ExternalLink, Send, Crown } from "lucide-react";
 import Navbar from "@/components/Navbar";

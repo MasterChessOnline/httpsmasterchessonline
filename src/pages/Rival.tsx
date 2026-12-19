@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Swords, Crown, Flame, ArrowLeft } from "lucide-react";
 import Seo from "@/components/Seo";

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, Link } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { Crown, Swords, Wifi, Sparkles, LogIn, UserPlus } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";

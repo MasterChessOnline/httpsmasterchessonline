@@ -39,7 +39,7 @@ export default function ChestOpenCinematic({ chest, revealed, onClose }: Props) 
   }, [revealed]);
 
   if (!chest) return null;
-  const fx = TIER_FX[chest.tier] ?? TIER_FX.wood;
+  const fx = TIER_FX[chest.tier] ?? TIER_FX["wood"]!;
 
   return (
     <AnimatePresence>

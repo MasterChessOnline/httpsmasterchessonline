@@ -1,7 +1,7 @@
 import Seo from "@/components/Seo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Chess, Square } from "chess.js";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { Crown, Sparkles, Trophy, RotateCcw, LogIn, Mail, Loader2, MessageCircle, Send, Share2 } from "lucide-react";
 import ChessBoard from "@/components/chess/ChessBoard";

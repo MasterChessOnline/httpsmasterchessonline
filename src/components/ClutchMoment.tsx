@@ -30,7 +30,7 @@ function findClutchMove(moves: string[], playerColor: "w" | "b"): { move: string
   ranked.sort((a, b) => b.score - a.score);
   if (ranked.length === 0) return null;
 
-  const best = ranked[0];
+  const best = ranked[0]!;
   return { move: best.san, moveNumber: Math.floor(best.idx / 2) + 1 };
 }
 

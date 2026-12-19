@@ -1,7 +1,7 @@
 // Listens for incoming game invites and shows a toast popup.
 // Mounted globally in App.tsx.
 import { useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";

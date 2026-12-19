@@ -1,7 +1,7 @@
 // /why-masterchess — partner / sponsor / investor pitch page.
 // Designed for the IT-creator meeting Nikola has lined up: a single URL that
 // answers "why should I back / cover / partner with MasterChess?".
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";

@@ -2,7 +2,7 @@
 // public.seo_pages. Routes /openings/:slug, /how-to-beat/:slug, /rating/:slug
 // all point here — we look up by full pathname.
 import { useEffect, useState } from "react";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import ReactMarkdown from "react-markdown";
 import { supabase } from "@/integrations/supabase/client";
@@ -149,7 +149,7 @@ export default function SeoAutoPage() {
                   className="rounded-lg border border-amber-500/20 bg-card/40 hover:bg-card/70 hover:border-amber-400/40 px-4 py-3 transition"
                 >
                   <span className="text-amber-100 font-medium capitalize">
-                    {r.split("/").slice(-1)[0].replace(/-/g, " ")}
+                    {r.split("/").slice(-1)[0]!.replace(/-/g, " ")}
                   </span>
                 </Link>
               ))}

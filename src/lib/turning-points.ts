@@ -19,7 +19,7 @@ const PIECE_VAL: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }
 
 function materialBalance(fen: string): number {
   // White minus Black raw material from FEN.
-  const board = fen.split(" ")[0];
+  const board = fen.split(" ")[0]!;
   let bal = 0;
   for (const ch of board) {
     if (ch === "/") continue;

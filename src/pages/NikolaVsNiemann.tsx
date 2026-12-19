@@ -1,7 +1,7 @@
 // Kurir-style tabloid feature: 13-year-old MasterChess founder meets
 // Hans Niemann at the board in Belgrade. Standalone route so it bypasses
 // the DB-backed news list and can carry its own dedicated visual language.
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";

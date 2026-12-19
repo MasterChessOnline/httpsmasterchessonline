@@ -2,7 +2,7 @@ import { useState } from "react";
 import { BookOpen, TrendingUp, AlertTriangle, CheckCircle, BarChart3, Target, Zap, Share2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import ClutchMoment from "@/components/ClutchMoment";
 import ShareWinCard from "@/components/ShareWinCard";

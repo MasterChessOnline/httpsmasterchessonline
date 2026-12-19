@@ -24,7 +24,7 @@ export const RANKS: Rank[] = [
 ];
 
 export function getRank(rating: number): Rank {
-  return RANKS.find(r => rating >= r.minRating && rating <= r.maxRating) || RANKS[0];
+  return RANKS.find(r => rating >= r.minRating && rating <= r.maxRating) || RANKS[0]!;
 }
 
 export function getRankProgress(rating: number): number {
@@ -37,5 +37,5 @@ export function getRankProgress(rating: number): number {
 export function getNextRank(rating: number): Rank | null {
   const current = getRank(rating);
   const idx = RANKS.indexOf(current);
-  return idx < RANKS.length - 1 ? RANKS[idx + 1] : null;
+  return idx < RANKS.length - 1 ? RANKS[idx + 1]! : null;
 }

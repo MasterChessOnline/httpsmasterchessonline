@@ -35,8 +35,8 @@ export interface OnlineGame {
   last_move_to: string | null;
   turn: string;
   move_number?: number;
-  is_rated?: boolean;
-  end_reason?: EndReason | null;
+  is_rated?: boolean | undefined;
+  end_reason?: EndReason | null | undefined;
   elo_applied?: boolean;
 }
 
@@ -71,7 +71,7 @@ export function useOnlineGame() {
     myResult: "win" | "loss" | "draw";
   };
 
-  const buildRatingPreview = useCallback(async (g: { white_player_id: string; black_player_id: string; result: string; is_rated?: boolean }): Promise<RatingPreview | null> => {
+  const buildRatingPreview = useCallback(async (g: { white_player_id: string; black_player_id: string; result: string; is_rated?: boolean | undefined }): Promise<RatingPreview | null> => {
     if (!user || g.is_rated === false) return null;
 
     const isWhite = g.white_player_id === user.id;
@@ -106,7 +106,7 @@ export function useOnlineGame() {
   // NOTE: Elo on the profiles table is now applied atomically by the
   // `finalize_online_game` RPC (server-side, exactly once per game).
   // This function ONLY snapshots ratings + writes a rating_history row + bumps missions.
-  const applyEloAndLog = useCallback(async (g: { id: string; white_player_id: string; black_player_id: string; result: string; is_rated?: boolean }, preview?: RatingPreview | null) => {
+  const applyEloAndLog = useCallback(async (g: { id: string; white_player_id: string; black_player_id: string; result: string; is_rated?: boolean | undefined }, preview?: RatingPreview | null) => {
     if (!user) return;
 
     // Casual games: skip rating display entirely.
@@ -173,10 +173,10 @@ export function useOnlineGame() {
       emitMatchResult({
         outcome: rating.myResult,
         coinsEarned: award?.total ?? 0,
-        coinsBase: award?.base,
-        streakBonus: award?.streak_bonus,
-        firstWinBonus: award?.first_win_bonus,
-        newBalance: award?.balance,
+        ...(award?.base !== undefined ? { coinsBase: award.base } : {}),
+        ...(award?.streak_bonus !== undefined ? { streakBonus: award.streak_bonus } : {}),
+        ...(award?.first_win_bonus !== undefined ? { firstWinBonus: award.first_win_bonus } : {}),
+        ...(award?.balance !== undefined ? { newBalance: award.balance } : {}),
         ratingChange: finalCalc.change,
         newRating: finalCalc.newRating,
         opponentLabel: rating.opponentLabel,
@@ -255,7 +255,7 @@ export function useOnlineGame() {
         if (!ratingIsAuthoritative && incoming.result) {
           // Instant preview for the non-resigning side while waiting for the
           // authoritative Elo-applied row to arrive from the backend.
-          buildRatingPreview(incoming).catch(() => {});
+          buildRatingPreview({ ...incoming, result: incoming.result }).catch(() => {});
         }
         if (!eloUpdatedRef.current && incoming.result && ratingIsAuthoritative) {
           eloUpdatedRef.current = true;
@@ -484,7 +484,7 @@ export function useOnlineGame() {
 
     setStatus("searching");
 
-    const tc = TIME_CONTROLS[timeControlIdx];
+    const tc = TIME_CONTROLS[timeControlIdx]!;
 
     // (Server already cleaned queue rows in assert_can_queue, but keep this for safety.)
     await supabase.from("matchmaking_queue").delete().eq("user_id", user.id);

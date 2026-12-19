@@ -1,7 +1,7 @@
 // SEO-focused internal-links mega footer. Rendered on every SEO landing
 // page (EN + SR) so Google crawls all our long-tail pages from any entry.
 // Visual style stays light to not steal attention from the page's CTAs.
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 interface Group {
   title: string;

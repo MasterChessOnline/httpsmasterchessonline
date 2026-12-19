@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 import { ReactNode } from "react";
 
 export default function PageTransition({ children }: { children: ReactNode }) {

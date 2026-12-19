@@ -5,7 +5,7 @@
  * interactive board with the opening's move order, so it is a page worth
  * landing on rather than a keyword doorway.
  */
-import { useParams, Navigate, Link } from "react-router-dom";
+import { useParams, Navigate, Link } from "@/lib/router-compat";
 import { BookOpen, ChevronRight, Swords } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";

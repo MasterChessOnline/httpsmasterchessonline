@@ -1,6 +1,6 @@
 import { useI18n } from "@/i18n/I18nProvider";
 import { useMemo, useState } from "react";
-import { Link, useSearchParams, useParams } from "react-router-dom";
+import { Link, useSearchParams, useParams } from "@/lib/router-compat";
 import { Chess } from "chess.js";
 import { Search, Upload, Download, Share2, ChevronLeft, ChevronRight, RotateCcw, Loader2, ArrowRight, ShieldCheck } from "lucide-react";
 import Navbar from "@/components/Navbar";

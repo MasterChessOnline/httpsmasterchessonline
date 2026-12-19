@@ -17,7 +17,7 @@ import {
   Globe, Database, Trophy, Loader2, Swords, Shield, Play, Search, Calendar
 } from "lucide-react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 // ── Types ──
 interface EngineLineInfo {
@@ -79,7 +79,7 @@ export default function OpeningExplorer() {
   const viewGame = useMemo(() => {
     const g = new Chess();
     for (let i = 0; i < viewIndex && i < history.length; i++) {
-      g.move(history[i].san);
+      g.move(history[i]!.san);
     }
     return g;
   }, [viewIndex, history]);
@@ -124,12 +124,12 @@ export default function OpeningExplorer() {
     setAnalyzing(true);
     const engine = engineRef.current;
     engine.setMultiPV(3);
-    engine.getMultiPV(currentFen, 3, depth[0]).then(lines => {
+    engine.getMultiPV(currentFen, 3, depth[0]!).then(lines => {
       if (abortRef.current !== id) return;
       setEngineLines(lines);
       if (lines.length > 0) {
-        setEngineEval({ cp: lines[0].eval, mate: lines[0].mate });
-        setBestMoveUci(lines[0].pv[0] || "");
+        setEngineEval({ cp: lines[0]!.eval, mate: lines[0]!.mate });
+        setBestMoveUci(lines[0]!.pv[0] || "");
       }
       setAnalyzing(false);
     });

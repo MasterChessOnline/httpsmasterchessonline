@@ -425,7 +425,7 @@ function shuffledIndices(n: number, seed: number): number[] {
   const arr = Array.from({ length: n }, (_, i) => i);
   for (let i = n - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+    [arr[i], arr[j]] = [arr[j]!, arr[i]!];
   }
   return arr;
 }
@@ -443,7 +443,7 @@ export function getTodaysMate(now: Date = new Date()): DailyMate {
   const cycleNum = Math.floor(dayIndex / CYCLE);
   const dayInCycle = dayIndex % CYCLE;
   const order = shuffledIndices(CYCLE, 0x9e3779b1 ^ cycleNum);
-  return DAILY_MATES[order[dayInCycle]];
+  return DAILY_MATES[order[dayInCycle]!]!;
 }
 
 /** Seconds until the next UTC midnight rotation. */

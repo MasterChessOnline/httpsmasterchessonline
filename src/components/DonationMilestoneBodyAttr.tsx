@@ -7,9 +7,9 @@ export default function DonationMilestoneBodyAttr() {
   const { milestone, loading } = useDonationProgress();
   useEffect(() => {
     if (loading) return;
-    document.body.dataset.milestone = String(milestone);
+    document.body.dataset["milestone"] = String(milestone);
     return () => {
-      delete document.body.dataset.milestone;
+      delete document.body.dataset["milestone"];
     };
   }, [milestone, loading]);
   return null;

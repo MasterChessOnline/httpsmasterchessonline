@@ -1,0 +1,9 @@
+{
+  "files": [
+    "example.test.ts",
+    "gameplay-rules.test.ts",
+    "master-token.test.ts",
+    "mastercoin-rewards.test.ts",
+    "setup.ts"
+  ]
+}

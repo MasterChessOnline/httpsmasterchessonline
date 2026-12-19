@@ -5,7 +5,7 @@
  * the hub every generated guide links back to, so Google can walk the whole set
  * from one entry point.
  */
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";

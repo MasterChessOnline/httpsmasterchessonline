@@ -1,6 +1,6 @@
 import Seo from "@/components/Seo";
 import { useState, useEffect } from "react";
-import { useNavigate, Link, useSearchParams } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
@@ -230,7 +230,7 @@ const Tournaments = () => {
     if (statusFilter !== "all" && t.status !== statusFilter) return false;
     if (skillFilter !== "all") {
       // Map skill tier to time control ranges as a proxy
-      const tcSec = parseInt(t.time_control_label.split("+")[0]) * 60 || 300;
+      const tcSec = parseInt(t.time_control_label.split("+")[0]!) * 60 || 300;
       if (skillFilter === "beginner" && tcSec < 180) return false; // beginners skip bullet
       if (skillFilter === "advanced" && tcSec > 600) return false; // advanced skip classical
     }
@@ -256,7 +256,7 @@ const Tournaments = () => {
   };
 
   const renderTournamentCard = (t: DbTournament) => {
-    const style = statusStyles[t.status] || statusStyles.registering;
+    const style = statusStyles[t.status] || statusStyles["registering"]!;
     const FmtIcon = FORMAT_ICONS[t.format] || RefreshCw;
     const isJoined = myRegistrations.has(t.id);
     const isJoiningThis = joiningId === t.id;

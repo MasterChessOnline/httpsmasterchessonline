@@ -41,7 +41,7 @@ export function useActiveTournament(userId: string | undefined) {
 
       if (tournaments && tournaments.length > 0) {
         // Prefer active over registering
-        const active = tournaments.find(t => t.status === "active") || tournaments[0];
+        const active = tournaments.find(t => t.status === "active") || tournaments[0]!;
         setActiveTournament({
           tournament_id: active.id,
           tournament_name: active.name,

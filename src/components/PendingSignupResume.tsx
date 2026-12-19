@@ -7,7 +7,7 @@
  * intent is simply lost.
  */
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { CheckCircle2, X } from "lucide-react";
 import {
   probeBackend,

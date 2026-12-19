@@ -1,7 +1,7 @@
 // /endgames/daily — one endgame per day plus a personal streak.
 // The retention loop: come back tomorrow, keep the streak alive.
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";

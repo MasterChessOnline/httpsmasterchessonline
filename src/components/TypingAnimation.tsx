@@ -21,7 +21,7 @@ export default function TypingAnimation({
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const currentFullText = texts[currentTextIndex];
+    const currentFullText = texts[currentTextIndex]!;
 
     const timeout = setTimeout(
       () => {

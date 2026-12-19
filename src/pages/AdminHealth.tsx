@@ -6,7 +6,7 @@
 // Plus the feature-flag switchboard so any big feature can be turned off.
 
 import { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -209,7 +209,7 @@ export default function AdminHealth() {
             ) : (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {vitals.map((v) => {
-                  const good = GOOD[v.metric] ? v.p75 <= GOOD[v.metric] : true;
+                  const good = GOOD[v.metric] ? v.p75 <= GOOD[v.metric]! : true;
                   return (
                     <div key={v.metric} className="rounded-lg border p-3">
                       <div className="flex items-center justify-between">
@@ -323,10 +323,10 @@ export default function AdminHealth() {
                     step={5}
                     onValueChange={([v]) =>
                       setFlags((prev) =>
-                        prev.map((x) => (x.key === f.key ? { ...x, rollout: v } : x)),
+                        prev.map((x) => (x.key === f.key ? { ...x, rollout: v! } : x)),
                       )
                     }
-                    onValueCommit={([v]) => saveFlag(f.key, { rollout: v })}
+                    onValueCommit={([v]) => saveFlag(f.key, { rollout: v! })}
                   />
                 </div>
               </div>

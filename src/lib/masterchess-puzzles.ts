@@ -80,7 +80,7 @@ export async function loadPuzzles(): Promise<PuzzlePosition[]> {
         const setupMove = c.move({
           from: p.setup.slice(0, 2),
           to: p.setup.slice(2, 4),
-          promotion: p.setup.length > 4 ? (p.setup[4] as "q" | "r" | "b" | "n") : undefined,
+          ...(p.setup.length > 4 ? { promotion: p.setup[4] as "q" | "r" | "b" | "n" } : {}),
         });
         if (!setupMove) continue;
         if (!p.solution || p.solution.length === 0) continue;
@@ -98,8 +98,8 @@ export async function loadPuzzles(): Promise<PuzzlePosition[]> {
           mode,
           fen: c.fen(),
           side: c.turn() as "w" | "b",
-          bestMove: p.solution[0],
-          acceptable: [p.solution[0]],
+          bestMove: p.solution[0]!,
+          acceptable: [p.solution[0]!],
           title: themeLabel(p.themes) + ` · ${p.rating}`,
           hint: p.solution[0]
             ? `Look for a strong move involving the piece on ${p.solution[0].slice(0, 2)}.`
@@ -140,7 +140,7 @@ export const DAILY_TIERS: { key: DailyTier; label: string; matesIn: number; xp: 
 ];
 
 function todayUtcStr(): string {
-  return new Date().toISOString().split("T")[0];
+  return new Date().toISOString().split("T")[0]!;
 }
 
 function dayHash(s: string): number {
@@ -162,7 +162,7 @@ export async function getDailyTierPuzzles(): Promise<Record<DailyTier, PuzzlePos
     );
     if (pool.length === 0) continue;
     const idx = dayHash(`${day}-${tier.key}`) % pool.length;
-    out[tier.key] = pool[idx];
+    out[tier.key] = pool[idx]!;
   }
   return out;
 }

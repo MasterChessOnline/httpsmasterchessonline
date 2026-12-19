@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Coins, Gift, Sparkles, Share2, Users, Trophy, Flame, X } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
@@ -181,10 +181,11 @@ export default function HomeSpinWheelSection() {
   const handleShare = () => {
     if (!result) return;
     const seg = SEGMENTS[result.idx];
+    if (!seg) return;
     shareLink({
       title: "MasterChess.live",
       text: `I just won ${seg.label} ${seg.sub ?? ""} on the MasterChess daily wheel! ${seg.piece} Spin yours →`,
-      url: typeof window !== "undefined" ? `${window.location.origin}/spin` : undefined,
+      ...(typeof window !== "undefined" ? { url: `${window.location.origin}/spin` } : {}),
       fallbackToast: "Result copied — paste it anywhere!",
     });
   };
@@ -286,7 +287,7 @@ export default function HomeSpinWheelSection() {
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="text-6xl mb-2 select-none">{SEGMENTS[result.idx].piece}</div>
+              <div className="text-6xl mb-2 select-none">{SEGMENTS[result.idx]?.piece}</div>
               <div className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">You won</div>
               <div className="mt-1 font-display text-5xl font-black bg-gradient-to-br from-amber-200 via-yellow-300 to-amber-500 bg-clip-text text-transparent">
                 +{result.coins.toLocaleString()}

@@ -1,7 +1,7 @@
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";

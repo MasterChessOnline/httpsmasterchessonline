@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useEffect, useMemo, useState } from "react";
 import { Chess } from "chess.js";
 import { motion } from "framer-motion";
@@ -13,7 +13,7 @@ const SOLVED_KEY = "mc.dailyMate.solved.v1";
 const STREAK_KEY = "mc.dailyMate.streak.v1";
 
 function todayStr() {
-  return new Date().toISOString().split("T")[0];
+  return new Date().toISOString().split("T")[0]!;
 }
 
 function dayHash(s: string): number {
@@ -25,14 +25,14 @@ function dayHash(s: string): number {
 /** Pick a deterministic puzzle for today out of the local MasterChess pool. */
 function pickTodaysPuzzle() {
   const idx = dayHash(todayStr()) % PUZZLE_POOL.length;
-  const p = PUZZLE_POOL[idx];
+  const p = PUZZLE_POOL[idx]!;
   // Compute side to move + mate status from FEN + solution
   const board = new Chess(p.fen);
   const side = board.turn() as "w" | "b";
   let isMate = false;
   try {
     for (const uci of p.solution) {
-      board.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+      board.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), ...(uci[4] !== undefined ? { promotion: uci[4] } : {}) });
     }
     isMate = board.isCheckmate();
   } catch {}

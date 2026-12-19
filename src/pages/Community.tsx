@@ -1,6 +1,6 @@
 import Seo from "@/components/Seo";
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LobbyChat from "@/components/lobby/LobbyChat";
@@ -24,8 +24,8 @@ interface CommunityPost {
   likes_count: number;
   comments_count: number;
   created_at: string;
-  profile?: { display_name: string | null; rating: number; avatar_url: string | null };
-  liked?: boolean;
+  profile?: { display_name: string | null; rating: number; avatar_url: string | null } | undefined;
+  liked?: boolean | undefined;
 }
 
 export default function Community() {

@@ -1,5 +1,5 @@
 import { Swords, GraduationCap, Trophy, Gamepad2, Brain, BookOpen, ArrowRight, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import ScrollReveal from "@/components/ScrollReveal";
 import chessBoardBg from "@/assets/chess-cinematic-board.jpg";

@@ -2,7 +2,7 @@
 // lands there via ?welcome=1 — a short guided tour of what the site does and
 // where things live in the navbar, instead of dropping the player into a game.
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useNavigate, useSearchParams, Link } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Crown, Swords, Trophy, GraduationCap, Users, ChevronRight, X, Sparkles,

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Coins } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCoinBalance } from "@/hooks/use-coin-balance";

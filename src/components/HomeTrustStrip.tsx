@@ -1,7 +1,7 @@
 // Small credibility strip rendered under the homepage hero.
 // Surfaces the things visitors care about in the first 3 seconds:
 // listed on Chess-Results, Belgrade-based, founder, no ads, no signup.
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ShieldCheck, MapPin, Crown, Sparkles, Trophy } from "lucide-react";
 
 const items = [

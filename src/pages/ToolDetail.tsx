@@ -1,4 +1,4 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link, Navigate } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { ChevronLeft, Sparkles, ArrowRight } from "lucide-react";
 import Seo from "@/components/Seo";

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Chess, type Square } from "chess.js";
 import { ArrowLeft, Lightbulb, RotateCcw, Sparkles, Swords, Target, Trophy, CheckCircle2 } from "lucide-react";

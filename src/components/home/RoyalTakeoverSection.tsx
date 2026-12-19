@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import boardImg from "@/assets/home-royal-board.jpg";

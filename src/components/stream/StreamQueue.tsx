@@ -79,7 +79,7 @@ export default function StreamQueue() {
     const { error } = await supabase.from("stream_queue").insert({
       user_id: user.id,
       username: profile?.display_name || "Player",
-      avatar_url: profile?.avatar_url,
+      ...(profile?.avatar_url !== undefined ? { avatar_url: profile.avatar_url } : {}),
       priority,
       role,
       game_mode: gameMode,

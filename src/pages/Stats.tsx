@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { TrendingUp, Target, BarChart3, PieChart, Swords, Crown, BookOpen, Flame, Dna, Lightbulb, Brain } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { computeChessDNA, type DNAGame } from "@/lib/chess-dna";
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Crown } from "lucide-react";
 import { Chess } from "chess.js";
 import { supabase } from "@/integrations/supabase/client";
@@ -10,8 +10,8 @@ interface Props {
 }
 
 interface Detected {
-  white?: { name: string; eco: string; trainerId?: string };
-  black?: { name: string; eco: string; trainerId?: string };
+  white?: { name: string; eco: string; trainerId?: string | undefined } | undefined;
+  black?: { name: string; eco: string; trainerId?: string | undefined } | undefined;
 }
 
 /**
@@ -34,7 +34,7 @@ export default function MainOpeningChip({ userId }: Props) {
         .limit(30);
       if (cancelled || !games) return;
 
-      const tally: Record<"white" | "black", Map<string, { name: string; eco: string; trainerId?: string; n: number }>> = {
+      const tally: Record<"white" | "black", Map<string, { name: string; eco: string; trainerId?: string | undefined; n: number }>> = {
         white: new Map(),
         black: new Map(),
       };
@@ -56,7 +56,7 @@ export default function MainOpeningChip({ userId }: Props) {
         } catch { /* skip malformed pgn */ }
       }
 
-      const top = (m: Map<string, { name: string; eco: string; trainerId?: string; n: number }>) =>
+      const top = (m: Map<string, { name: string; eco: string; trainerId?: string | undefined; n: number }>) =>
         [...m.values()].sort((a, b) => b.n - a.n)[0];
 
       setData({
@@ -69,7 +69,7 @@ export default function MainOpeningChip({ userId }: Props) {
 
   if (!data.white && !data.black) return null;
 
-  const Chip = ({ side, op }: { side: "white" | "black"; op: { name: string; eco: string; trainerId?: string } }) => {
+  const Chip = ({ side, op }: { side: "white" | "black"; op: { name: string; eco: string; trainerId?: string | undefined } }) => {
     const inner = (
       <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/5 px-2.5 py-1 text-[11px] font-medium hover:bg-primary/10 transition-colors">
         <Crown className={`h-3 w-3 ${side === "white" ? "text-foreground" : "text-muted-foreground"}`} />

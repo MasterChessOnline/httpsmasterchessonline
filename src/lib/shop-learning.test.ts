@@ -9,7 +9,7 @@ describe("Original free PGN library", () => {
     expect(game.getComments().length).toBe(lesson.notes.length);
   });
   it("complete library contains all four lessons", () => {
-    expect(PGN_PACKS[0].lessonIds).toHaveLength(4);
-    expect(packPgn(PGN_PACKS[0].lessonIds).split('[Event ').length - 1).toBe(4);
+    expect(PGN_PACKS[0]!.lessonIds).toHaveLength(4);
+    expect(packPgn(PGN_PACKS[0]!.lessonIds).split('[Event ').length - 1).toBe(4);
   });
 });

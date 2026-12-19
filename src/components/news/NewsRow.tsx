@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ChevronUp, ChevronDown, ExternalLink, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { castVote, KIND_COLOR, KIND_LABEL, timeAgo, type NewsPost } from "@/lib/news";

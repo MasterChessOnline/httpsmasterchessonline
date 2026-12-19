@@ -8,7 +8,7 @@ interface GameOverOverlayProps {
   /** "white" | "black" | null (null = draw) */
   winner: "white" | "black" | null;
   /** optional reason line, e.g. "by stalemate", "by agreement" */
-  reason?: string;
+  reason?: string | undefined;
   /** if provided, perspective for "did I win?" — used to swap victory/defeat mood */
   myColor?: "white" | "black";
 }
@@ -164,7 +164,7 @@ export default function GameOverOverlay({ type, winner, reason, myColor }: GameO
         style={
           mood === "win"
             ? { boxShadow: "0 24px 80px -12px hsl(43 90% 55% / 0.55), inset 0 1px 0 0 hsl(43 90% 70% / 0.35)" }
-            : undefined
+            : {}
         }
       >
         {/* Crown / Handshake / Skull icon */}
@@ -209,7 +209,7 @@ export default function GameOverOverlay({ type, winner, reason, myColor }: GameO
           style={
             mood === "win"
               ? { textShadow: "0 0 30px hsl(43 90% 55% / 0.4), 0 2px 0 hsl(30 20% 10%)" }
-              : undefined
+              : {}
           }
         >
           {mood === "win" ? "Victory" : mood === "loss" ? "You lost" : headline}

@@ -5,6 +5,7 @@
 // - Upserts to push_subscriptions
 // - Lets the user disable & unsubscribe
 
+import { pushPublicKey } from "@/lib/pushPublicKey.functions";
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -19,9 +20,8 @@ let cachedVapidKey: string | undefined = BUILD_VAPID_PUBLIC_KEY;
 async function getVapidPublicKey(): Promise<string | undefined> {
   if (cachedVapidKey) return cachedVapidKey;
   try {
-    const { data, error } = await supabase.functions.invoke("push-public-key");
-    if (error) throw error;
-    cachedVapidKey = (data as any)?.publicKey || undefined;
+    const data = await pushPublicKey();
+    cachedVapidKey = data.publicKey || undefined;
     return cachedVapidKey;
   } catch (err) {
     console.error("failed to fetch VAPID public key", err);

@@ -1,6 +1,6 @@
 import { Flame, Snowflake } from "lucide-react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useDailyStreak } from "@/hooks/use-daily-streak";
 
 /**

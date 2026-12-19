@@ -161,9 +161,9 @@ export function getTodaysPuzzle(): DailyPuzzle {
   const dayOfYear = Math.floor(
     (today.getTime() - new Date(today.getFullYear(), 0, 0).getTime()) / 86400000
   );
-  return PUZZLE_POOL[dayOfYear % PUZZLE_POOL.length];
+  return PUZZLE_POOL[dayOfYear % PUZZLE_POOL.length]!;
 }
 
 export function getTodayDateString(): string {
-  return new Date().toISOString().split("T")[0];
+  return new Date().toISOString().split("T")[0]!;
 }

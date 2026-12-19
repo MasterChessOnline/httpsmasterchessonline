@@ -1,0 +1,490 @@
+{
+ "functions": [
+  {
+   "name": "active-tournaments",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "analyze-game",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "auth-email-hook",
+   "classification": "webhook receiver",
+   "signal": "auth email hook called by the auth service (webhook signature)",
+   "outcome": "left"
+  },
+  {
+   "name": "award-tournament-titles",
+   "classification": "unknown",
+   "signal": "called by 3 other backend function reference(s)",
+   "outcome": "left"
+  },
+  {
+   "name": "check-email-domain",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "check-subscription",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "chess-city-hub-generator",
+   "classification": "cron target",
+   "signal": "schedule growth-city-hubs",
+   "outcome": "left"
+  },
+  {
+   "name": "chess-coach",
+   "classification": "custom response",
+   "signal": "streams text/event-stream; 1 src call site",
+   "outcome": "left"
+  },
+  {
+   "name": "chess-places-nearby",
+   "classification": "internal-only",
+   "signal": "called from 2 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "coach-game-review",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "compute-daily-king",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "create-checkout",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "create-payment",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "create-subscription",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "customer-portal",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "daily-puzzle-email",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations",
+   "outcome": "left"
+  },
+  {
+   "name": "daily-social-publisher",
+   "classification": "cron target",
+   "signal": "schedule growth-social-daily",
+   "outcome": "left"
+  },
+  {
+   "name": "discord-oauth-callback",
+   "classification": "webhook receiver",
+   "signal": "OAuth callback URL registered with Discord",
+   "outcome": "left"
+  },
+  {
+   "name": "discord-sync-roles",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "discord-webhook-publish",
+   "classification": "webhook receiver",
+   "signal": "webhook-style publisher, called by other backend functions",
+   "outcome": "left"
+  },
+  {
+   "name": "explain-variation",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "fetch-google-reviews",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "fetch-gsc-queries",
+   "classification": "cron target",
+   "signal": "schedule fetch-gsc-queries-weekly",
+   "outcome": "left"
+  },
+  {
+   "name": "fide-lookup",
+   "classification": "internal-only",
+   "signal": "called from 2 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "generate-chess-dna",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "generate-opening-lesson",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "generate-roast",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "generate-video-sitemap",
+   "classification": "custom response",
+   "signal": "returns XML read by crawlers",
+   "outcome": "left"
+  },
+  {
+   "name": "google-indexing-ping",
+   "classification": "unknown",
+   "signal": "called by 1 other backend function reference(s) and 2 src file(s)",
+   "outcome": "left"
+  },
+  {
+   "name": "gsc-auto-generate-pages",
+   "classification": "cron target",
+   "signal": "schedule growth-gsc-autogen-weekly",
+   "outcome": "left"
+  },
+  {
+   "name": "gsc-full-audit",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "gsc-opportunities",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "gsc-query-miner",
+   "classification": "cron target",
+   "signal": "schedule growth-gsc-miner-weekly",
+   "outcome": "left"
+  },
+  {
+   "name": "gsc-search-analytics",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "gsc-status",
+   "classification": "internal-only",
+   "signal": "called from 2 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "indexnow-ping",
+   "classification": "cron target",
+   "signal": "likely target of schedule indexnow-daily; called by another function and from src",
+   "outcome": "left"
+  },
+  {
+   "name": "indexnow-submit",
+   "classification": "cron target",
+   "signal": "likely target of schedule indexnow-daily; also called from src",
+   "outcome": "left"
+  },
+  {
+   "name": "linkedin-publish",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "manage-subscription",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "manage-tournament",
+   "classification": "cron target",
+   "signal": "likely target of the tournament auto-start schedules; also called from 6 src files",
+   "outcome": "left"
+  },
+  {
+   "name": "news-indexnow-ping",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "news-ingest-chess",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "news-jacker",
+   "classification": "cron target",
+   "signal": "schedule news-jacker-15min",
+   "outcome": "left"
+  },
+  {
+   "name": "nikola-tts",
+   "classification": "custom response",
+   "signal": "streams audio; 1 src call site",
+   "outcome": "left"
+  },
+  {
+   "name": "og-match-story",
+   "classification": "custom response",
+   "signal": "returns HTML for link-preview crawlers",
+   "outcome": "left"
+  },
+  {
+   "name": "online-game-watchdog",
+   "classification": "cron target",
+   "signal": "schedule online-game-watchdog-30s",
+   "outcome": "left"
+  },
+  {
+   "name": "prep-scout",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "process-email-queue",
+   "classification": "cron target",
+   "signal": "email queue worker run on a schedule",
+   "outcome": "left"
+  },
+  {
+   "name": "public-rank",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "public-stats",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "publish-gbp-posts",
+   "classification": "cron target",
+   "signal": "schedule publish-gbp-posts-every-15min",
+   "outcome": "left"
+  },
+  {
+   "name": "push-daily-reminder",
+   "classification": "cron target",
+   "signal": "schedule push-daily-reminder-1800",
+   "outcome": "left"
+  },
+  {
+   "name": "push-public-key",
+   "classification": "internal-only",
+   "signal": "called from 1 src file, no auth",
+   "outcome": "migrated"
+  },
+  {
+   "name": "push-send",
+   "classification": "unknown",
+   "signal": "called by 4 other backend function reference(s) and 3 src file(s)",
+   "outcome": "left"
+  },
+  {
+   "name": "queue-beacon",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "resend-campaign",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "resolve-place-id",
+   "classification": "cron target",
+   "signal": "schedule resolve-place-id-weekly",
+   "outcome": "left"
+  },
+  {
+   "name": "retention-emailer",
+   "classification": "cron target",
+   "signal": "schedule growth-retention-daily",
+   "outcome": "left"
+  },
+  {
+   "name": "semrush-intel",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "semrush-weekly-intel",
+   "classification": "cron target",
+   "signal": "schedule growth-semrush-weekly",
+   "outcome": "left"
+  },
+  {
+   "name": "send-contact-email",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "send-welcome-email",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "seo-content-generator",
+   "classification": "unknown",
+   "signal": "called by 1 other backend function reference(s)",
+   "outcome": "left"
+  },
+  {
+   "name": "sitemap-cities",
+   "classification": "custom response",
+   "signal": "returns XML read by crawlers",
+   "outcome": "left"
+  },
+  {
+   "name": "sitemap-seo-pages",
+   "classification": "custom response",
+   "signal": "returns XML read by crawlers",
+   "outcome": "left"
+  },
+  {
+   "name": "style-twin",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "submit-sitemaps-gsc",
+   "classification": "cron target",
+   "signal": "schedule submit-sitemaps-gsc-weekly",
+   "outcome": "left"
+  },
+  {
+   "name": "test-maps-key",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "tiktok-publish",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "tournament-auto-cleanup",
+   "classification": "cron target",
+   "signal": "schedule tournament-auto-cleanup",
+   "outcome": "left"
+  },
+  {
+   "name": "tournament-engine",
+   "classification": "cron target",
+   "signal": "likely target of the tournament auto-start schedules; also called from src",
+   "outcome": "left"
+  },
+  {
+   "name": "tournament-export",
+   "classification": "custom response",
+   "signal": "returns PGN/CSV file downloads by URL",
+   "outcome": "left"
+  },
+  {
+   "name": "tournament-notify",
+   "classification": "unknown",
+   "signal": "called by 1 other backend function reference(s)",
+   "outcome": "left"
+  },
+  {
+   "name": "tournament-pair-round",
+   "classification": "unknown",
+   "signal": "called by 1 other backend function reference(s)",
+   "outcome": "left"
+  },
+  {
+   "name": "tournament-reminder-2h",
+   "classification": "cron target",
+   "signal": "schedule tournament-reminder-2h",
+   "outcome": "left"
+  },
+  {
+   "name": "tournament-seed-bots",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "tournament-simulate-full",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "tournament-simulate-round",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "verify-payment",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "world-tournaments",
+   "classification": "internal-only",
+   "signal": "called from 1 src file(s); not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "youtube-live-check",
+   "classification": "internal-only",
+   "signal": "called from 2 src files, no auth",
+   "outcome": "migrated"
+  }
+ ]
+}

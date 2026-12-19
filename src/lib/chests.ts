@@ -187,7 +187,7 @@ export function openChest(chest: ChestDef, totalXP: number): OpenResult | { erro
     const w = r.kind === "xp" ? 1 : 2;
     for (let i = 0; i < w; i++) weighted.push(r);
   });
-  const reward = weighted[Math.floor(Math.random() * weighted.length)];
+  const reward = weighted[Math.floor(Math.random() * weighted.length)]!;
   addSpentXP(chest.cost);
   bumpOpenCount();
   const isNew = reward.kind !== "xp" && !isUnlocked(reward.key);

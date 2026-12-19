@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Target, Swords, BookOpen, Flame, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 interface Challenge {
   id: string;
@@ -49,7 +49,7 @@ const DAILY_CHALLENGES: Challenge[] = [
 ];
 
 function getTodayKey() {
-  return new Date().toISOString().split("T")[0];
+  return new Date().toISOString().split("T")[0]!;
 }
 
 function getProgress(key: string): number {

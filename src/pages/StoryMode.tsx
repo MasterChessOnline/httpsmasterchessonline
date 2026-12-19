@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Chess, Square } from "chess.js";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
 import { useStoryProgress } from "@/hooks/use-story-progress";
 import { STORY_CHAPTERS, TOTAL_CHAPTERS, getArcColor, type StoryChapter } from "@/lib/story-data";

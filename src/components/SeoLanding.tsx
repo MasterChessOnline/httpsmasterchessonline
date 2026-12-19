@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { ReactNode } from "react";
@@ -82,7 +82,7 @@ export default function SeoLanding(p: SeoLandingProps) {
           <nav className="mt-14 pt-8 border-t border-border/20">
             <p className="text-xs uppercase tracking-widest text-zinc-500 mb-3">Explore more</p>
             <div className="flex flex-wrap gap-2 text-sm">
-              {[
+              {([
                 ["/play-chess-with-friends-free", "Play with friends"],
                 ["/best-free-chess-site-2026", "Best free site 2026"],
                 ["/chess-opening-trainer-free", "Opening trainer"],
@@ -93,7 +93,7 @@ export default function SeoLanding(p: SeoLandingProps) {
                 ["/built-by-a-kid", "Built by a kid"],
                 ["/no-ads-chess", "Ad-free chess"],
                 ["/alternative-to-major-chess-sites", "Alternatives"],
-              ]
+              ] as [string, string][])
                 .filter(([href]) => href !== `/${p.slug}`)
                 .map(([href, label]) => (
                   <Link

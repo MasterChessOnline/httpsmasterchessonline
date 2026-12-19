@@ -3,7 +3,7 @@
 // Brutally simple read: pull active tournaments + their in-progress pairings,
 // render as a dense grid that auto-fills the viewport.
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";

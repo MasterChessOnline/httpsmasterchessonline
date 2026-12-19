@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Star,
@@ -123,7 +123,7 @@ export default function Reviews() {
         .select("review_id,user_id,reaction")
         .eq("user_id", user.id);
       const set = new Set<string>();
-      (mine ?? []).forEach((r: ReactionRow) => set.add(`${r.review_id}:${r.reaction}`));
+      (mine ?? []).forEach((r) => set.add(`${r.review_id}:${r.reaction}`));
       setMyReactions(set);
 
       // hydrate form with existing review
@@ -157,7 +157,7 @@ export default function Reviews() {
     const total = reviews.length;
     const avg = total ? reviews.reduce((s, r) => s + r.rating, 0) / total : 0;
     const dist = [0, 0, 0, 0, 0];
-    reviews.forEach((r) => (dist[Math.max(1, Math.min(5, r.rating)) - 1] += 1));
+    reviews.forEach((r) => (dist[Math.max(1, Math.min(5, r.rating)) - 1]! += 1));
     const helpful = reviews.reduce((s, r) => s + r.helpful_count, 0);
     const verifiedCount = reviews.filter((r) => isVerified(profiles[r.user_id])).length;
     return { total, avg, dist, helpful, verifiedCount };
@@ -285,7 +285,7 @@ export default function Reviews() {
       brand: { "@type": "Brand", name: "MasterChess" },
     };
     if (stats.total > 0) {
-      base.aggregateRating = {
+      base["aggregateRating"] = {
         "@type": "AggregateRating",
         ratingValue: stats.avg.toFixed(1),
         reviewCount: stats.total,
@@ -295,7 +295,7 @@ export default function Reviews() {
       };
     }
     if (topReviews.length > 0) {
-      base.review = topReviews.map((r) => ({
+      base["review"] = topReviews.map((r) => ({
         "@type": "Review",
         reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
         author: {
@@ -516,7 +516,7 @@ export default function Reviews() {
 
           <div className="rounded-2xl border border-border/60 bg-card/60 backdrop-blur p-6">
             {[5, 4, 3, 2, 1].map((n) => {
-              const count = stats.dist[n - 1];
+              const count = stats.dist[n - 1]!;
               const pct = stats.total ? (count / stats.total) * 100 : 0;
               return (
                 <div key={n} className="flex items-center gap-2 mb-1.5 last:mb-0">
@@ -542,7 +542,7 @@ export default function Reviews() {
             <Stat label="Total reviews" value={stats.total.toLocaleString()} />
             <Stat label="Helpful votes" value={stats.helpful.toLocaleString()} />
             <Stat label="Verified players" value={stats.verifiedCount.toLocaleString()} />
-            <Stat label="5★ count" value={stats.dist[4].toLocaleString()} />
+            <Stat label="5★ count" value={stats.dist[4]!.toLocaleString()} />
           </div>
         </div>
       </section>
@@ -662,7 +662,7 @@ function ReviewCard({
   compact = false,
 }: {
   review: ReviewRow;
-  profile?: ProfileLite;
+  profile?: ProfileLite | undefined;
   myReactions: Set<string>;
   onReact: (id: string, r: ReactionRow["reaction"]) => void;
   compact?: boolean;

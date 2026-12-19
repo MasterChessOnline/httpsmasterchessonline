@@ -17,7 +17,7 @@ export default function CapturedPieces({ game, color }: CapturedPiecesProps) {
     const board = game.board();
     for (let r = 0; r < 8; r++) {
       for (let c = 0; c < 8; c++) {
-        const pc = board[r][c];
+        const pc = board[r]![c];
         if (pc && pc.color === color) current[pc.type] = (current[pc.type] || 0) + 1;
       }
     }
@@ -27,20 +27,20 @@ export default function CapturedPieces({ game, color }: CapturedPiecesProps) {
     const VALS: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9 };
     let myTotal = 0, oppTotal = 0;
     for (const t of order) {
-      const missing = initial[t] - current[t];
+      const missing = initial[t]! - current[t]!;
       for (let i = 0; i < missing; i++) captured.push(t);
-      myTotal += current[t] * VALS[t];
+      myTotal += current[t]! * VALS[t]!;
     }
     // opponent material
     const oppColor = color === "w" ? "b" : "w";
     const oppCurrent: Record<string, number> = { p: 0, n: 0, b: 0, r: 0, q: 0 };
     for (let r = 0; r < 8; r++) {
       for (let c = 0; c < 8; c++) {
-        const pc = board[r][c];
+        const pc = board[r]![c];
         if (pc && pc.color === oppColor) oppCurrent[pc.type] = (oppCurrent[pc.type] || 0) + 1;
       }
     }
-    for (const t of order) oppTotal += oppCurrent[t] * VALS[t];
+    for (const t of order) oppTotal += oppCurrent[t]! * VALS[t]!;
 
     return { pieces: captured, advantage: Math.max(0, oppTotal - myTotal) };
   }, [game.fen(), color]);

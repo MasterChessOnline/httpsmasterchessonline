@@ -1,7 +1,7 @@
 // Persistent conversion CTA. Hidden on pages where a game/board is already
 // on screen so it never covers the board.
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { Swords } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 

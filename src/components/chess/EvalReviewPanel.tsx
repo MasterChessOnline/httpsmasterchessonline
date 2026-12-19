@@ -82,9 +82,9 @@ export default function EvalReviewPanel({ moves, currentMove, depth = 8 }: Props
       const cached = await getCachedStockfishEvals(fens, depth);
       const next: (EvalPoint | null)[] = new Array(fens.length).fill(null);
       for (let i = 0; i < fens.length; i++) {
-        const hit = cached.get(fens[i]);
+        const hit = cached.get(fens[i]!);
         if (!hit) continue;
-        const wp = toWhitePov(fens[i], hit.evaluation, hit.mate);
+        const wp = toWhitePov(fens[i]!, hit.evaluation, hit.mate);
         next[i] = { cp: Math.max(-CLAMP, Math.min(CLAMP, wp.cp)), mate: wp.mate };
       }
       if (cached.size > 0) {
@@ -94,7 +94,7 @@ export default function EvalReviewPanel({ moves, currentMove, depth = 8 }: Props
 
       for (let i = 0; i < fens.length; i++) {
         if (cancelRef.current) return;
-        const fen = fens[i];
+        const fen = fens[i]!;
         if (next[i]) continue;
         const { evaluation, mate } = await engine.evaluate(fen, depth);
         void saveCachedStockfishEval(fen, depth, evaluation, mate);

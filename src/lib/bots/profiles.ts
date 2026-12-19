@@ -715,9 +715,9 @@ export function getDefaultBot(difficulty: Difficulty): BotProfile {
   if (preferredBot) return preferredBot;
 
   const difficultyBots = getBotByDifficulty(difficulty);
-  if (difficultyBots.length > 0) return difficultyBots[0];
+  if (difficultyBots.length > 0) return difficultyBots[0]!;
 
-  return BOT_PROFILES[0];
+  return BOT_PROFILES[0]!;
 }
 
 export function getRandomBot(difficulty: Difficulty): BotProfile {

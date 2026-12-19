@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Chess, type Square } from "chess.js";
 import { ArrowLeft, ArrowRight, BookOpen, Check, Download, RotateCcw } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import ChessBoard from "@/components/chess/ChessBoard";

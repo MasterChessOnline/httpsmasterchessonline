@@ -40,7 +40,7 @@ export default function DonorWall() {
       const list: Donor[] = Array.isArray(data) ? data : [];
       setDonors(list);
       setLoading(false);
-      if (list.length > 0) setLatestKey(list[0].created_at);
+      if (list.length > 0) setLatestKey(list[0]!.created_at);
     };
     load();
     const id = setInterval(load, 30_000);

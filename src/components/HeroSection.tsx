@@ -1,5 +1,6 @@
+import { youtubeLiveCheck } from "@/lib/youtubeLiveCheck.functions";
 import { ArrowRight, Zap, Trophy, Crown, Target, BookOpen, Sword, Users, Flame, Wifi, BarChart3, GraduationCap, Shield, Swords, Radio } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import heroImage from "@/assets/chess-cinematic-board.jpg";
@@ -61,8 +62,8 @@ const LiveStreamBadge = () => {
   useEffect(() => {
     const check = async () => {
       try {
-        const { data } = await supabase.functions.invoke("youtube-live-check");
-        if (data) setIsLive(!!data.isLive);
+        const data = await youtubeLiveCheck();
+        setIsLive(!!data.isLive);
       } catch {}
     };
     check();

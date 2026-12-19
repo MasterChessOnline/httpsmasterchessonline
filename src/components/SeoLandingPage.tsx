@@ -1,7 +1,7 @@
 // Reusable SEO landing-page template. Config-driven so we can ship
 // dozens of long-tail landing pages without duplicating boilerplate.
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";

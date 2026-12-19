@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useI18n } from "@/i18n/I18nProvider";
 import { trackSignupCta } from "@/lib/funnel";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, Crown, Globe, Play, Swords, Palette } from "lucide-react";
 import knightImg from "@/assets/home-golden-knight.jpg";
 import shadowImg from "@/assets/home-shadow-set.jpg";

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import VerifiedBadge from "@/components/VerifiedBadge";
@@ -227,7 +227,7 @@ export default function PublicClub() {
     const url = `${window.location.origin}/club/${club?.slug}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: club?.name, url });
+        await navigator.share({ ...(club?.name !== undefined ? { title: club.name } : {}), url });
       } catch {}
     } else {
       await navigator.clipboard.writeText(url);

@@ -28,7 +28,7 @@ const M = (san: string, explanation: string, branches?: MoveBranch[]): MoveStep 
 /** Helper to create a named variation */
 const V = (name: string, moves: MoveStep[], startFen?: string): LessonVariation => ({
   name,
-  startFen,
+  ...(startFen !== undefined ? { startFen } : {}),
   moves,
 });
 
@@ -9763,7 +9763,7 @@ addVariations("ac-1", [
 // These overwrite earlier shallow definitions for the same lesson IDs.
 
 // Helper: branch
-const B = (name: string, moves: MoveStep[], summary?: string) => ({ name, summary, moves });
+const B = (name: string, moves: MoveStep[], summary?: string) => ({ name, ...(summary !== undefined ? { summary } : {}), moves });
 
 // ============= ITALIAN GAME (of-4) =============
 addVariations("of-4", [

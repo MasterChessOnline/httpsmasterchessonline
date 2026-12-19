@@ -15,7 +15,7 @@ import {
 import { forwardRef, useRef, useState } from "react";
 import { useDailyMissions, type MissionWithProgress } from "@/hooks/use-daily-missions";
 import { useAuth } from "@/contexts/AuthContext";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { toast } from "sonner";
 
 const previewMissions: MissionWithProgress[] = [

@@ -6,11 +6,11 @@ import { usePieceGlyphs } from "@/lib/piece-glyphs";
 import type { MoveStep } from "./InteractiveBoard";
 
 interface Props {
-  startFen?: string;
+  startFen?: string | undefined;
   moves: MoveStep[];
   orientation?: "white" | "black";
   title?: string;
-  onTryIt?: () => void;
+  onTryIt?: (() => void) | undefined;
 }
 
 const SPEEDS = [0.75, 1, 1.5] as const;
@@ -23,7 +23,7 @@ export default function AutoBoardPlayer({ startFen, moves, orientation = "white"
   const [idx, setIdx] = useState(0); // number of moves played
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<number>(1);
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
 
   // Precompute every frame (fen + last move squares)
   const frames = useMemo(() => {
@@ -59,7 +59,7 @@ export default function AutoBoardPlayer({ startFen, moves, orientation = "white"
       const Ctx = window.AudioContext || (window as any).webkitAudioContext;
       const ctx = new Ctx();
       const o = ctx.createOscillator(); const g = ctx.createGain();
-      o.frequency.value = frames[idx].capture ? 220 : 440;
+      o.frequency.value = frames[idx]?.capture ? 220 : 440;
       g.gain.setValueAtTime(0.08, ctx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
       o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.12);
@@ -67,7 +67,7 @@ export default function AutoBoardPlayer({ startFen, moves, orientation = "white"
     } catch { /* no audio */ }
   }, [idx, frames]);
 
-  const frame = frames[idx];
+  const frame = frames[idx]!;
   const board = useMemo(() => new Chess(frame.fen).board(), [frame.fen]);
   const rows = orientation === "white" ? board : [...board].reverse().map((r) => [...r].reverse());
   const seconds = Math.round((total * BASE_MS) / speed / 1000);

@@ -33,7 +33,7 @@ export default function GuessTheMove() {
   const [completed, setCompleted] = useState(false);
   const [attempts, setAttempts] = useState(0);
 
-  const position = POSITIONS[currentIndex];
+  const position = POSITIONS[currentIndex]!;
   const game = useMemo(() => {
     const g = new Chess(position.fen);
     return g;

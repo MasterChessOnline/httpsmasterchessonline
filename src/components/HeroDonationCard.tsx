@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Heart, Users, ArrowRight, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { useDonationProgress } from "@/hooks/use-donation-progress";

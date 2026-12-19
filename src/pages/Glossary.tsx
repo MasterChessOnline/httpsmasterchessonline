@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { BookOpen, Search } from "lucide-react";

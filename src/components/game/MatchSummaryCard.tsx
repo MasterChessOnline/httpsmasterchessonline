@@ -4,7 +4,7 @@ import { Share2, Trophy, Crown } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { detectOpening } from "@/lib/openings-detector";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { toast } from "sonner";
 
 interface Props {
@@ -33,7 +33,7 @@ export default function MatchSummaryCard({ pgn, result, whiteName, blackName, ra
     for (const san of c.history()) {
       replay.move(san);
       let bal = 0;
-      for (const ch of replay.fen().split(" ")[0]) {
+      for (const ch of replay.fen().split(" ")[0]!) {
         if (ch === "/" || /[1-8]/.test(ch)) continue;
         const v = PV[ch.toLowerCase()] ?? 0;
         bal += ch === ch.toUpperCase() ? v : -v;

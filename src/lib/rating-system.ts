@@ -132,9 +132,9 @@ export async function applyBotRatingChange(opts: {
     bot_rating: finalCalc.newRating,
     bot_games_played: opts.gamesPlayed + 1,
   };
-  if (opts.result === "win") updates.bot_games_won = (await getBotStat(opts.userId, "bot_games_won")) + 1;
-  else if (opts.result === "loss") updates.bot_games_lost = (await getBotStat(opts.userId, "bot_games_lost")) + 1;
-  else updates.bot_games_drawn = (await getBotStat(opts.userId, "bot_games_drawn")) + 1;
+  if (opts.result === "win") updates["bot_games_won"] = (await getBotStat(opts.userId, "bot_games_won")) + 1;
+  else if (opts.result === "loss") updates["bot_games_lost"] = (await getBotStat(opts.userId, "bot_games_lost")) + 1;
+  else updates["bot_games_drawn"] = (await getBotStat(opts.userId, "bot_games_drawn")) + 1;
 
   const { error: profErr } = await supabase.from("profiles").update(updates as any).eq("user_id", opts.userId);
   if (profErr) console.error("Bot rating save failed", profErr);
@@ -189,10 +189,10 @@ export async function applyBotRatingChange(opts: {
         emitMatchResult({
           outcome: opts.result,
           coinsEarned: award?.total ?? 0,
-          coinsBase: award?.base,
-          streakBonus: award?.streak_bonus,
-          firstWinBonus: award?.first_win_bonus,
-          newBalance: award?.balance,
+          ...(award?.base !== undefined ? { coinsBase: award.base } : {}),
+          ...(award?.streak_bonus !== undefined ? { streakBonus: award.streak_bonus } : {}),
+          ...(award?.first_win_bonus !== undefined ? { firstWinBonus: award.first_win_bonus } : {}),
+          ...(award?.balance !== undefined ? { newBalance: award.balance } : {}),
           ratingChange: finalCalc.change,
           newRating: finalCalc.newRating,
           opponentLabel: opts.botLabel,

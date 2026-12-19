@@ -1,6 +1,6 @@
 // Single component used by all SEO landing routes. Looks up the config
 // by the route path and renders the reusable template.
-import { useLocation, Navigate } from "react-router-dom";
+import { useLocation, Navigate } from "@/lib/router-compat";
 import SeoLandingPage from "@/components/SeoLandingPage";
 import { SR_LANDINGS } from "@/lib/seo-landings-sr";
 import { EN_LANDINGS } from "@/lib/seo-landings-en";

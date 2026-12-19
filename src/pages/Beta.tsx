@@ -65,6 +65,7 @@ export default function Beta() {
     }
     setMyVote(key);
     toast.success("Vote recorded");
+    return undefined;
   };
 
   return (

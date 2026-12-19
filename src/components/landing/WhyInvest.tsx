@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { TrendingUp, Target, Shield, Globe2, Rocket, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 
 const blocks = [

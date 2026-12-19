@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { Chess, Square } from "chess.js";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";

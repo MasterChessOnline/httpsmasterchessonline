@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "@/lib/router-compat";
 import { useRef, useState } from "react";
 import { Download, Copy, Twitter, Check, Flame } from "lucide-react";
 import Seo from "@/components/Seo";

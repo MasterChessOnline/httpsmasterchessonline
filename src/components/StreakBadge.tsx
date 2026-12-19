@@ -51,9 +51,9 @@ export default function StreakBadge({ streak, best, size = "md", showBest = fals
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: "spring", stiffness: 320, damping: 18 }}
       className={`inline-flex items-center rounded-full border font-bold tabular-nums ${sizeCls} ${s.bg} ${s.border} ${s.text}`}
-      style={tier === "legendary" || tier === "fire"
-        ? { boxShadow: `0 0 14px hsl(var(--primary) / 0.25)` }
-        : undefined}
+      {...(tier === "legendary" || tier === "fire"
+        ? { style: { boxShadow: `0 0 14px hsl(var(--primary) / 0.25)` } }
+        : {})}
     >
       <s.Icon className={iconSize} />
       <span>{streak} streak</span>

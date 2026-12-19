@@ -18,11 +18,11 @@ import RatingChange from "@/components/RatingChange";
 import { playChessSound } from "@/lib/chess-sounds";
 import { triggerHaptic } from "@/lib/haptics";
 import { useAuth } from "@/contexts/AuthContext";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import DynamicBackground from "@/components/DynamicBackground";
 import GameStatusOverlay from "@/components/chess/GameStatusOverlay";
 import GameEndOverlay, { type GameEndVariant } from "@/components/effects/GameEndOverlay";
@@ -77,7 +77,7 @@ const TC_PRESET_BY_PARAM: Record<string, number> = {
 function resolveTcParam(raw: string): number {
   if (!raw) return 4;
   const key = raw.toLowerCase().trim();
-  if (key in TC_PRESET_BY_PARAM) return TC_PRESET_BY_PARAM[key];
+  if (key in TC_PRESET_BY_PARAM) return TC_PRESET_BY_PARAM[key]!;
   // Try matching by label (e.g. "1+0", "3+0", "15+10")
   const idx = TIME_CONTROLS.findIndex((t) => t.label.toLowerCase() === key);
   return idx >= 0 ? idx : 4;
@@ -150,7 +150,7 @@ const PlayOnline = () => {
   const { toast, dismiss } = useToast();
   const boardFocusRef = useRef<HTMLDivElement>(null);
 
-  const tc = TIME_CONTROLS[timeControlIdx];
+  const tc = TIME_CONTROLS[timeControlIdx]!;
   const unlimited = tc.seconds === 0;
   const [whiteTime, setWhiteTime] = useState(tc.seconds);
   const [blackTime, setBlackTime] = useState(tc.seconds);
@@ -517,7 +517,7 @@ const PlayOnline = () => {
       else { bt += inc; setBlackTime(bt); }
     }
 
-    let finish: { result: string; endReason: Parameters<typeof endGame>[1] } | undefined;
+    let finish: { result: string; endReason: NonNullable<Parameters<typeof endGame>[1]> } | undefined;
     if (live.isCheckmate()) {
       finish = { result: live.turn() === "w" ? "0-1" : "1-0", endReason: "checkmate" };
       playChessSound("move");
@@ -924,7 +924,7 @@ const PlayOnline = () => {
               </p>
               <div className="grid grid-cols-4 sm:grid-cols-6 gap-1.5">
                 {TIME_CONTROLS.filter((_, i) => i < TIME_CONTROLS.length - 1).map((t, i) => (
-                  <button key={t.label} onClick={() => { setTimeControlIdx(i); setWhiteTime(TIME_CONTROLS[i].seconds); setBlackTime(TIME_CONTROLS[i].seconds); }}
+                  <button key={t.label} onClick={() => { setTimeControlIdx(i); setWhiteTime(TIME_CONTROLS[i]!.seconds); setBlackTime(TIME_CONTROLS[i]!.seconds); }}
                     disabled={onlineStatus === "searching"}
                     className={`rounded-lg px-2 py-2.5 text-center transition-all border text-xs font-medium ${timeControlIdx === i ? "border-primary bg-primary/10 text-primary" : "border-border/50 bg-muted/20 text-muted-foreground hover:border-primary/30"} disabled:opacity-50`}>
                     {t.label}
@@ -1110,7 +1110,7 @@ const PlayOnline = () => {
                   {boardFlipped ? "♔" : "♚"}
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-foreground flex items-center"><CountryFlag country={opponentProfile?.country} country_flag={opponentProfile?.country_flag} />{opponentProfile?.display_name || "Opponent"}</p>
+                  <p className="text-sm font-medium text-foreground flex items-center"><CountryFlag {...(opponentProfile?.country !== undefined ? { country: opponentProfile.country } : {})} {...(opponentProfile?.country_flag !== undefined ? { country_flag: opponentProfile.country_flag } : {})} />{opponentProfile?.display_name || "Opponent"}</p>
                   <p className="text-[10px] text-muted-foreground">{opponentProfile?.rating || "?"} ELO</p>
                 </div>
               </div>
@@ -1179,7 +1179,7 @@ const PlayOnline = () => {
                   if (game.isCheck()) return "check";
                   return null;
                 })()}
-                subtitle={isGameOver ? statusText : undefined}
+                {...(isGameOver ? { subtitle: statusText } : {})}
               />
 
               {/* End-of-game overlay — covers the board only (not full screen).
@@ -1203,7 +1203,7 @@ const PlayOnline = () => {
                       : null
                   }
                   reason={statusText}
-                  myColor={myColor === "w" ? "white" : myColor === "b" ? "black" : undefined}
+                  {...(myColor === "w" ? { myColor: "white" as const } : myColor === "b" ? { myColor: "black" as const } : {})}
                 />
               )}
             </div>

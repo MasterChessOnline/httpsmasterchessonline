@@ -6,7 +6,7 @@
  * one of them pushes the same single action — Create Free Account. No feature
  * walls, no 25 sections, no invented player counts.
  */
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Swords, Trophy, Coins, Users, Crown, ChevronRight, Gift, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";

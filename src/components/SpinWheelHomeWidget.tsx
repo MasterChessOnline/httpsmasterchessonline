@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Coins, Sparkles, Gift } from "lucide-react";
 import { useEffect, useState } from "react";

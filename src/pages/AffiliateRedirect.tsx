@@ -2,7 +2,7 @@
 // Used by partner creators (e.g. the IT influencer Nikola is meeting) so we
 // can attribute signups and tournament joins back to their share link.
 import { useEffect } from "react";
-import { Navigate, useParams, useSearchParams } from "react-router-dom";
+import { Navigate, useParams, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 
 export default function AffiliateRedirect() {

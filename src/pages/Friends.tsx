@@ -19,7 +19,7 @@ import {
   Bell,
   Share2,
 } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "@/lib/router-compat";
 import GameInviteDialog from "@/components/GameInviteDialog";
 import InviteFriendsCard from "@/components/friends/InviteFriendsCard";
 import { toast } from "sonner";
@@ -493,8 +493,8 @@ const Friends = () => {
             {/* Invite via link / social */}
             <TabsContent value="invite">
               <InviteFriendsCard
-                username={profile?.username}
-                displayName={profile?.display_name}
+                {...(profile?.username !== undefined ? { username: profile.username } : {})}
+                {...(profile?.display_name !== undefined ? { displayName: profile.display_name } : {})}
               />
             </TabsContent>
           </Tabs>

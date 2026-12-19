@@ -48,7 +48,7 @@ export const SOUND_PACKS: SoundPack[] = [
   { key: "silk",    label: "Silk",            description: "Velvety whisper",              pitch: 0.85, bassDb: 6.5, trebleDb: -8.0, bodyMix: 0.50, masterGain: 0.70, threshold: -20 },
 ];
 
-let activePack: SoundPack = SOUND_PACKS[0];
+let activePack: SoundPack = SOUND_PACKS[0]!;
 
 // User-controlled master volume (0.0 – 1.0) and global mute. Layered on top
 // of activePack.masterGain so the user can keep the warm "Wood" character
@@ -93,7 +93,7 @@ export function setMuted(m: boolean) {
 }
 
 export function applySoundPack(packKey: string) {
-  const pack = SOUND_PACKS.find(p => p.key === packKey) || SOUND_PACKS[0];
+  const pack = SOUND_PACKS.find(p => p.key === packKey) || SOUND_PACKS[0]!;
   activePack = pack;
   // Rebuild the bus on next play so new EQ values apply.
   if (audioCtx) {

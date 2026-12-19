@@ -3,7 +3,7 @@
 // every real donation immediately unlocks the badge described on /supporter.
 import { useEffect, useState } from "react";
 import { Coffee, Sparkles, Crown } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 
 type Tier = "coffee" | "gold" | "legend";

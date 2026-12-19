@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import ReactMarkdown from "react-markdown";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, Sparkles, Brain, Target, BookOpen, TrendingUp, Crown, ChevronsDown, Wand2, ClipboardPaste } from "lucide-react";

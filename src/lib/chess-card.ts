@@ -287,8 +287,8 @@ function buildSummary(name: string, skills: SkillScore[], agg: AggregateMetrics,
     return "No rated games yet — play a few games to unlock your personalised Chess Card analytics.";
   }
   const sorted = [...skills].sort((a, b) => b.score - a.score);
-  const top = sorted[0];
-  const weakest = sorted[sorted.length - 1];
+  const top = sorted[0]!;
+  const weakest = sorted[sorted.length - 1]!;
 
   const styleParts: string[] = [];
   if (top.key === "tactics" || top.key === "middlegame") styleParts.push("aggressive, tactical player");
@@ -308,8 +308,8 @@ export function computeChessCard(userId: string, rating: number, games: ChessCar
   const skills = computeSkills(rating, agg);
   const overallScore = Math.round(skills.reduce((s, k) => s + k.score, 0) / skills.length);
   const sorted = [...skills].sort((a, b) => b.score - a.score);
-  const topStrength = agg.games > 0 ? sorted[0].key : null;
-  const topWeakness = agg.games >= 5 ? sorted[sorted.length - 1].key : null;
+  const topStrength = agg.games > 0 ? sorted[0]!.key : null;
+  const topWeakness = agg.games >= 5 ? sorted[sorted.length - 1]!.key : null;
   return {
     userId,
     rating,
@@ -337,7 +337,7 @@ export interface CompareRow {
 
 export function compareCards(a: ChessCardProfile, b: ChessCardProfile): CompareRow[] {
   return a.skills.map((sa, i) => {
-    const sb = b.skills[i];
+    const sb = b.skills[i]!;
     return {
       key: sa.key,
       label: sa.label,

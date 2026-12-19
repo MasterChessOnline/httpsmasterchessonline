@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Crown, Swords, Share2, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ export default function BeatMe() {
   const navigate = useNavigate();
 
   // Self-mode: viewing /beat-me without a handle → show share UI
-  const ownerHandle = handleParam ?? (user?.user_metadata?.display_name as string | undefined) ?? "you";
+  const ownerHandle = handleParam ?? (user?.user_metadata?.["display_name"] as string | undefined) ?? "you";
   const tc = params.get("tc") ?? "5+3";
 
   const link = useMemo(() => {

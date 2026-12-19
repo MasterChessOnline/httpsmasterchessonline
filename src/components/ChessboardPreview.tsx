@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Clock, Zap, Timer, Coffee, Crown } from "lucide-react";
 import { motion } from "framer-motion";

@@ -83,7 +83,7 @@ export default function CanvasSpinWheel({
     for (let i = 0; i < n; i++) {
       const start = i * segAngle - Math.PI / 2;
       const end = start + segAngle;
-      const seg = segs[i];
+      const seg = segs[i]!;
 
       // Wedge
       const grad = ctx.createRadialGradient(0, 0, r * 0.15, 0, 0, r);

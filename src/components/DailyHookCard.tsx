@@ -2,7 +2,7 @@
 // only), because most first-time visitors never sign up on visit #1 — the streak
 // is what brings them back, and the streak is what signup then protects.
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Flame, Gift, Target, Sparkles, Clock } from "lucide-react";
 import { getGuestProgress } from "@/lib/guestProgress";
 
@@ -59,7 +59,7 @@ export default function DailyHookCard({ className = "" }: { className?: string }
     setState(checkIn());
   }, []);
 
-  const task = TASKS[dayIndex() % TASKS.length];
+  const task = TASKS[dayIndex() % TASKS.length]!;
   const day = Math.max(1, state.streak);
   const dots = Array.from({ length: 7 }, (_, i) => i < ((day - 1) % 7) + 1);
 

@@ -1,4 +1,4 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link, Navigate } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { ChevronLeft, Crown } from "lucide-react";
 import Seo from "@/components/Seo";
@@ -19,7 +19,7 @@ export default function GrandmasterDetail() {
   const faq = grandmasterFaq(g);
   const game = g.bestGameSlug ? getFamousGame(g.bestGameSlug) : null;
   const related = GRANDMASTERS.filter((x) => x.slug !== g.slug).slice(0, 4);
-  const nextGm = GRANDMASTERS[(GRANDMASTERS.findIndex((x) => x.slug === g.slug) + 1) % GRANDMASTERS.length];
+  const nextGm = GRANDMASTERS[(GRANDMASTERS.findIndex((x) => x.slug === g.slug) + 1) % GRANDMASTERS.length]!;
 
 
   return (

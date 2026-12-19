@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -68,7 +68,7 @@ export default function MatchStory() {
   const share = async () => {
     // Use edge function URL so crawlers (WhatsApp/Discord/X) get rich preview
     // with real player names + result. Humans get redirected to /game/:id/story.
-    const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+    const projectId = import.meta.env["VITE_SUPABASE_PROJECT_ID"];
     const shareUrl = projectId
       ? `https://${projectId}.supabase.co/functions/v1/og-match-story?id=${id}`
       : window.location.href;

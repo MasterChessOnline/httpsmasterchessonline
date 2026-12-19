@@ -1,6 +1,6 @@
 // Homepage / landing page supporter CTA. No paywall framing — just a soft
 // "tip the project" card. Routes to /supporter for the full checkout flow.
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Heart, Coffee, Sparkles, Crown } from "lucide-react";
 import DonationProgressBar from "@/components/DonationProgressBar";

@@ -59,7 +59,7 @@ function pickMessageForToday() {
   // day always picks the same one (idempotent across re-renders/re-opens).
   const start = new Date(now.getFullYear(), 0, 0);
   const dayOfYear = Math.floor((now.getTime() - start.getTime()) / 86400000);
-  return POOL[dayOfYear % POOL.length];
+  return POOL[dayOfYear % POOL.length]!;
 }
 
 async function fireReminder() {

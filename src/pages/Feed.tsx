@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -189,6 +189,7 @@ export default function Feed() {
         ),
       );
     }
+    return undefined;
   };
 
   const loadComments = async (item: FeedItem) => {
@@ -233,6 +234,7 @@ export default function Feed() {
       [item.id]: [...(openComments[item.id] ?? []), { ...(data as any), profile: prof }],
     });
     setCommentDraft({ ...commentDraft, [item.id]: "" });
+    return undefined;
   };
 
   return (

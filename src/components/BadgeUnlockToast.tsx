@@ -44,7 +44,7 @@ export default function BadgeUnlockToast({ badges, onDismiss }: BadgeUnlockToast
         </div>
         <div className="space-y-2">
           {badges.map((badge, i) => {
-            const tier = TIER_COLORS[badge.tier] ?? TIER_COLORS.bronze;
+            const tier = TIER_COLORS[badge.tier] ?? TIER_COLORS["bronze"]!;
             const Icon = ICON_MAP[badge.icon] ?? Award;
             return (
               <motion.div

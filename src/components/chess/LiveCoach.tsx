@@ -159,7 +159,7 @@ function getHangingPieces(game: Chess, color: "w" | "b"): string[] {
 
   for (let r = 0; r < 8; r++) {
     for (let f = 0; f < 8; f++) {
-      const piece = board[r][f];
+      const piece = board[r]![f];
       if (piece && piece.color === color && piece.type !== "k") {
         const sq = `${files[f]}${ranks[r]}`;
         if (threatened.includes(sq)) {
@@ -238,7 +238,7 @@ export default function LiveCoach({
 
     const newEval = quickEval(game);
     const prevEval = prevEvalRef.current;
-    const lastSan = moveHistory[moveHistory.length - 1];
+    const lastSan = moveHistory[moveHistory.length - 1]!;
     const moveColor: "w" | "b" = moveHistory.length % 2 === 1 ? "w" : "b";
     const isPlayerMove = moveColor === playerColor;
 

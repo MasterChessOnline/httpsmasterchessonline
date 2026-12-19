@@ -1,7 +1,7 @@
 // Thin ribbon under the navbar pointing at today's Daily Endgame.
 // Hides once today's drill is solved, and is dismissable for the session.
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { Flame, X } from "lucide-react";
 import { getDailyDrill, getStreak, isDoneToday } from "@/lib/daily-endgame";
 
@@ -24,7 +24,7 @@ export default function DailyEndgameRibbon() {
   }, [location.pathname]);
 
   const onEndgamePage = location.pathname.startsWith("/endgames");
-  const inGame = typeof document !== "undefined" && document.body.dataset.gameActive === "true";
+  const inGame = typeof document !== "undefined" && document.body.dataset["gameActive"] === "true";
   const onPlayPage = location.pathname === "/play" || location.pathname.startsWith("/play/") || location.pathname === "/play-guest";
   if (hidden || onEndgamePage || inGame || onPlayPage) return null;
 

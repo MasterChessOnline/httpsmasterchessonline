@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { Chess, Square } from "chess.js";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -82,9 +82,9 @@ export default function DailyMate() {
     if (moves.length === 0) return;
     const t = setTimeout(() => {
       // Defender picks any legal move (random; chess.js will be checkmated if puzzle is correct)
-      const m = moves[Math.floor(Math.random() * moves.length)];
+      const m = moves[Math.floor(Math.random() * moves.length)]!;
       const next = new Chess(game.fen());
-      next.move({ from: m.from, to: m.to, promotion: m.promotion });
+      next.move({ from: m.from, to: m.to, ...(m.promotion !== undefined ? { promotion: m.promotion } : {}) });
       setLastMove({ from: m.from, to: m.to });
       setGame(next);
     }, 380);
@@ -217,7 +217,7 @@ export default function DailyMate() {
               </div>
               {showHint && (
                 <p className="text-xs text-amber-300 mt-2">
-                  Key piece moves to <strong>{puzzle.firstMoves[0].replace(/[^a-h1-8]/g, "").slice(-2) || "the critical square"}</strong>. Look for forcing checks.
+                  Key piece moves to <strong>{puzzle.firstMoves[0]!.replace(/[^a-h1-8]/g, "").slice(-2) || "the critical square"}</strong>. Look for forcing checks.
                 </p>
               )}
             </Card>

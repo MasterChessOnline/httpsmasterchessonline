@@ -93,7 +93,7 @@ export function useLessonProgress() {
     if (!user) return;
 
     const now = new Date().toISOString();
-    const today = new Date().toISOString().split("T")[0];
+    const today = new Date().toISOString().split("T")[0]!;
 
     // Upsert lesson progress
     await supabase.from("lesson_progress").upsert({

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { ShoppingBag, Coins, ChevronRight } from "lucide-react";
 import { SHOP_ITEMS, RARITY_META } from "@/lib/shop-data";

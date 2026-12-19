@@ -13,7 +13,7 @@ const FALLBACK_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=MasterChess+masterchess.live";
 
 const ENV_OVERRIDE =
-  (import.meta.env.VITE_GOOGLE_REVIEW_URL as string | undefined) || "";
+  (import.meta.env["VITE_GOOGLE_REVIEW_URL"] as string | undefined) || "";
 
 export const GOOGLE_REVIEW_URL: string = ENV_OVERRIDE || FALLBACK_MAPS_URL;
 export const GOOGLE_MAPS_URL: string = FALLBACK_MAPS_URL;

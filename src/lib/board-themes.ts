@@ -304,13 +304,13 @@ function readSettings(): Record<string, any> {
 
 /** Apply a board theme by writing CSS variables on :root. Picks up live across the app. */
 export function applyBoardTheme(themeKey: string) {
-  const theme = BOARD_THEMES.find(t => t.key === themeKey) || BOARD_THEMES[0];
+  const theme = BOARD_THEMES.find(t => t.key === themeKey) || BOARD_THEMES[0]!;
   const root = document.documentElement;
   root.style.setProperty("--board-light", theme.light);
   root.style.setProperty("--board-dark", theme.dark);
 }
 
-let activePieceStyle: PieceStyle = PIECE_STYLES[0];
+let activePieceStyle: PieceStyle = PIECE_STYLES[0]!;
 
 export function getActivePieceStyle(): PieceStyle {
   return activePieceStyle;
@@ -318,7 +318,7 @@ export function getActivePieceStyle(): PieceStyle {
 
 /** Apply a piece style — CSS vars + broadcasts an event so React boards re-render with new glyphs. */
 export function applyPieceStyle(styleKey: string) {
-  const style = PIECE_STYLES.find(s => s.key === styleKey) || PIECE_STYLES[0];
+  const style = PIECE_STYLES.find(s => s.key === styleKey) || PIECE_STYLES[0]!;
   activePieceStyle = style;
   const root = document.documentElement;
   root.style.setProperty("--piece-white", style.render.whiteFill);
@@ -343,7 +343,7 @@ export function onPieceStyleChange(listener: () => void): () => void {
 export function bootstrapVisualSettings() {
   if (typeof window === "undefined") return;
   const s = readSettings();
-  if (s.boardTheme) applyBoardTheme(s.boardTheme);
+  if (s["boardTheme"]) applyBoardTheme(s["boardTheme"]);
   // Sitewide Merida migration: one-time force-set Merida as the default piece set.
   // Users can still pick a different style in Settings after this migration runs.
   const MIGRATION_FLAG = "mc.pieces.merida.v1";
@@ -354,9 +354,9 @@ export function bootstrapVisualSettings() {
       parsed.pieceStyle = "merida";
       localStorage.setItem("chess-settings", JSON.stringify(parsed));
       localStorage.setItem(MIGRATION_FLAG, "1");
-      s.pieceStyle = "merida";
+      s["pieceStyle"] = "merida";
     }
   } catch {}
-  const validKey = PIECE_STYLES.find(p => p.key === s.pieceStyle)?.key || "merida";
+  const validKey = PIECE_STYLES.find(p => p.key === s["pieceStyle"])?.key || "merida";
   applyPieceStyle(validKey);
 }

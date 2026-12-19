@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { trackSignupCta } from "@/lib/funnel";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, Crown, Globe, Swords, Palette } from "lucide-react";
 import shadowImg from "@/assets/home-shadow-set.jpg";
 

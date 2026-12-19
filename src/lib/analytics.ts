@@ -41,8 +41,8 @@ export function bootstrapAnalytics(): void {
   if (bootstrapped || typeof window === "undefined") return;
   bootstrapped = true;
 
-  const META = import.meta.env.VITE_META_PIXEL_ID as string | undefined;
-  const TIKTOK = import.meta.env.VITE_TIKTOK_PIXEL_ID as string | undefined;
+  const META = import.meta.env["VITE_META_PIXEL_ID"] as string | undefined;
+  const TIKTOK = import.meta.env["VITE_TIKTOK_PIXEL_ID"] as string | undefined;
 
   // GA4 is loaded by <Analytics /> component (SPA page_view on route change).
   window.dataLayer = window.dataLayer || [];
@@ -63,7 +63,7 @@ export function bootstrapAnalytics(): void {
       const t = b.createElement(e) as HTMLScriptElement;
       t.async = true;
       t.src = v;
-      const s = b.getElementsByTagName(e)[0];
+      const s = b.getElementsByTagName(e)[0]!;
       s.parentNode?.insertBefore(t, s);
     })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     window.fbq?.("init", META);

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Loader2, Sparkles, BookOpen, GraduationCap, Lightbulb, Target, Trophy, AlertCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { OpeningEntry } from "@/lib/openings-detector";
 import { classifyGame, ClassifiedMove, Verdict } from "@/lib/move-classifier";
 

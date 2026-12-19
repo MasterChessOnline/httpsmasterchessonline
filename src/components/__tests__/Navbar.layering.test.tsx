@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "@/lib/router-compat";
 import Navbar from "@/components/Navbar";
 import DepthLayers from "@/components/DepthLayers";
 import DynamicBackground from "@/components/DynamicBackground";

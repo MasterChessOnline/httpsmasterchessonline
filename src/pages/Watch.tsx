@@ -2,7 +2,7 @@
 // Guests can watch without an account: it gives ad traffic something to do in
 // the first 5 seconds and keeps them on the site (dwell time = ranking signal).
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Eye, Loader2, Timer, Swords } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";

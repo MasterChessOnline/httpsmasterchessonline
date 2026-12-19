@@ -10,7 +10,7 @@ import {
   Target, Flame, Zap, Trophy, RotateCcw, Lightbulb,
   CheckCircle, XCircle, Clock, Calendar, Loader2, Coins, Sparkles, Crown, Lock,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   getDailyTierPuzzles,
@@ -27,7 +27,7 @@ const COINS_KEY = "mc.coins.v1";
 const XP_KEY = "mc.xp.v1";
 
 function todayStr() {
-  return new Date().toISOString().split("T")[0];
+  return new Date().toISOString().split("T")[0]!;
 }
 function solvedKey(tier: DailyTier) {
   return `mc.daily.solved.${tier}.v1`;
@@ -53,7 +53,7 @@ function markSolvedToday(tier: DailyTier, xp: number, coins: number) {
     let next = cur;
     if (cur.lastSolvedDay !== today) {
       const y = new Date(); y.setUTCDate(y.getUTCDate() - 1);
-      const yesterday = y.toISOString().split("T")[0];
+      const yesterday = y.toISOString().split("T")[0]!;
       next = {
         streak: cur.lastSolvedDay === yesterday ? cur.streak + 1 : 1,
         lastSolvedDay: today,
@@ -139,11 +139,11 @@ function PuzzleSolver({ puzzle, tier, onSolved, onBack, replayMode }: SolverProp
     if (playerTurn) return;
     if (moveIndex >= puzzle.solutionUci.length) return;
     const t = setTimeout(() => {
-      const uci = puzzle.solutionUci[moveIndex];
+      const uci = puzzle.solutionUci[moveIndex]!;
       const next = new Chess(game.fen());
       const mv = next.move({
         from: uci.slice(0, 2), to: uci.slice(2, 4),
-        promotion: uci.length > 4 ? uci[4] : undefined,
+        ...(uci.length > 4 ? { promotion: uci[4]! } : {}),
       });
       if (mv) {
         setGame(next);
@@ -187,7 +187,7 @@ function PuzzleSolver({ puzzle, tier, onSolved, onBack, replayMode }: SolverProp
     }
 
     // A legal move was completed — now validate against the puzzle solution.
-    const expected = puzzle.solutionUci[moveIndex];
+    const expected = puzzle.solutionUci[moveIndex]!;
     const tryUci = `${selectedSquare}${square}`;
     const isMatch =
       tryUci === expected ||
@@ -198,7 +198,7 @@ function PuzzleSolver({ puzzle, tier, onSolved, onBack, replayMode }: SolverProp
       const next = new Chess(game.fen());
       const mv = next.move({
         from: selectedSquare, to: square,
-        promotion: expected.length > 4 ? expected[4] : "q",
+        promotion: expected.length > 4 ? expected[4]! : "q",
       });
       if (mv) {
         setGame(next);

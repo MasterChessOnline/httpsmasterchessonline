@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Crown, Play, Trophy } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 

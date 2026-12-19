@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { useParams, useSearchParams, Link } from "react-router-dom";
+import { useParams, useSearchParams, Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Chess } from "chess.js";
 import { Button } from "@/components/ui/button";
@@ -76,15 +76,15 @@ export default function Study() {
     const g = new Chess();
     if (viewIndex < 0) return g;
     for (let i = 0; i <= Math.min(viewIndex, history.length - 1); i++) {
-      const m = history[i];
-      g.move({ from: m.from, to: m.to, promotion: m.promotion });
+      const m = history[i]!;
+      g.move({ from: m.from, to: m.to, ...(m.promotion !== undefined ? { promotion: m.promotion } : {}) });
     }
     return g;
   }, [game, history, viewIndex]);
 
   const lastMove = useMemo(() => {
     if (!history.length || viewIndex < 0) return null;
-    const m = history[Math.min(viewIndex, history.length - 1)];
+    const m = history[Math.min(viewIndex, history.length - 1)]!;
     return { from: m.from, to: m.to };
   }, [history, viewIndex]);
 

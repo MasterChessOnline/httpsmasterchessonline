@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -75,6 +75,7 @@ export default function StreamerApply() {
     if (error) return toast.error(error.message);
     setSubmitted(true);
     toast.success("Application sent — we reply within 48h.");
+    return undefined;
   };
 
   return (

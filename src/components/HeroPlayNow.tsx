@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { getLandingVariant, playNowHref } from "@/lib/landingVariants";

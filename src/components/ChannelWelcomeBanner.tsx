@@ -5,7 +5,7 @@
 // The ?src param is also persisted to localStorage so later navigations still
 // know where the visitor came from, and it's logged to the analytics table.
 import { useEffect, useState } from "react";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowRight } from "lucide-react";
 

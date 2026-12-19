@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { Coins, ArrowLeft, Lock, Check, Sparkles, Gift } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -196,7 +196,7 @@ function ItemCard({
       <div className="relative h-48 bg-gradient-to-br from-zinc-900 via-black to-zinc-900 flex items-center justify-center overflow-hidden p-4">
         {preview.kind === "board" ? (
           <div className="w-full max-w-[160px]">
-            <BoardSwatch light={preview.light} dark={preview.dark} size={8} themeKey={preview.themeKey} />
+            <BoardSwatch light={preview.light} dark={preview.dark} size={8} {...(preview.themeKey !== undefined ? { themeKey: preview.themeKey } : {})} />
           </div>
         ) : preview.kind === "pieces" ? (
           <div className="w-full max-w-[220px]">
@@ -267,7 +267,7 @@ function UnlockOverlay({ item, onClose }: { item: ShopItem | null; onClose: () =
             </div>
             <div className="mt-5 flex items-center justify-center">
               {preview.kind === "board" ? (
-                <div className="w-44"><BoardSwatch light={preview.light} dark={preview.dark} size={8} themeKey={preview.themeKey} /></div>
+                <div className="w-44"><BoardSwatch light={preview.light} dark={preview.dark} size={8} {...(preview.themeKey !== undefined ? { themeKey: preview.themeKey } : {})} /></div>
               ) : preview.kind === "pieces" ? (
                 <div className="w-64"><PieceSetPreview style={preview.style} rich /></div>
               ) : (

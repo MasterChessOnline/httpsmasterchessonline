@@ -1,5 +1,5 @@
 import { Crown, TrendingUp } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useDailyKing } from "@/hooks/use-daily-king";
 
 /**

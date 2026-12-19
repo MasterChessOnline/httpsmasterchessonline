@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Crown, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -22,9 +22,9 @@ function lastSevenDays() {
 /** Streak of consecutive 1-hour days ending today (or yesterday when today isn't done). Mirrors shop_token_streak in the database. */
 export function tokenStreak(secondsByDay: Record<string, number>, days: string[]) {
   let i = days.length - 1;
-  if ((secondsByDay[days[i]] ?? 0) < HOUR) i--;
+  if ((secondsByDay[days[i]!] ?? 0) < HOUR) i--;
   let n = 0;
-  while (i >= 0 && (secondsByDay[days[i]] ?? 0) >= HOUR) { n++; i--; }
+  while (i >= 0 && (secondsByDay[days[i]!] ?? 0) >= HOUR) { n++; i--; }
   return n;
 }
 
@@ -50,7 +50,7 @@ export default function MasterTokenCard({ onClaimed }: { onClaimed?: () => void 
 
   const map = data?.map ?? {};
   const streak = tokenStreak(map, days);
-  const today = days[6];
+  const today = days[6]!;
   const todayMin = Math.floor((map[today] ?? 0) / 60);
 
   const claim = async () => {

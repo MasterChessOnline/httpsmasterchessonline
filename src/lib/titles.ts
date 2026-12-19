@@ -168,7 +168,7 @@ export function getTitlesForMode(mode: RatingMode = "online"): ChessTitle[] {
 /** Highest title earned for a given rating (or current peak). */
 export function getTitle(rating: number, mode: RatingMode = "online"): ChessTitle {
   const list = getTitlesForMode(mode);
-  let earned: ChessTitle = list[0];
+  let earned: ChessTitle = list[0]!;
   for (const t of list) {
     if (rating >= t.minRating) earned = t;
   }
@@ -180,7 +180,7 @@ export function getNextTitle(rating: number, mode: RatingMode = "online"): Chess
   const list = getTitlesForMode(mode);
   const current = getTitle(rating, mode);
   const idx = list.findIndex((t) => t.key === current.key);
-  return idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+  return idx >= 0 && idx < list.length - 1 ? list[idx + 1]! : null;
 }
 
 /** Progress (0..100) toward the next title. */
@@ -204,7 +204,7 @@ export function getTitleByKey(key: string | null | undefined): ChessTitle | null
  * Used to ensure titles never downgrade.
  */
 export function maxTitleKey(a: string | null | undefined, b: string | null | undefined): string {
-  const ta = getTitleByKey(a) ?? TITLES[0];
-  const tb = getTitleByKey(b) ?? TITLES[0];
+  const ta = getTitleByKey(a) ?? TITLES[0]!;
+  const tb = getTitleByKey(b) ?? TITLES[0]!;
   return ta.minRating >= tb.minRating ? ta.key : tb.key;
 }

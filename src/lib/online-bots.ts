@@ -11,7 +11,7 @@ export function matchBot(playerRating: number): OnlineBotProfile {
   );
   // Pick from top 8 closest, randomly — gives variety while staying near level
   const pool = sorted.slice(0, 8);
-  return pool[Math.floor(Math.random() * pool.length)];
+  return pool[Math.floor(Math.random() * pool.length)]!;
 }
 
 // Get random subset of "online" bots for display

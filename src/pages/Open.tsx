@@ -6,7 +6,7 @@
 // Nothing here is estimated or inflated; every figure is read live from the
 // database via the public get_open_stats() aggregate.
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Users, Swords, Radio, CalendarClock, ArrowRight, ShieldCheck } from "lucide-react";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";

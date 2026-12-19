@@ -1,4 +1,4 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link, Navigate } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { ChevronLeft, BookOpen } from "lucide-react";
 import Seo from "@/components/Seo";
@@ -15,7 +15,7 @@ export default function GlossaryTerm() {
   if (!term) return <Navigate to="/learn/glossary" replace />;
 
   const faq = glossaryFaq(term);
-  const nextTerm = GLOSSARY[(GLOSSARY.findIndex(t => t.slug === term.slug) + 1) % GLOSSARY.length];
+  const nextTerm = GLOSSARY[(GLOSSARY.findIndex(t => t.slug === term.slug) + 1) % GLOSSARY.length]!;
   const related = (term.related || [])
     .map(s => GLOSSARY.find(t => t.slug === s))
     .filter(Boolean);

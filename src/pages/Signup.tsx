@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
@@ -131,8 +131,8 @@ const Signup = () => {
   const lookupFide = async (fid: string) => {
     setFideBusy(true); setFideErr(null);
     try {
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/fide-lookup?id=${fid}`;
-      const r = await fetch(url, { headers: { apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY } });
+      const url = `${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/fide-lookup?id=${fid}`;
+      const r = await fetch(url, { headers: { apikey: import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] } });
       const j: any = await r.json().catch(() => ({}));
       if (!j?.name) { setFideFound(null); setFideErr(j?.error || "FIDE profile not found."); return; }
       setFideFound({

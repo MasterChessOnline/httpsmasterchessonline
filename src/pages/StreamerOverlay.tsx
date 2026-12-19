@@ -3,7 +3,7 @@
 // transparent background). Shows: username, ELO, win/loss streak, last move,
 // time on each clock if in active game. Polls every 4s; no auth needed.
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
 import { Crown, Flame, Trophy } from "lucide-react";

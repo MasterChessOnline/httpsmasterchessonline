@@ -35,7 +35,7 @@ export default function MiniFenBoard({
           const key = `${r}-${c}`;
           const svgUrl =
             piece && style.mode === "svg" && style.svgFolder
-              ? `/pieces/${style.svgFolder}/${piece[0]}${piece[1].toUpperCase()}.svg`
+              ? `/pieces/${style.svgFolder}/${piece[0]}${piece[1]!.toUpperCase()}.svg`
               : null;
           return (
             <div
@@ -69,7 +69,7 @@ export default function MiniFenBoard({
                   }}
                 >
                   {piece[0] === "w"
-                    ? style.glyphs[piece[1].toUpperCase() as "K"]
+                    ? style.glyphs[piece[1]!.toUpperCase() as "K"]
                     : style.glyphs[piece[1] as "k"]}
                 </span>
               )}
@@ -82,7 +82,7 @@ export default function MiniFenBoard({
 }
 
 function fenToBoard(fen: string): (string | null)[][] {
-  const rows = fen.split(" ")[0].split("/");
+  const rows = fen.split(" ")[0]!.split("/");
   return rows.map((row) => {
     const out: (string | null)[] = [];
     for (const ch of row) {

@@ -23,8 +23,8 @@ interface Props {
 const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
 
 function squareToXY(sq: string, size: number, orientation: "white" | "black"): { x: number; y: number } {
-  const file = FILES.indexOf(sq[0]);
-  const rank = parseInt(sq[1], 10) - 1;
+  const file = FILES.indexOf(sq[0]!);
+  const rank = parseInt(sq[1]!, 10) - 1;
   const cell = size / 8;
   if (orientation === "white") {
     return { x: file * cell + cell / 2, y: (7 - rank) * cell + cell / 2 };

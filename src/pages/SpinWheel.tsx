@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowLeft, Sparkles, Coins, Gift, Crown, Info, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
@@ -54,7 +54,7 @@ const ODDS: { coins: number; label: string; piece: string; pct: number }[] = [
 function pickSegmentForCoins(coins: number): Segment {
   // Fair mapping: pointer lands on the exact segment that matches the reward.
   const exact = SEGMENTS.find((s) => s.coins === coins);
-  if (!exact) return SEGMENTS[0];
+  if (!exact) return SEGMENTS[0]!;
   return exact;
 }
 
@@ -132,7 +132,7 @@ export default function SpinWheel() {
       [0.1, 0.9, 0.1, 1],
       [0.33, 1, 0.68, 1],
     ];
-    const ease = easings[Math.floor(Math.random() * easings.length)];
+    const ease = easings[Math.floor(Math.random() * easings.length)]!;
     setSpinDuration(dur);
     setSpinEase(ease);
     setShake(true);

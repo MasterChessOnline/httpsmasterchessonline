@@ -21,10 +21,11 @@ export function canNativeShare(data?: ShareInput): boolean {
 }
 
 export async function share(input: ShareInput): Promise<"native" | "clipboard" | "cancelled" | "error"> {
+  const payloadUrl = input.url ?? (typeof window !== "undefined" ? window.location.href : undefined);
   const payload: ShareInput = {
-    title: input.title,
-    text: input.text,
-    url: input.url ?? (typeof window !== "undefined" ? window.location.href : undefined),
+    ...(input.title !== undefined ? { title: input.title } : {}),
+    ...(input.text !== undefined ? { text: input.text } : {}),
+    ...(payloadUrl !== undefined ? { url: payloadUrl } : {}),
   };
 
   if (canNativeShare(payload)) {

@@ -112,16 +112,16 @@ class StockfishEngine {
       const handler: MessageCallback = (msg) => {
         if (msg.startsWith("info") && msg.includes("score")) {
           const depthMatch = msg.match(/depth (\d+)/);
-          if (depthMatch) bestDepth = parseInt(depthMatch[1]);
+          if (depthMatch) bestDepth = parseInt(depthMatch[1]!);
 
           const cpMatch = msg.match(/score cp (-?\d+)/);
           if (cpMatch) {
-            evaluation = parseInt(cpMatch[1]);
+            evaluation = parseInt(cpMatch[1]!);
             mate = null;
           }
 
           const mateMatch = msg.match(/score mate (-?\d+)/);
-          if (mateMatch) mate = parseInt(mateMatch[1]);
+          if (mateMatch) mate = parseInt(mateMatch[1]!);
         }
 
         if (msg.startsWith("bestmove")) {
@@ -164,9 +164,9 @@ class StockfishEngine {
       const handler: MessageCallback = (msg) => {
         if (msg.startsWith("info") && msg.includes("score")) {
           const cpMatch = msg.match(/score cp (-?\d+)/);
-          if (cpMatch) { evaluation = parseInt(cpMatch[1]); mate = null; }
+          if (cpMatch) { evaluation = parseInt(cpMatch[1]!); mate = null; }
           const mateMatch = msg.match(/score mate (-?\d+)/);
-          if (mateMatch) mate = parseInt(mateMatch[1]);
+          if (mateMatch) mate = parseInt(mateMatch[1]!);
         }
 
         if (msg.startsWith("bestmove")) {
@@ -203,16 +203,16 @@ class StockfishEngine {
           const pvMovesMatch = msg.match(/ pv (.+)/);
           if (!pvIdxMatch) return;
 
-          const pvIdx = parseInt(pvIdxMatch[1]);
-          const d = depthMatch ? parseInt(depthMatch[1]) : 0;
-          const pvMoves = pvMovesMatch ? pvMovesMatch[1].split(" ") : [];
+          const pvIdx = parseInt(pvIdxMatch[1]!);
+          const d = depthMatch ? parseInt(depthMatch[1]!) : 0;
+          const pvMoves = pvMovesMatch ? pvMovesMatch[1]!.split(" ") : [];
 
           let evalCp = 0;
           let mateVal: number | null = null;
           const cpMatch = msg.match(/score cp (-?\d+)/);
-          if (cpMatch) evalCp = parseInt(cpMatch[1]);
+          if (cpMatch) evalCp = parseInt(cpMatch[1]!);
           const mateMatch = msg.match(/score mate (-?\d+)/);
-          if (mateMatch) mateVal = parseInt(mateMatch[1]);
+          if (mateMatch) mateVal = parseInt(mateMatch[1]!);
 
           lines.set(pvIdx, { pv: pvMoves, pvSan: [], eval: evalCp, mate: mateVal, depth: d });
         }

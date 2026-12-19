@@ -13,7 +13,8 @@ interface Props {
 
 function milestoneFor(streak: number): number | null {
   for (let i = MILESTONES.length - 1; i >= 0; i--) {
-    if (streak >= MILESTONES[i]) return MILESTONES[i];
+    const m = MILESTONES[i]!;
+    if (streak >= m) return m;
   }
   return null;
 }

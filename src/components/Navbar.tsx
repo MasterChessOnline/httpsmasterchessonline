@@ -3,7 +3,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { LogOut, Trophy, Swords, GraduationCap, Crown, Brain, Play, Award, Star, ChevronDown, Menu, X, Search, Users, BookOpen, FileText, Target, Medal, Radio, Shield, Eye, Zap, Heart, Instagram, User, Settings } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
@@ -131,7 +131,7 @@ const Navbar = () => {
   const [activeTournaments, setActiveTournaments] = useState(0);
   const { user, profile, loading, signOut } = useAuth();
   const location = useLocation();
-  const dropdownTimeout = useRef<ReturnType<typeof setTimeout>>();
+  const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -393,7 +393,7 @@ const Navbar = () => {
                             {section.items
                               .filter(item => !item.auth || user)
                               .map((item, idx) => {
-                                const itemPath = item.href.split(/[#?]/)[0];
+                                const itemPath = item.href.split(/[#?]/)[0]!;
                                 const itemActive = itemPath === "/" ? location.pathname === "/" : location.pathname.startsWith(itemPath);
                                 return (
                                   <div key={item.label}>

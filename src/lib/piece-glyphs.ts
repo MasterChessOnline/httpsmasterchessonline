@@ -18,14 +18,14 @@ export interface PieceArtwork {
 function pieceFileName(pieceKey: string): string {
   // pieceKey is "wk", "bp" etc. → "wK", "bP"
   const color = pieceKey[0];
-  const type = pieceKey[1].toUpperCase();
+  const type = pieceKey[1]!.toUpperCase();
   return `${color}${type}.svg`;
 }
 
 function buildArtwork(pieceKey: string, style: PieceStyle): PieceArtwork | null {
   if (!pieceKey || pieceKey.length !== 2) return null;
   const color = pieceKey[0];
-  const type = pieceKey[1].toLowerCase();
+  const type = pieceKey[1]!.toLowerCase();
   const glyphKey = (color === "w" ? type.toUpperCase() : type) as keyof PieceStyle["glyphs"];
   const symbol = style.glyphs[glyphKey];
   if (!symbol) return null;

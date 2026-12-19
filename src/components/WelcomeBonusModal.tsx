@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Crown, Sparkles, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 const FLAG = "mc:welcome-bonus-seen";
 

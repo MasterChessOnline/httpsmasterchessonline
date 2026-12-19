@@ -54,7 +54,7 @@ export default function VariationsExercise({ variations, fallbackFen, orientatio
 
   if (variations.length === 0) return null;
 
-  const current = variations[active] ?? variations[0];
+  const current = variations[active] ?? variations[0]!;
   const variationId = `${active}-${current.name || "var"}`.slice(0, 100);
 
   // Pre-compute FEN per move so the AI gets full context (not strictly needed; we send SAN).
@@ -180,10 +180,10 @@ export default function VariationsExercise({ variations, fallbackFen, orientatio
           </p>
         )}
         <InteractiveBoard
-          startFen={current.startFen || fallbackFen}
+          {...((current.startFen || fallbackFen) !== undefined ? { startFen: (current.startFen || fallbackFen)! } : {})}
           moves={current.moves}
           orientation={orientation}
-          moveExplanations={moveExplanations}
+          {...(moveExplanations !== undefined ? { moveExplanations } : {})}
           onMoveIndexChange={handleMoveIndexChange}
         />
       </motion.div>
@@ -192,7 +192,7 @@ export default function VariationsExercise({ variations, fallbackFen, orientatio
 
   const coachBlock = (
     <div className="rounded-xl border border-border/50 bg-card/40 p-4 flex flex-col items-center gap-3">
-      <NikolaCoachAvatar voice={voice} transcript={transcript || undefined} onReplay={lastSpokenRef.current ? replayLast : undefined} />
+      <NikolaCoachAvatar voice={voice} {...(transcript ? { transcript } : {})} {...(lastSpokenRef.current ? { onReplay: replayLast } : {})} />
       {aiLoading && (
         <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
           <Loader2 className="w-3 h-3 animate-spin" /> Nikola is preparing the analysis…

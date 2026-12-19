@@ -1,6 +1,6 @@
 // Site-wide "Create free account" bar for visitors without an account.
 // Hidden for signed-in users, on auth pages, and while a board is on screen.
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { Crown, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";

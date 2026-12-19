@@ -2,7 +2,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import Seo from "@/components/Seo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Chess, Square } from "chess.js";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { Crown, RotateCcw, Lightbulb, Check, ArrowLeft, Target } from "lucide-react";
 import ChessBoard from "@/components/chess/ChessBoard";
@@ -37,7 +37,7 @@ function markSolved(id: string) {
 function pickDefender(rating: number) {
   return [...BOT_PROFILES].sort(
     (a, b) => Math.abs(a.rating - rating) - Math.abs(b.rating - rating),
-  )[0];
+  )[0]!;
 }
 
 /* ------------------------------- Drill board ------------------------------- */
@@ -113,7 +113,7 @@ export function DrillBoard({ drill, onSolved }: { drill: EndgameDrill; onSolved?
         chosen = decision.move as string;
       } catch {
         const legal = g.moves();
-        chosen = legal.length ? legal[Math.floor(Math.random() * legal.length)] : null;
+        chosen = legal.length ? legal[Math.floor(Math.random() * legal.length)]! : null;
       }
       timer.current = window.setTimeout(() => {
         if (chosen) {

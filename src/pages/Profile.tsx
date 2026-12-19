@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useParams, Link as RouterLink } from "react-router-dom";
+import { useParams, Link as RouterLink } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -19,7 +19,7 @@ import DailyKingCrown from "@/components/DailyKingCrown";
 import { getRank as getRankFromLib } from "@/lib/ranks";
 import { getTitle, getNextTitle, getTitleProgress } from "@/lib/titles";
 import { findCountry } from "@/lib/countries";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { analyzePersonality } from "@/lib/play-personality";
 import StreakBadge from "@/components/StreakBadge";
 import SupporterBadge from "@/components/SupporterBadge";
@@ -148,7 +148,7 @@ const Profile = () => {
         .or(`and(user_id.eq.${user.id},friend_id.eq.${userId}),and(user_id.eq.${userId},friend_id.eq.${user.id})`)
         .limit(1)
         .then(({ data }) => {
-          if (data && data.length > 0) setFriendStatus(data[0].status);
+          if (data && data.length > 0) setFriendStatus(data[0]!.status);
         });
     }
   }, [userId, user]);

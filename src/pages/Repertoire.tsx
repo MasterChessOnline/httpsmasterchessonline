@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, Crown, Target, Sparkles, ChevronRight, AlertTriangle } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";

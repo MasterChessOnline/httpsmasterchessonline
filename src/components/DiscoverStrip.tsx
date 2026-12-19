@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Gift, Trophy, Sparkles, Eye, Crown } from "lucide-react";
 
 const CARDS = [
