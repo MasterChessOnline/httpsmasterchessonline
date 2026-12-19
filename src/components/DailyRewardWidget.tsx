@@ -78,7 +78,7 @@ export default function DailyRewardWidget() {
       kind: "coin",
       title: `Day ${r.streak} reward claimed`,
       subtitle: `+${r.xp_awarded} XP · keep the streak alive`,
-      amount: r.coins_awarded,
+      ...(r.coins_awarded !== undefined ? { amount: r.coins_awarded } : {}),
     });
     toast.success(`+${r.coins_awarded} 🪙  ·  Day ${r.streak} in a row!`, {
       description: `+${r.xp_awarded} XP. Keep the streak going!`,
@@ -101,11 +101,9 @@ export default function DailyRewardWidget() {
 
         <div className="relative flex items-center gap-4">
           <motion.div
-            animate={
-              streak > 0
-                ? { scale: [1, 1.08, 1], rotate: [-2, 2, -2] }
-                : undefined
-            }
+            {...(streak > 0
+              ? { animate: { scale: [1, 1.08, 1], rotate: [-2, 2, -2] } }
+              : {})}
             transition={{ duration: 2, repeat: Infinity }}
             className="relative shrink-0"
           >

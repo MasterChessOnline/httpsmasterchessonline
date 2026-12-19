@@ -50,8 +50,8 @@ export default function TournamentRegister() {
     setFideBusy(true);
     setFideError(null);
     try {
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/fide-lookup?id=${fid}`;
-      const r = await fetch(url, { headers: { apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY } });
+      const url = `${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/fide-lookup?id=${fid}`;
+      const r = await fetch(url, { headers: { apikey: import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] } });
       const json: any = await r.json();
       if (!json?.name) {
         setFideError(json?.error || "FIDE profile not found.");
@@ -62,11 +62,11 @@ export default function TournamentRegister() {
       let first = "", last = "";
       if (raw.includes(",")) {
         const [l, f] = raw.split(",").map((s: string) => s.trim());
-        last = l; first = f;
+        last = l!; first = f!;
       } else {
         const parts = raw.trim().split(/\s+/);
-        first = parts.slice(0, -1).join(" ") || parts[0];
-        last = parts.length > 1 ? parts[parts.length - 1] : "";
+        first = parts.slice(0, -1).join(" ") || parts[0]!;
+        last = parts.length > 1 ? parts[parts.length - 1]! : "";
       }
       setForm(s => ({
         ...s,

@@ -615,7 +615,7 @@ const Navbar = () => {
                       aria-expanded={mobileExpanded === section.key}
                       aria-controls={`mobile-section-${section.key}`}
                       aria-label={`${section.label} menu`}
-                      className="w-full flex items-center justify-between px-5 py-4 text-left min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset rounded-2xl"
+                      className="w-full flex items-center justify-between px-5 py-4 text-left min-h-11 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset rounded-2xl"
                     >
                       <div className="flex items-center gap-3">
                         <div aria-hidden="true" className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: `hsla(${section.accent} / 0.15)` }}>

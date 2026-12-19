@@ -50,7 +50,7 @@ export interface ClassifiedMove {
   evalBefore: number;   // cp from White's POV before the move
   evalAfter: number;    // cp from White's POV after the move
   cpLoss: number;       // from the mover's POV (≥ 0)
-  bestMoveSan?: string; // engine's top suggestion (SAN)
+  bestMoveSan?: string | undefined; // engine's top suggestion (SAN)
   topLines?: TopLine[]; // top N PV lines at the position BEFORE this move
   verdict: Verdict;
 }
@@ -104,10 +104,10 @@ function uciToSan(fen: string, uci: string): string {
 function materialDelta(fenBefore: string, fenAfter: string, mover: "w" | "b"): number {
   // Positive = mover lost material on this move (i.e. sacrificed).
   const count = (fen: string) => {
-    const board = fen.split(" ")[0];
+    const board = fen.split(" ")[0]!;
     let w = 0, b = 0;
     for (const ch of board) {
-      if (/[A-Z]/.test(ch) && PIECE_VALUE[ch.toLowerCase()]) w += PIECE_VALUE[ch.toLowerCase()];
+      if (/[A-Z]/.test(ch) && PIECE_VALUE[ch.toLowerCase()]) w += PIECE_VALUE[ch.toLowerCase()]!;
       else if (/[a-z]/.test(ch) && PIECE_VALUE[ch]) b += PIECE_VALUE[ch];
     }
     return { w, b };
@@ -173,7 +173,7 @@ export async function classifyGame(pgn: string, opts: ClassifyOptions = {}): Pro
   let evalBeforeWhitePov = 0;
 
   for (let i = 0; i < history.length; i++) {
-    const move = history[i];
+    const move = history[i]!;
     const fenBefore = replay.fen();
     const moverColor = move.color as "w" | "b";
 

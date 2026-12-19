@@ -8,7 +8,7 @@ const BEST_KEY = "mc_vision_best";
 const DURATION = 30;
 
 function randomSquare() {
-  return FILES[Math.floor(Math.random() * 8)] + (Math.floor(Math.random() * 8) + 1);
+  return FILES[Math.floor(Math.random() * 8)]! + (Math.floor(Math.random() * 8) + 1);
 }
 
 export default function Vision() {
@@ -19,7 +19,7 @@ export default function Vision() {
   const [flash, setFlash] = useState<string | null>(null);
   const [white, setWhite] = useState(true);
   const [best, setBest] = useState(() => Number(localStorage.getItem(BEST_KEY) || 0));
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     if (!running) return;

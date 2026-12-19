@@ -311,7 +311,7 @@ const Index = () => {
               style={{ filter: "brightness(0.28) saturate(0.85)" }}
               loading="eager"
               decoding="async"
-              {...({ fetchpriority: "high" } as any)}
+              fetchPriority="high"
             />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-b from-background/15 via-background/55 to-background" />

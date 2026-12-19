@@ -114,7 +114,7 @@ export default function Shop() {
 }
 function ItemPreview({ item }: { item: ShopItem }) {
   const p = getShopPreview(item.key, item.preview);
-  if (p.kind === "board") return <div className="w-full max-w-[120px]"><BoardSwatch light={p.light} dark={p.dark} size={6} themeKey={p.themeKey} /></div>;
+  if (p.kind === "board") return <div className="w-full max-w-[120px]"><BoardSwatch light={p.light} dark={p.dark} size={6} {...(p.themeKey !== undefined ? { themeKey: p.themeKey } : {})} /></div>;
   if (p.kind === "pieces") return <div className="w-full max-w-[150px]"><PieceSetPreview style={p.style} /></div>;
   return null;
 }

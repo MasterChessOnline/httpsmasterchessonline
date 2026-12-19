@@ -79,7 +79,7 @@ export function useDailyMissions() {
   const claimMission = useCallback(
     async (
       missionKey: string,
-    ): Promise<{ ok: boolean; xp?: number; total?: number; newBadges?: string[] }> => {
+    ): Promise<{ ok: boolean; xp?: number | undefined; total?: number; newBadges?: string[] }> => {
       if (!user) return { ok: false };
       const m = missions.find((x) => x.key === missionKey);
       if (!m || !m.completed || m.claimed) return { ok: false };

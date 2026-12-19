@@ -8,7 +8,7 @@ export type YoutubeLiveStatus = {
   videoId: string | null;
   viewerCount: number;
   channelTitle?: string;
-  recentVideos: { id: string; title: string; thumbnail: string | undefined; publishedAt: string }[];
+  recentVideos: { id: string; title: string; thumbnail: string; publishedAt: string }[];
   error?: string;
 };
 
@@ -72,7 +72,7 @@ export const youtubeLiveCheck = createServerFn({ method: "GET" }).handler(
       const recentVideos = (uploadsData.items || []).map((item) => ({
         id: item.id.videoId,
         title: item.snippet.title,
-        thumbnail: item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url,
+        thumbnail: item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url || "",
         publishedAt: item.snippet.publishedAt,
       }));
 

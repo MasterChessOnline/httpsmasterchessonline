@@ -137,9 +137,9 @@ const Leaderboard = () => {
     const top3 = list.slice(0, 3);
     if (top3.length < 3) return null;
     const podiumData = [
-      { player: top3[1], rank: 2, height: "h-20", size: "w-16 h-16", delay: 0.1 },
-      { player: top3[0], rank: 1, height: "h-28", size: "w-20 h-20", delay: 0 },
-      { player: top3[2], rank: 3, height: "h-14", size: "w-14 h-14", delay: 0.2 },
+      { player: top3[1]!, rank: 2, height: "h-20", size: "w-16 h-16", delay: 0.1 },
+      { player: top3[0]!, rank: 1, height: "h-28", size: "w-20 h-20", delay: 0 },
+      { player: top3[2]!, rank: 3, height: "h-14", size: "w-14 h-14", delay: 0.2 },
     ];
     return (
       <div className="flex items-end justify-center gap-4 sm:gap-8 mb-10 pt-8">
@@ -166,7 +166,7 @@ const Leaderboard = () => {
                 </p>
                 <div className="mt-0.5 mb-0.5 flex flex-col items-center gap-0.5">
                   <TitleBadge
-                    titleKey={mode === "online" ? player.highest_title_key ?? undefined : undefined}
+                    titleKey={mode === "online" ? player.highest_title_key ?? null : null}
                     rating={ratingOf(player)}
                     mode={mode}
                     size="xs"
@@ -243,7 +243,7 @@ const Leaderboard = () => {
                           {isMe && <span className="text-xs ml-1 opacity-70">(you)</span>}
                         </span>
                         <TitleBadge
-                          titleKey={mode === "online" ? player.highest_title_key ?? undefined : undefined}
+                          titleKey={mode === "online" ? player.highest_title_key ?? null : null}
                           rating={ratingOf(player)}
                           mode={mode}
                           size="xs"

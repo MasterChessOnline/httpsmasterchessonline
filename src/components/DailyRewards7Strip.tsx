@@ -76,7 +76,7 @@ export default function DailyRewards7Strip() {
         kind: "coin",
         title: `Day ${r.streak} claimed`,
         subtitle: `+${r.xp_awarded} XP · streak alive`,
-        amount: r.coins_awarded,
+        ...(r.coins_awarded !== undefined ? { amount: r.coins_awarded } : {}),
       });
     } catch {}
   };
@@ -100,7 +100,7 @@ export default function DailyRewards7Strip() {
         {/* Header */}
         <div className="relative flex items-center gap-2.5 mb-3">
           <motion.div
-            animate={streak > 0 ? { rotate: [-3, 3, -3] } : undefined}
+            {...(streak > 0 ? { animate: { rotate: [-3, 3, -3] } } : {})}
             transition={{ duration: 2.4, repeat: Infinity }}
             className="h-9 w-9 shrink-0 rounded-xl bg-gradient-to-br from-amber-500/30 to-orange-600/20 border border-amber-400/40 flex items-center justify-center shadow-[0_0_18px_hsl(38_95%_55%/0.4)]"
           >

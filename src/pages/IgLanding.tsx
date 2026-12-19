@@ -98,7 +98,7 @@ export default function IgLanding() {
       document.head.appendChild(added);
     }
     return () => {
-      tags.forEach((t, i) => (t.content = previous[i]));
+      tags.forEach((t, i) => (t.content = previous[i]!));
       added?.remove();
     };
   }, []);

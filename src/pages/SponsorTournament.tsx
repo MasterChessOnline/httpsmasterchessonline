@@ -75,6 +75,7 @@ export default function SponsorTournament() {
     if (error) return toast.error(error.message);
     setSubmitted(true);
     toast.success("Request sent — we reply within 48h.");
+    return undefined;
   };
 
   return (

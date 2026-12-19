@@ -220,7 +220,7 @@ const Chat = () => {
                   <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-sm font-bold text-primary overflow-hidden">
                     {selectedFriend.avatar_url
                       ? <img src={selectedFriend.avatar_url} alt="" className="h-full w-full object-cover" />
-                      : (selectedFriend.display_name || selectedFriend.username || "?")[0].toUpperCase()}
+                      : (selectedFriend.display_name || selectedFriend.username || "?")[0]!.toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-foreground truncate">

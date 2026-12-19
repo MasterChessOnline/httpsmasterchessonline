@@ -97,7 +97,7 @@ export default function WelcomeCalendarCard({ forceModal = false }: { forceModal
         : r.reward_type === "chest"
           ? `Mystery chest: +${r.coins} coins`
           : `+${r.coins} coins`,
-      amount: r.coins,
+      ...(r.coins !== undefined ? { amount: r.coins } : {}),
       rare: (r.day || 0) >= 6,
     });
     window.dispatchEvent(new CustomEvent("mc:coins-changed"));
@@ -154,7 +154,7 @@ export default function WelcomeCalendarCard({ forceModal = false }: { forceModal
             return (
               <motion.div
                 key={d.day}
-                animate={isToday ? { scale: [1, 1.05, 1] } : undefined}
+                {...(isToday ? { animate: { scale: [1, 1.05, 1] } } : {})}
                 transition={{ duration: 1.8, repeat: Infinity }}
                 className={[
                   "relative flex flex-col items-center justify-center rounded-lg border p-1.5 aspect-[3/4] text-center",

@@ -26,7 +26,7 @@ interface Member {
 }
 interface ClubMsg {
   id: string; user_id: string; message: string; created_at: string;
-  display_name?: string | null; avatar_url?: string | null;
+  display_name?: string | null | undefined; avatar_url?: string | null | undefined;
 }
 
 const ClubDetail = () => {
@@ -246,7 +246,7 @@ const ClubDetail = () => {
                       const mine = msg.user_id === user?.id;
                       return (
                         <div key={msg.id} className={`flex gap-2 ${mine ? "flex-row-reverse" : ""}`}>
-                          <div className="h-7 w-7 rounded-full bg-muted/50 flex items-center justify-center text-[10px] font-bold text-foreground overflow-hidden flex-shrink-0">
+                          <div className="h-7 w-7 rounded-full bg-muted/50 flex items-center justify-center text-[10px] font-bold text-foreground overflow-hidden shrink-0">
                             {msg.avatar_url ? <img src={msg.avatar_url} className="h-full w-full object-cover" alt="" /> : (msg.display_name || "?")[0]?.toUpperCase()}
                           </div>
                           <div className={`flex flex-col ${mine ? "items-end" : "items-start"} max-w-[75%]`}>

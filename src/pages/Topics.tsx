@@ -29,7 +29,7 @@ const TOOLS = [
 ];
 
 const titleize = (slug: string) =>
-  slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+  slug.split("-").map((w) => w[0]!.toUpperCase() + w.slice(1)).join(" ");
 
 export default function Topics() {
   const url = "https://masterchess.live/topics";

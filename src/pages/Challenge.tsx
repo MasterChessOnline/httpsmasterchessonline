@@ -129,7 +129,7 @@ const Challenge = () => {
               <input
                 readOnly
                 value={challengeUrl}
-                className="flex-1 bg-transparent text-xs text-muted-foreground font-mono truncate outline-none"
+                className="flex-1 bg-transparent text-xs text-muted-foreground font-mono truncate outline-hidden"
               />
               <Button size="sm" variant="outline" onClick={handleCopy} className="shrink-0">
                 {copied ? <Check className="h-3.5 w-3.5 text-green-400" /> : <Copy className="h-3.5 w-3.5" />}

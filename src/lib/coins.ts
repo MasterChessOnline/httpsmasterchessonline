@@ -49,7 +49,7 @@ export async function awardBotCoins(opts: {
     if (res.first_win_bonus) {
       emitReward({ kind: "achievement", title: "First Win of the Day!", subtitle: `+${res.first_win_bonus} bonus coins`, rare: true });
     }
-    emitReward({ kind: "coin", title: `+${res.total} MASTERCOINS`, subtitle: res.streak_bonus ? `Streak bonus +${res.streak_bonus}` : undefined, amount: res.total });
+    emitReward({ kind: "coin", title: `+${res.total} MASTERCOINS`, ...(res.streak_bonus ? { subtitle: `Streak bonus +${res.streak_bonus}` } : {}), amount: res.total });
     if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("mc:coins-changed"));
     if (opts.result === "win") contributeClanQuest("team_wins", 1);
   }
@@ -70,7 +70,7 @@ export async function awardOnlineCoins(opts: {
     if (res.first_win_bonus) {
       emitReward({ kind: "achievement", title: "First Win of the Day!", subtitle: `+${res.first_win_bonus} bonus coins`, rare: true });
     }
-    emitReward({ kind: "coin", title: `+${res.total} MASTERCOINS`, subtitle: res.streak_bonus ? `Streak bonus +${res.streak_bonus}` : undefined, amount: res.total });
+    emitReward({ kind: "coin", title: `+${res.total} MASTERCOINS`, ...(res.streak_bonus ? { subtitle: `Streak bonus +${res.streak_bonus}` } : {}), amount: res.total });
     if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("mc:coins-changed"));
     if (res.outcome === "win") contributeClanQuest("team_wins", 1);
   }

@@ -94,7 +94,7 @@ export default function Promo() {
               placeholder="Your username (optional)"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="flex-1 px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-yellow-500/50 transition-colors text-sm"
+              className="flex-1 px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-hidden focus:border-yellow-500/50 transition-colors text-sm"
             />
           </div>
           <div className="flex items-center gap-2 p-3 rounded-xl bg-zinc-900/80 border border-zinc-800">
@@ -135,7 +135,7 @@ export default function Promo() {
                   type="text"
                   value={qrUrl}
                   onChange={(e) => setQrUrl(e.target.value)}
-                  className="flex-1 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-yellow-500/50"
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-hidden focus:border-yellow-500/50"
                 />
               </div>
               <p className="text-xs text-zinc-500">

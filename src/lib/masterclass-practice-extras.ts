@@ -3,7 +3,7 @@
 // when a lesson's built-in practiceLine is missing so every Masterkurs
 // variation has full move-by-move playback like Jobava London.
 
-type Move = { move: string; explanation?: string };
+type Move = { move: string; explanation?: string | undefined };
 export type PracticeLineFallback = {
   playerColor: "w" | "b";
   startFen?: string;

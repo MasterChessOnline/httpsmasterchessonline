@@ -173,7 +173,7 @@ const NavSearchPalette = ({ open, onClose }: Props) => {
                 value={q}
                 onChange={e => setQ(e.target.value)}
                 placeholder="Search every page, feature & shortcut…"
-                className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
+                className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-hidden"
               />
               <kbd className="hidden sm:inline-block text-[10px] font-mono px-2 py-1 rounded border border-border/40 text-muted-foreground">ESC</kbd>
               <button onClick={onClose} className="p-1 rounded hover:bg-muted/30 text-muted-foreground" aria-label="Close">

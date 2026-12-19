@@ -113,7 +113,7 @@ const GameReview = () => {
     const clamped = Math.max(-1, Math.min(idx, moves.length - 1));
     const display = new Chess();
     for (let i = 0; i <= clamped; i++) {
-      display.move(moves[i].san);
+      display.move(moves[i]!.san);
     }
     displayRef.current = display;
     setCurrentMove(clamped);
@@ -147,7 +147,7 @@ const GameReview = () => {
                   value={pgnInput}
                   onChange={e => setPgnInput(e.target.value)}
                   placeholder="Paste PGN here, e.g.:&#10;1. e4 e5 2. Nf3 Nc6 3. Bb5 a6..."
-                  className="w-full h-40 rounded-xl border border-border/40 bg-card/80 p-4 text-sm text-foreground font-mono resize-none focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full h-40 rounded-xl border border-border/40 bg-card/80 p-4 text-sm text-foreground font-mono resize-none focus:outline-hidden focus:ring-2 focus:ring-primary/30"
                 />
                 <Button onClick={loadPGN} className="w-full" size="lg" disabled={!pgnInput.trim()}>
                   <Upload className="mr-2 h-4 w-4" /> Load Game
@@ -182,7 +182,7 @@ const GameReview = () => {
                   {FILES.map((file, fi) => {
                     const square = `${file}${rank}` as Square;
                     const isLight = (ri + fi) % 2 === 0;
-                    const piece = board[ri][fi];
+                    const piece = board[ri]![fi];
                     const pieceKey = piece ? `${piece.color}${piece.type}` : null;
                     const pd = pieceKey ? PIECE_DISPLAY[pieceKey] : null;
                     const isLastMove = lastMove && (lastMove.from === square || lastMove.to === square);
@@ -224,7 +224,7 @@ const GameReview = () => {
               min={0}
               max={moves.length}
               step={1}
-              onValueChange={([v]) => goToMove(v - 1)}
+              onValueChange={([v]) => goToMove(v! - 1)}
               className="mt-1"
             />
             <p className="text-center text-xs text-muted-foreground">
@@ -273,8 +273,8 @@ const GameReview = () => {
                   data={{
                     resultText,
                     subText: [meta.end_reason, `${moves.length} moves`].filter(Boolean).join(" · "),
-                    opening: opening?.name,
-                    eloDelta: delta,
+                    ...(opening?.name !== undefined ? { opening: opening.name } : {}),
+                    ...(delta !== undefined ? { eloDelta: delta } : {}),
                   }}
                 />
               );
@@ -302,7 +302,7 @@ const GameReview = () => {
           )}
 
           {gameId && (
-            <HeartbeatMoments gameId={gameId} myUserId={user?.id} />
+            <HeartbeatMoments gameId={gameId} {...(user?.id !== undefined ? { myUserId: user.id } : {})} />
           )}
         </div>
       </main>

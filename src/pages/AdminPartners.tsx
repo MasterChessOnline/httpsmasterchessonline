@@ -58,6 +58,7 @@ export default function AdminPartners() {
       const { data, error } = await q;
       if (error) return toast.error(error.message);
       setApps((data ?? []) as App[]);
+      return undefined;
     })();
   }, [isAdmin, filter]);
 
@@ -111,6 +112,7 @@ export default function AdminPartners() {
     if (error) return toast.error(error.message);
     setApps((prev) => prev.filter((a) => a.id !== app.id || filter === "all"));
     toast.success(approve ? "Odobreno" : "Odbijeno");
+    return undefined;
   };
 
   if (isAdmin === null) return <div className="min-h-screen flex items-center justify-center text-neutral-400">Učitavanje…</div>;

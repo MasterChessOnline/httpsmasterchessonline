@@ -17,7 +17,7 @@ const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
 const RANKS = ["8", "7", "6", "5", "4", "3", "2", "1"];
 
 function fenToBoard(fen: string): (string | null)[][] {
-  const rows = fen.split(" ")[0].split("/");
+  const rows = fen.split(" ")[0]!.split("/");
   return rows.map((row) => {
     const out: (string | null)[] = [];
     for (const ch of row) {
@@ -140,7 +140,7 @@ export default function PuzzlePage() {
         return;
       }
       // Auto-play opponent reply
-      const reply = puzzle.solutionUci[nextIdx];
+      const reply = puzzle.solutionUci[nextIdx]!;
       setTimeout(() => {
         const r = chess.move({ from: reply.slice(0, 2) as Square, to: reply.slice(2, 4) as Square, promotion: "q" });
         if (r) setLastMove({ from: r.from, to: r.to });
@@ -257,13 +257,13 @@ export default function PuzzlePage() {
                   row.map((piece, cIdx) => {
                     const fileIdx = orientation === "w" ? cIdx : 7 - cIdx;
                     const rankIdx = orientation === "w" ? rIdx : 7 - rIdx;
-                    const sq = (FILES[fileIdx] + RANKS[rankIdx]) as Square;
+                    const sq = (FILES[fileIdx]! + RANKS[rankIdx]!) as Square;
                     const isDark = (rIdx + cIdx) % 2 === 1;
                     const isSel = selected === sq;
                     const isLegal = legal.includes(sq);
                     const isLast = lastMove && (lastMove.from === sq || lastMove.to === sq);
                     const isHint = hint && hintFromSq === sq;
-                    const px = board[orientation === "w" ? rIdx : 7 - rIdx][orientation === "w" ? cIdx : 7 - cIdx];
+                    const px = board[orientation === "w" ? rIdx : 7 - rIdx]![orientation === "w" ? cIdx : 7 - cIdx];
                     return (
                       <button
                         key={sq}
@@ -277,7 +277,7 @@ export default function PuzzlePage() {
                       >
                         {px && style.mode === "svg" && style.svgFolder && (
                           <img
-                            src={`/pieces/${style.svgFolder}/${px[0]}${px[1].toUpperCase()}.svg`}
+                            src={`/pieces/${style.svgFolder}/${px[0]}${px[1]!.toUpperCase()}.svg`}
                             alt={px}
                             draggable={false}
                             className="w-[88%] h-[88%] object-contain pointer-events-none drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]"

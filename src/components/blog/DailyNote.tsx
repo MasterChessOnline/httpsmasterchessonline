@@ -1,3 +1,4 @@
+import type React from "react";
 import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Sparkles, ArrowRight } from "lucide-react";
@@ -77,7 +78,7 @@ function todaysEntry(): DailyEntry {
     Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) /
       (1000 * 60 * 60 * 24),
   );
-  return ENTRIES[dayNum % ENTRIES.length];
+  return ENTRIES[dayNum % ENTRIES.length]!;
 }
 
 function PieceDoodle({ kind }: { kind: DailyEntry["illustration"] }) {
@@ -85,7 +86,7 @@ function PieceDoodle({ kind }: { kind: DailyEntry["illustration"] }) {
   const stroke = "hsl(var(--primary))";
   const sw = 1.4;
   const common = { fill: "none", stroke, strokeWidth: sw, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  const inner: Record<DailyEntry["illustration"], JSX.Element> = {
+  const inner: Record<DailyEntry["illustration"], React.JSX.Element> = {
     knight: (
       <g {...common}>
         <path d="M22 60 L22 50 Q22 30 36 24 Q30 18 36 12 Q44 18 50 26 Q60 36 56 50 L56 60 Z" />

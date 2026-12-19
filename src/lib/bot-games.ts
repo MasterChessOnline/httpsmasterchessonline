@@ -29,15 +29,15 @@ function notifyListeners() {
 
 function pickTwoBots(): [OnlineBotProfile, OnlineBotProfile] {
   const shuffled = [...ONLINE_BOTS].sort(() => Math.random() - 0.5);
-  return [shuffled[0], shuffled[1]];
+  return [shuffled[0]!, shuffled[1]!];
 }
 
 const TIME_CONTROLS = ["3+0", "5+3", "10+5", "15+10"];
 
 function createBotGame(): BotGame {
   const [white, black] = pickTwoBots();
-  const tc = TIME_CONTROLS[Math.floor(Math.random() * TIME_CONTROLS.length)];
-  const baseTime = parseInt(tc.split("+")[0]) * 60;
+  const tc = TIME_CONTROLS[Math.floor(Math.random() * TIME_CONTROLS.length)]!;
+  const baseTime = parseInt(tc.split("+")[0]!) * 60;
   
   // Start with a few moves already played (looks more natural)
   const chess = new Chess();
@@ -99,7 +99,7 @@ function advanceGame(game: BotGame) {
 
   // Deduct time
   const thinkTime = 2 + Math.floor(Math.random() * 10);
-  const inc = parseInt(game.timeControl.split("+")[1]) || 0;
+  const inc = parseInt(game.timeControl.split("+")[1]!) || 0;
   if (game.chess.turn() === "b") {
     game.whiteTime = Math.max(0, game.whiteTime - thinkTime + inc);
   } else {

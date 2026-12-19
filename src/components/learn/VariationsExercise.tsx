@@ -200,7 +200,7 @@ export default function VariationsExercise({ variations, fallbackFen, orientatio
       )}
       {!aiLoading && ai?.summary && (
         <div className="flex items-start gap-1.5 text-[11px] text-muted-foreground leading-relaxed">
-          <Sparkles className="w-3 h-3 mt-0.5 text-primary flex-shrink-0" />
+          <Sparkles className="w-3 h-3 mt-0.5 text-primary shrink-0" />
           <span>Click "Next move" — Nikola will explain every move out loud.</span>
         </div>
       )}

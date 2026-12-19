@@ -22,7 +22,7 @@ const SUGGESTED_PROMPTS = [
   { icon: BookOpen, label: "Recommend openings for me", prompt: "Recommend 2 openings for White and 2 for Black that suit my level and a balanced positional style. For each, explain the main plan in 2 sentences." },
 ];
 
-const COACH_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chess-coach`;
+const COACH_URL = `${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/chess-coach`;
 
 const LEVEL_LABEL: Record<Level, string> = {
   beginner: "Beginner",
@@ -85,7 +85,7 @@ export default function Coach() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          Authorization: `Bearer ${import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"]}`,
         },
         body: JSON.stringify({ messages: next, rating: profile?.rating, level, mode }),
       });

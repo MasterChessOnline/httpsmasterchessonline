@@ -12,8 +12,8 @@ export default function AnimatedCounter({ value, className = "" }: AnimatedCount
   const [display, setDisplay] = useState("0");
 
   const numericMatch = value.match(/^([\d,.]+)(.*)$/);
-  const target = numericMatch ? parseFloat(numericMatch[1].replace(/,/g, "")) : 0;
-  const suffix = numericMatch ? numericMatch[2] : value;
+  const target = numericMatch ? parseFloat(numericMatch[1]!.replace(/,/g, "")) : 0;
+  const suffix = numericMatch ? numericMatch[2]! : value;
 
   useEffect(() => {
     if (!isInView || !numericMatch) {

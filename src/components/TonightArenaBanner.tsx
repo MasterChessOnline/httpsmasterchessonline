@@ -93,7 +93,7 @@ export default function TonightArenaBanner() {
   }, []);
 
   const series = tournament?.signature_series && SERIES_META[tournament.signature_series];
-  const meta = series || SERIES_META["masterchess-monday"];
+  const meta = series || SERIES_META["masterchess-monday"]!;
   const Icon = meta.icon;
 
   const startMs = tournament ? new Date(tournament.starts_at).getTime() : 0;

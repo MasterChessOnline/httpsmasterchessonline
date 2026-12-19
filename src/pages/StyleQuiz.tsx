@@ -135,10 +135,10 @@ export default function StyleQuiz() {
                     Question {step + 1} of {QUESTIONS.length}
                   </div>
                   <h1 className="font-display text-2xl sm:text-3xl font-bold leading-tight">
-                    {QUESTIONS[step].q}
+                    {QUESTIONS[step]!.q}
                   </h1>
                   <div className="space-y-2.5 pt-2">
-                    {QUESTIONS[step].options.map((opt) => (
+                    {QUESTIONS[step]!.options.map((opt) => (
                       <motion.button
                         key={opt.label}
                         whileHover={{ scale: 1.01, x: 4 }}

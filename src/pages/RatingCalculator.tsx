@@ -105,7 +105,7 @@ const RatingCalculator = () => {
   const removePerfGame = (i: number) => setPerfGames(perfGames.filter((_, idx) => idx !== i));
   const updatePerfGame = (i: number, field: "oppElo" | "result", val: number) => {
     const next = [...perfGames];
-    next[i] = { ...next[i], [field]: val };
+    next[i] = { ...next[i]!, [field]: val };
     setPerfGames(next);
   };
 
@@ -152,7 +152,7 @@ const RatingCalculator = () => {
                       type="number"
                       value={myElo}
                       onChange={(e) => setMyElo(Number(e.target.value))}
-                      className="w-full bg-muted/50 border border-border rounded-lg px-3 py-2 text-sm font-mono text-foreground focus:border-primary focus:outline-none"
+                      className="w-full bg-muted/50 border border-border rounded-lg px-3 py-2 text-sm font-mono text-foreground focus:border-primary focus:outline-hidden"
                     />
                   </div>
                   <div>
@@ -161,7 +161,7 @@ const RatingCalculator = () => {
                       type="number"
                       value={oppElo}
                       onChange={(e) => setOppElo(Number(e.target.value))}
-                      className="w-full bg-muted/50 border border-border rounded-lg px-3 py-2 text-sm font-mono text-foreground focus:border-primary focus:outline-none"
+                      className="w-full bg-muted/50 border border-border rounded-lg px-3 py-2 text-sm font-mono text-foreground focus:border-primary focus:outline-hidden"
                     />
                   </div>
                 </div>
@@ -262,7 +262,7 @@ const RatingCalculator = () => {
                         type="number"
                         value={game.oppElo}
                         onChange={(e) => updatePerfGame(i, "oppElo", Number(e.target.value))}
-                        className="w-20 bg-muted/50 border border-border rounded px-2 py-1 text-xs font-mono text-foreground focus:border-primary focus:outline-none"
+                        className="w-20 bg-muted/50 border border-border rounded px-2 py-1 text-xs font-mono text-foreground focus:border-primary focus:outline-hidden"
                         placeholder="Opp ELO"
                       />
                       <div className="flex gap-1 flex-1">

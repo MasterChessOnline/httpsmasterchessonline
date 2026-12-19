@@ -217,7 +217,7 @@ export default function AdminTournament() {
                 <div className="font-semibold mb-2">Round {r}</div>
                 <table className="w-full text-sm">
                   <tbody>
-                    {roundsByNum[Number(r)].map((p, i) => (
+                    {roundsByNum[Number(r)]!.map((p, i) => (
                       <tr key={p.id} className="border-t border-border/30">
                         <td className="p-2 text-muted-foreground">{i + 1}</td>
                         <td className="p-2">{p.white_player_id?.slice(0, 8)}</td>

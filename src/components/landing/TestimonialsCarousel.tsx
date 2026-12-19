@@ -55,7 +55,7 @@ export default function TestimonialsCarousel() {
   }, [items.length]);
 
   if (!items.length) return null;
-  const current = items[index];
+  const current = items[index]!;
 
   return (
     <section className="py-12">

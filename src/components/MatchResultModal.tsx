@@ -300,8 +300,8 @@ export default function MatchResultModal({ open, data, onClose, onRematch, onRev
         onClose={() => setCardOpen(false)}
         outcome={data.outcome}
         username={profile?.username || profile?.display_name}
-        ratingChange={data.ratingChange}
-        newRating={data.newRating}
+        {...(data.ratingChange !== undefined ? { ratingChange: data.ratingChange } : {})}
+        {...(data.newRating !== undefined ? { newRating: data.newRating } : {})}
         challengeUrl={
           (profile?.username || profile?.display_name)
             ? `https://masterchess.live/vs/${String(profile?.username || profile?.display_name).replace(/[^a-zA-Z0-9_-]/g, "").toLowerCase()}`

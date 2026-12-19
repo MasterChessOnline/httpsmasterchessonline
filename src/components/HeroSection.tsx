@@ -45,7 +45,7 @@ const LiveTicker = () => {
   }, []);
   return (
     <div className="flex items-center gap-2 overflow-hidden h-5">
-      <div className="w-2 h-2 rounded-full bg-emerald animate-pulse flex-shrink-0" />
+      <div className="w-2 h-2 rounded-full bg-emerald animate-pulse shrink-0" />
       <AnimatePresence mode="wait">
         <motion.span key={index} className="text-xs text-muted-foreground/70 whitespace-nowrap"
           initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -20, opacity: 0 }}

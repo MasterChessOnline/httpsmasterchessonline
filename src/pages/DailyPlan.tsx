@@ -28,7 +28,7 @@ interface PlanTask {
 const STORAGE_KEY = (uid: string, date: string) => `masterchess.dailyplan.${uid}.${date}`;
 
 function todayStr() {
-  return new Date().toISOString().split("T")[0];
+  return new Date().toISOString().split("T")[0]!;
 }
 
 export default function DailyPlan() {

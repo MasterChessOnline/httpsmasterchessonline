@@ -1,6 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "@/lib/router-compat";
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+  RouterProvider,
+} from "@tanstack/react-router";
 import Navbar from "@/components/Navbar";
 import DepthLayers from "@/components/DepthLayers";
 import DynamicBackground from "@/components/DynamicBackground";
@@ -20,12 +25,21 @@ vi.mock("framer-motion", async () => {
   };
 });
 
-// Auth not required for nav rendering — provide a noop wrapper
-const Wrap = ({ children }: { children: React.ReactNode }) => (
-  <AuthProvider>
-    <I18nProvider><MemoryRouter>{children}</MemoryRouter></I18nProvider>
-  </AuthProvider>
-);
+// Auth not required for nav rendering — provide a noop wrapper.
+// Renders `ui` inside a TanStack memory router (replaces react-router's MemoryRouter).
+const renderInRouter = async (ui: React.ReactNode) => {
+  const rootRoute = createRootRoute({ component: () => <>{ui}</> });
+  const router = createRouter({
+    routeTree: rootRoute,
+    history: createMemoryHistory({ initialEntries: ["/"] }),
+  });
+  await router.load();
+  return render(
+    <AuthProvider>
+      <I18nProvider><RouterProvider router={router} /></I18nProvider>
+    </AuthProvider>
+  );
+};
 
 describe("Navbar visibility & z-index with background layers", () => {
   beforeEach(() => {
@@ -45,25 +59,25 @@ describe("Navbar visibility & z-index with background layers", () => {
     });
   });
 
-  it("renders the <nav> element with role=navigation", () => {
-    render(
-      <Wrap>
+  it("renders the <nav> element with role=navigation", async () => {
+    await renderInRouter(
+      <>
         <DepthLayers />
         <DynamicBackground />
         <Navbar />
-      </Wrap>
+      </>
     );
     const nav = screen.getByRole("navigation", { name: /main navigation/i });
     expect(nav).toBeInTheDocument();
   });
 
-  it("Navbar wrapper sits above background layers (z-50 > z-0)", () => {
-    const { container } = render(
-      <Wrap>
+  it("Navbar wrapper sits above background layers (z-50 > z-0)", async () => {
+    const { container } = await renderInRouter(
+      <>
         <DepthLayers />
         <DynamicBackground />
         <Navbar />
-      </Wrap>
+      </>
     );
     const nav = screen.getByRole("navigation", { name: /main navigation/i });
     // The fixed wrapper is the parent of <nav>
@@ -81,26 +95,26 @@ describe("Navbar visibility & z-index with background layers", () => {
     });
   });
 
-  it("Navbar contains brand link to home", () => {
-    render(
-      <Wrap>
+  it("Navbar contains brand link to home", async () => {
+    await renderInRouter(
+      <>
         <DepthLayers />
         <DynamicBackground />
         <Navbar />
-      </Wrap>
+      </>
     );
     const home = screen.getByLabelText(/masterchess home/i);
     expect(home).toBeInTheDocument();
     expect(home.getAttribute("href")).toBe("/");
   });
 
-  it("Navbar is not hidden by display/visibility styles", () => {
-    render(
-      <Wrap>
+  it("Navbar is not hidden by display/visibility styles", async () => {
+    await renderInRouter(
+      <>
         <DepthLayers />
         <DynamicBackground />
         <Navbar />
-      </Wrap>
+      </>
     );
     const nav = screen.getByRole("navigation", { name: /main navigation/i });
     const style = window.getComputedStyle(nav);

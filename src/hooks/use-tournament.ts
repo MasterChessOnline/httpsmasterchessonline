@@ -96,8 +96,8 @@ export function useTournament(tournamentId: string | undefined) {
       for (const reg of regs) {
         const p = profileMap.get(reg.user_id);
         if (p) {
-          reg.display_name = p.display_name || undefined;
-          reg.username = p.username || undefined;
+          if (p.display_name) reg.display_name = p.display_name; else delete reg.display_name;
+          if (p.username) reg.username = p.username; else delete reg.username;
           reg.country = p.country;
           reg.country_flag = p.country_flag;
         }

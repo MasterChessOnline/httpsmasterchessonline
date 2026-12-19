@@ -5,7 +5,7 @@ const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
 const RANKS = ["8", "7", "6", "5", "4", "3", "2", "1"];
 
 function fenToBoard(fen: string): (string | null)[][] {
-  const rows = fen.split(" ")[0].split("/");
+  const rows = fen.split(" ")[0]!.split("/");
   return rows.map((row) => {
     const out: (string | null)[] = [];
     for (const ch of row) {
@@ -51,12 +51,12 @@ export default function StaticBoard({
             const sq = `${file}${rank}`;
             const boardR = flipped ? 7 - r : r;
             const boardC = flipped ? 7 - c : c;
-            const piece = board[boardR][boardC];
+            const piece = board[boardR]![boardC];
             const isLight = (r + c) % 2 === 0;
             const isLast = lastMove && (lastMove.from === sq || lastMove.to === sq);
             const svg =
               piece && style.mode === "svg" && style.svgFolder
-                ? `/pieces/${style.svgFolder}/${piece[0]}${piece[1].toUpperCase()}.svg`
+                ? `/pieces/${style.svgFolder}/${piece[0]}${piece[1]!.toUpperCase()}.svg`
                 : null;
 
             return (

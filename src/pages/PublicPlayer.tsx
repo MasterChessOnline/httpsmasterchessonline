@@ -79,7 +79,7 @@ function classifyTC(label: string | null | undefined): "bullet" | "blitz" | "rap
   // Numeric fallback: "3+2", "5+0", "10+5", "30+0"
   const m = s.match(/^(\d+)/);
   if (m) {
-    const mins = parseInt(m[1], 10);
+    const mins = parseInt(m[1]!, 10);
     if (mins < 3) return "bullet";
     if (mins < 10) return "blitz";
     if (mins < 30) return "rapid";
@@ -109,7 +109,7 @@ function RatingSparkline({ points }: { points: number[] }) {
       return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
     })
     .join(" ");
-  const up = points[points.length - 1] >= points[0];
+  const up = points[points.length - 1]! >= points[0]!;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-8">
       <path d={d} fill="none" stroke={up ? "hsl(var(--primary))" : "hsl(0 70% 60%)"} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -206,18 +206,20 @@ export default function PublicPlayer() {
     for (const r of ratingHistory) {
       const t = classifyTC(r.rating_type);
       if (!t || r.new_rating == null) continue;
-      buckets[t].points.push(r.new_rating);
-      buckets[t].current = r.new_rating;
+      const bucket = buckets[t]!;
+      bucket.points.push(r.new_rating);
+      bucket.current = r.new_rating;
     }
     if (profile) {
       for (const g of recentGames) {
         const t = classifyTC(g.time_control_label);
         if (!t) continue;
-        buckets[t].games++;
+        const bucket = buckets[t]!;
+        bucket.games++;
         const isWhite = g.white_player_id === profile.user_id;
-        if (g.result === "1-0") isWhite ? buckets[t].wins++ : buckets[t].losses++;
-        else if (g.result === "0-1") isWhite ? buckets[t].losses++ : buckets[t].wins++;
-        else if (g.result === "1/2-1/2") buckets[t].draws++;
+        if (g.result === "1-0") isWhite ? bucket.wins++ : bucket.losses++;
+        else if (g.result === "0-1") isWhite ? bucket.losses++ : bucket.wins++;
+        else if (g.result === "1/2-1/2") bucket.draws++;
       }
     }
     return buckets;
@@ -303,7 +305,7 @@ export default function PublicPlayer() {
 
   return (
     <div className="min-h-screen bg-background" style={{ fontFamily: "var(--font-body)" }}>
-      <Seo title={title} description={description} path={url} image={profile.avatar_url || undefined} type="article" jsonLd={jsonLd} />
+      <Seo title={title} description={description} path={url} {...(profile.avatar_url ? { image: profile.avatar_url } : {})} type="article" jsonLd={jsonLd} />
       <Navbar />
 
       <main className="pb-16">
@@ -456,8 +458,8 @@ export default function PublicPlayer() {
           <h2 className="font-display text-sm uppercase tracking-widest text-muted-foreground mb-3">Ratings</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {(Object.keys(TC_META) as (keyof typeof TC_META)[]).map((k) => {
-              const meta = TC_META[k];
-              const b = tcStats[k];
+              const meta = TC_META[k]!;
+              const b = tcStats[k]!;
               const Icon = meta.icon;
               const wr = b.games > 0 ? Math.round((b.wins / b.games) * 100) : null;
               return (

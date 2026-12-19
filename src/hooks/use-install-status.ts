@@ -117,7 +117,6 @@ function checkStandalone(): boolean {
       return true;
     }
   } catch {}
-  // @ts-expect-error iOS-only
   if (window.navigator.standalone === true) return true;
   return false;
 }

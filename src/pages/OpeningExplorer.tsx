@@ -219,7 +219,7 @@ export default function OpeningExplorer() {
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search openings..."
-              className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-card border border-border text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+              className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-card border border-border text-sm focus:outline-hidden focus:ring-1 focus:ring-primary" />
           </div>
           <div className="flex gap-1">
             {([

@@ -7,11 +7,11 @@ const full = (n: string[]) => Object.fromEntries(n.map((d) => [d, 3600]));
 describe("Master Token 7-day rule", () => {
   it("7 days with 1 hour each unlocks", () => expect(tokenStreak(full(days), days)).toBe(7));
   it("a missed day breaks the streak", () => {
-    const m = full(days); m.d3 = 3599;
+    const m = full(days); m["d3"] = 3599;
     expect(tokenStreak(m, days)).toBe(4);
   });
   it("today not finished yet keeps yesterday's streak", () => {
-    const m = full(days.slice(0, 6)); m.d7 = 600;
+    const m = full(days.slice(0, 6)); m["d7"] = 600;
     expect(tokenStreak(m, days)).toBe(6);
   });
 });

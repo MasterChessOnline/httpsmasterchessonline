@@ -150,8 +150,8 @@ export async function getRandomMasterGames(count: number): Promise<MasterGame[]>
     if (!data) continue;
     const keys = Object.keys(data);
     if (keys.length === 0) continue;
-    const k = keys[Math.floor(Math.random() * keys.length)];
-    out.push({ ...data[k], source: "masterchess" });
+    const k = keys[Math.floor(Math.random() * keys.length)]!;
+    out.push({ ...data[k]!, source: "masterchess" });
   }
   return out;
 }

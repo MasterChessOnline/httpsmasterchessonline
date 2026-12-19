@@ -14,7 +14,7 @@ const USER_LAST = { icon: User, label: "Profile", href: "/profile" };
 
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(220,15%,7%)] rounded-xl";
+  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(220,15%,7%)] rounded-xl";
 
 const MobileBottomNav = () => {
   const location = useLocation();

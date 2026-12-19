@@ -315,7 +315,7 @@ function ChessBoardImpl({
                     key={square}
                     role="gridcell"
                     aria-label={`${file}${rank}${piece ? ` ${piece.color === "w" ? "White" : "Black"} ${piece.type}` : ""}`}
-                    className={`h-full min-h-0 min-w-0 w-[12.5%] p-0 leading-none flex items-center justify-center select-none transition-colors duration-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-inset relative overflow-visible
+                    className={`h-full min-h-0 min-w-0 w-[12.5%] p-0 leading-none flex items-center justify-center select-none transition-colors duration-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-inset relative overflow-visible
                       ${bgClass}
                       ${isSelected ? "shadow-[inset_0_0_16px_hsl(43_80%_55%/0.3)]" : ""}
                       ${isLegal || (isPlayerTurn && !isGameOver) || (premoveMode && (piece || isLegal)) ? "cursor-pointer active:scale-95" : "cursor-default"}

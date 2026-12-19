@@ -24,8 +24,8 @@ export default function MatchResultLayer() {
       open={!!data}
       data={data}
       onClose={() => setData(null)}
-      onRematch={data?.onRematch ? () => { data.onRematch?.(); setData(null); } : undefined}
-      onReview={data?.onReview ? () => { data.onReview?.(); setData(null); } : undefined}
+      {...(data?.onRematch ? { onRematch: () => { data.onRematch?.(); setData(null); } } : {})}
+      {...(data?.onReview ? { onReview: () => { data.onReview?.(); setData(null); } } : {})}
     />
   );
 }

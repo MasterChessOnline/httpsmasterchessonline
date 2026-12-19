@@ -164,7 +164,7 @@ const ChessCardPage = () => {
             <ChessCardView
               card={myCard.card}
               playerName={myName}
-              avatarUrl={profile?.avatar_url}
+              avatarUrl={profile?.avatar_url ?? null}
             />
 
             <Card className="p-5 border-border/40">
@@ -242,7 +242,7 @@ const ChessCardPage = () => {
                   <ChessCardView
                     card={myCard.card}
                     playerName={myName}
-                    avatarUrl={profile?.avatar_url}
+                    avatarUrl={profile?.avatar_url ?? null}
                     compact
                   />
                   <ChessCardView

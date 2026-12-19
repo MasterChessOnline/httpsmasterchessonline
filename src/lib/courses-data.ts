@@ -8,7 +8,7 @@ export interface Lesson {
   title: string;
   content: string;
   keyPoints: string[];
-  fen?: string;
+  fen?: string | undefined;
   chapter?: string;
   practiceLine?: {
     startFen?: string;

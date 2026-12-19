@@ -135,7 +135,7 @@ function pickSessionRepertoire(bot: BotProfile, ply: number): OpeningRepertoire[
     const prior = sessionOpeningByBot.get(bot.id);
     const pool = bot.openings.filter((o) => o !== prior);
     const choices = pool.length > 0 ? pool : bot.openings;
-    const pick = choices[Math.floor(Math.random() * choices.length)];
+    const pick = choices[Math.floor(Math.random() * choices.length)]!;
     sessionOpeningByBot.set(bot.id, pick);
   }
   lastHistoryLenByBot.set(bot.id, ply);
@@ -162,7 +162,7 @@ function tryOpeningBook(game: Chess, bot: BotProfile): string | null {
       for (let i = 0; i < ply; i++) {
         const allowed = line.plies[i] ?? [];
         if (allowed.length === 0) continue;
-        if (!allowed.includes(history[i])) {
+        if (!allowed.includes(history[i]!)) {
           matches = false;
           break;
         }
@@ -175,7 +175,7 @@ function tryOpeningBook(game: Chess, bot: BotProfile): string | null {
     }
   }
   if (candidates.length === 0) return null;
-  return candidates[Math.floor(Math.random() * candidates.length)];
+  return candidates[Math.floor(Math.random() * candidates.length)]!;
 }
 
 /* ---------- Personality bias (only for ≤1900 rated bots) ---------- */
@@ -188,10 +188,10 @@ function isPawnStorm(move: string, game: Chess, attackerColor: "w" | "b"): boole
   const board = game.board();
   for (let r = 0; r < 8; r++) {
     for (let c = 0; c < 8; c++) {
-      const p = board[r][c];
+      const p = board[r]![c];
       if (p && p.type === "k" && p.color !== attackerColor) {
         const enemyFile = c;
-        const moveFile = KING_FILE_MAP[move[0]] ?? -1;
+        const moveFile = KING_FILE_MAP[move[0]!] ?? -1;
         return Math.abs(moveFile - enemyFile) <= 2;
       }
     }
@@ -251,18 +251,18 @@ function fallbackHeuristicMove(game: Chess, bot: BotProfile): BotMoveDecision {
     return { move: "", evalAfter: 0, bestEval: 0, cpLoss: 0, quality: "best", fromBook: false };
   }
   const byEngine = [...scored].sort((a, b) => (b.rawEval - a.rawEval) * sign);
-  const best = byEngine[0];
+  const best = byEngine[0]!;
 
   // Apply blunder/inaccuracy distribution
   const r = Math.random();
   let chosen = best;
   if (r < bot.blunderRate && byEngine.length > 1) {
     const worstThird = byEngine.slice(Math.max(1, Math.floor(byEngine.length * 0.66)));
-    chosen = worstThird[Math.floor(Math.random() * worstThird.length)];
+    chosen = worstThird[Math.floor(Math.random() * worstThird.length)]!;
   } else if (r < bot.blunderRate + bot.inaccuracyRate && byEngine.length > 2) {
     const start = Math.max(1, Math.floor(byEngine.length * 0.25));
     const end = Math.max(2, Math.floor(byEngine.length * 0.6));
-    chosen = byEngine.slice(start, end)[0] ?? byEngine[1];
+    chosen = byEngine.slice(start, end)[0] ?? byEngine[1]!;
   } else {
     // Top-N weighted by accuracy + style bias
     const topN = Math.min(byEngine.length, bot.accuracy >= 0.95 ? 2 : bot.accuracy >= 0.8 ? 3 : 5);
@@ -512,7 +512,7 @@ export function getBotThinkMs(bot: BotProfile, opts: ThinkTimeOpts): number {
 export function adaptDifficulty(currentDifficulty: Difficulty, playerRecentScore: number): Difficulty {
   const order: Difficulty[] = ["beginner", "intermediate", "advanced", "expert", "master"];
   const idx = order.indexOf(currentDifficulty);
-  if (playerRecentScore > 0.6 && idx < order.length - 1) return order[idx + 1];
-  if (playerRecentScore < -0.6 && idx > 0) return order[idx - 1];
+  if (playerRecentScore > 0.6 && idx < order.length - 1) return order[idx + 1]!;
+  if (playerRecentScore < -0.6 && idx > 0) return order[idx - 1]!;
   return currentDifficulty;
 }

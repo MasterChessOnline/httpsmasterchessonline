@@ -60,7 +60,7 @@ export default function SiteRatingJsonLd() {
       };
 
       if (count > 0) {
-        payload.aggregateRating = {
+        payload["aggregateRating"] = {
           "@type": "AggregateRating",
           ratingValue: avg.toFixed(1),
           bestRating: "5",
@@ -71,7 +71,7 @@ export default function SiteRatingJsonLd() {
       }
 
       if (reviews.length > 0) {
-        payload.review = reviews.map((r) => ({
+        payload["review"] = reviews.map((r) => ({
           "@type": "Review",
           author: { "@type": "Person", name: r.author },
           datePublished: new Date(r.created_at).toISOString().split("T")[0],

@@ -50,11 +50,11 @@ const ChessboardPreview = () => {
   useEffect(() => {
     if (moveIdx >= sampleMoves.length) return;
     const timeout = setTimeout(() => {
-      const move = sampleMoves[moveIdx];
+      const move = sampleMoves[moveIdx]!;
       setBoard(prev => {
         const next = prev.map(row => [...row]);
-        next[move.to[0]][move.to[1]] = next[move.from[0]][move.from[1]];
-        next[move.from[0]][move.from[1]] = "";
+        next[move.to[0]!]![move.to[1]!] = next[move.from[0]!]![move.from[1]!]!;
+        next[move.from[0]!]![move.from[1]!] = "";
         return next;
       });
       setLastMove(move);
@@ -69,7 +69,7 @@ const ChessboardPreview = () => {
 
       <div className="container mx-auto px-6 relative">
         <div className="flex flex-col items-center gap-16 lg:flex-row lg:gap-20">
-          <ScrollReveal direction="left" className="w-full max-w-sm flex-shrink-0">
+          <ScrollReveal direction="left" className="w-full max-w-sm shrink-0">
             <div className="relative group">
               <div className="absolute -inset-4 rounded-3xl bg-primary/5 blur-2xl group-hover:bg-primary/10 transition-all duration-700" />
               <div className="relative overflow-hidden rounded-2xl border-2 border-border/50 shadow-card group-hover:shadow-glow-lg transition-shadow duration-700">

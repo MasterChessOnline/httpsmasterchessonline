@@ -60,7 +60,7 @@ const ENDGAME_LINES = [
 ];
 
 function pick(arr: string[]): string {
-  return arr[Math.floor(Math.random() * arr.length)];
+  return arr[Math.floor(Math.random() * arr.length)]!;
 }
 
 /**

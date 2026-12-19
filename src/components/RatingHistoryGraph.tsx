@@ -46,8 +46,8 @@ export default function RatingHistoryGraph({
 
   const path = `M ${points2.join(" L ")}`;
   const areaPath = `${path} L ${width},${height} L 0,${height} Z`;
-  const last = sorted[sorted.length - 1];
-  const first = sorted[0];
+  const last = sorted[sorted.length - 1]!;
+  const first = sorted[0]!;
   const totalChange = last.new_rating - first.new_rating;
   const positive = totalChange >= 0;
 

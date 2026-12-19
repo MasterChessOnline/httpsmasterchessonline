@@ -26,7 +26,7 @@ const STORAGE_KEY = "mc.site-theme";
 const EVENT = "masterchess:site-theme-change";
 
 export function applySiteTheme(key: string) {
-  const theme = SITE_THEMES.find(t => t.key === key) || SITE_THEMES[0];
+  const theme = SITE_THEMES.find(t => t.key === key) || SITE_THEMES[0]!;
   if (typeof document === "undefined") return;
   document.documentElement.setAttribute("data-site-theme", theme.key);
   try { localStorage.setItem(STORAGE_KEY, theme.key); } catch {}

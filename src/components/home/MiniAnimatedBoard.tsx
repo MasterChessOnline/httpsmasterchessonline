@@ -66,7 +66,7 @@ export default function MiniAnimatedBoard({ className = "" }: { className?: stri
     const game = new Chess();
     for (let i = 0; i < Math.min(ply, MOVES.length); i++) {
       try {
-        game.move(MOVES[i]);
+        game.move(MOVES[i]!);
       } catch {
         break;
       }

@@ -26,7 +26,7 @@ import { recordGuestResult } from "@/lib/guestProgress";
 // first-time visitor can actually win their very first game.
 const HERO_BOT =
   BOT_PROFILES.find((b) => b.id === "newbie-nina") ??
-  [...BOT_PROFILES].sort((a, b) => a.rating - b.rating)[0];
+  [...BOT_PROFILES].sort((a, b) => a.rating - b.rating)[0]!;
 
 const STREAK_KEY = "mc_guest_streak";
 const STREAK_DAY_KEY = "mc_guest_streak_day";
@@ -261,7 +261,7 @@ export default function InstantHeroBoard({
         // engine fails or times out, play a legal move so the game continues.
         const legal = g.moves();
         if (legal.length) {
-          const move = g.move(legal[Math.floor(Math.random() * legal.length)]);
+          const move = g.move(legal[Math.floor(Math.random() * legal.length)]!);
           if (move) {
             setLastMove({ from: move.from, to: move.to });
             playChessSound(move.captured ? "capture" : "move");

@@ -152,7 +152,7 @@ export default function Community() {
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
                   className="rounded-2xl border border-primary/20 bg-card p-4">
                   <textarea value={newPost} onChange={e => setNewPost(e.target.value)} placeholder="Share a chess moment, analysis, or thought..."
-                    className="w-full bg-transparent border-none outline-none resize-none min-h-[80px] text-sm" />
+                    className="w-full bg-transparent border-none outline-hidden resize-none min-h-[80px] text-sm" />
                   <div className="flex items-center justify-between mt-3">
                     <div className="flex gap-2">
                       <Button variant="ghost" size="sm"><ImageIcon className="w-4 h-4" /></Button>

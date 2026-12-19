@@ -22,7 +22,7 @@ describe("Shop ownership and equipment", () => {
     const item = SHOP_ITEMS.find(i => i.key === "pieces:jade");
     if (!item) throw new Error("missing catalog piece set");
     expect(equipShopItem(item, new Set([item.key]))).toBe(true);
-    expect(getSettings().pieceStyle).toBe("jade");
+    expect(getSettings()["pieceStyle"]).toBe("jade");
     expect(isEquipped(item)).toBe(true);
   });
   it("does not offer unsupported effects as equippable", () => {

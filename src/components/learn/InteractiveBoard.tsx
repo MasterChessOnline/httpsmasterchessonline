@@ -212,14 +212,14 @@ export default function InteractiveBoard({ startFen, moves, orientation = "white
   const touchStartRef = useRef<{ x: number; y: number; t: number } | null>(null);
   const handleTouchStart = (e: React.TouchEvent) => {
     if (mode !== "guided") return;
-    const t = e.touches[0];
+    const t = e.touches[0]!;
     touchStartRef.current = { x: t.clientX, y: t.clientY, t: Date.now() };
   };
   const handleTouchEnd = (e: React.TouchEvent) => {
     if (mode !== "guided" || !touchStartRef.current) return;
     const start = touchStartRef.current;
     touchStartRef.current = null;
-    const t = e.changedTouches[0];
+    const t = e.changedTouches[0]!;
     const dx = t.clientX - start.x;
     const dy = t.clientY - start.y;
     const dt = Date.now() - start.t;
@@ -247,24 +247,24 @@ export default function InteractiveBoard({ startFen, moves, orientation = "white
     if (!engineOn || !engine.bestMoveUci || engine.bestMoveUci.length < 4) return null;
     const from = engine.bestMoveUci.slice(0, 2);
     const to = engine.bestMoveUci.slice(2, 4);
-    const fFi = displayFiles.indexOf(from[0]);
-    const fRi = displayRanks.indexOf(parseInt(from[1]));
-    const tFi = displayFiles.indexOf(to[0]);
-    const tRi = displayRanks.indexOf(parseInt(to[1]));
+    const fFi = displayFiles.indexOf(from[0]!);
+    const fRi = displayRanks.indexOf(parseInt(from[1]!));
+    const tFi = displayFiles.indexOf(to[0]!);
+    const tRi = displayRanks.indexOf(parseInt(to[1]!));
     if (fFi < 0 || fRi < 0 || tFi < 0 || tRi < 0) return null;
     return { x1: fFi * 100 + 50, y1: fRi * 100 + 50, x2: tFi * 100 + 50, y2: tRi * 100 + 50 };
   }, [engineOn, engine.bestMoveUci]);
 
   const currentExplanation = mode === "guided" && moveIndex > 0 && moveIndex <= effectiveMoves.length
-    ? (moveExplanations?.[moveIndex - 1] ?? effectiveMoves[moveIndex - 1].explanation) : null;
+    ? (moveExplanations?.[moveIndex - 1] ?? effectiveMoves[moveIndex - 1]!.explanation) : null;
 
   // Notify parent on every guided-mode move pointer change (powers Nikola TTS).
   useEffect(() => {
     if (!onMoveIndexChange) return;
     if (mode !== "guided") return;
-    const san = moveIndex > 0 && moveIndex <= effectiveMoves.length ? effectiveMoves[moveIndex - 1].san : null;
+    const san = moveIndex > 0 && moveIndex <= effectiveMoves.length ? effectiveMoves[moveIndex - 1]!.san : null;
     const exp = moveIndex > 0 && moveIndex <= effectiveMoves.length
-      ? (moveExplanations?.[moveIndex - 1] ?? effectiveMoves[moveIndex - 1].explanation ?? null)
+      ? (moveExplanations?.[moveIndex - 1] ?? effectiveMoves[moveIndex - 1]!.explanation ?? null)
       : null;
     onMoveIndexChange(moveIndex, { san, explanation: exp, totalMoves });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -285,7 +285,7 @@ export default function InteractiveBoard({ startFen, moves, orientation = "white
     if (mode !== "guided" || moveIndex === 0) return null;
     try {
       const chess = new Chess(positions[moveIndex - 1]);
-      const result = chess.move(effectiveMoves[moveIndex - 1].san);
+      const result = chess.move(effectiveMoves[moveIndex - 1]!.san);
       return result ? { from: result.from, to: result.to } : null;
     } catch {
       return null;
@@ -365,7 +365,7 @@ export default function InteractiveBoard({ startFen, moves, orientation = "white
   // Hint: show the "from" square of the expected move
   const showHint = () => {
     if (practiceIndex >= moves.length) return;
-    const expectedSan = moves[practiceIndex].san;
+    const expectedSan = moves[practiceIndex]!.san;
     try {
       const testChess = new Chess(practiceChess.fen());
       const move = testChess.move(expectedSan);
@@ -379,7 +379,7 @@ export default function InteractiveBoard({ startFen, moves, orientation = "white
   // If correct, advance moveIndex. If wrong, brief red flash.
   const tryGuidedMove = useCallback((from: Square, to: Square): boolean => {
     if (moveIndex >= effectiveMoves.length) return false;
-    const expectedSan = effectiveMoves[moveIndex].san;
+    const expectedSan = effectiveMoves[moveIndex]!.san;
     const fen = positions[moveIndex] || baseFen;
     const test = new Chess(fen);
     let res: ReturnType<typeof test.move> | null = null;
@@ -569,7 +569,7 @@ export default function InteractiveBoard({ startFen, moves, orientation = "white
           </div>
           <div className="flex">
             {/* Left rank labels */}
-            <div className="flex flex-col w-6 flex-shrink-0">
+            <div className="flex flex-col w-6 shrink-0">
               {displayRanks.map((r) => (
                 <span key={`l-${r}`} className="flex-1 flex items-center justify-center text-[11px] font-mono font-bold text-foreground [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]">{r}</span>
               ))}
@@ -681,7 +681,7 @@ export default function InteractiveBoard({ startFen, moves, orientation = "white
         )}
         </div>
             {/* Right rank labels */}
-            <div className="flex flex-col w-6 flex-shrink-0">
+            <div className="flex flex-col w-6 shrink-0">
               {displayRanks.map((r) => (
                 <span key={`r-${r}`} className="flex-1 flex items-center justify-center text-[11px] font-mono font-bold text-foreground [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]">{r}</span>
               ))}
@@ -797,7 +797,7 @@ export default function InteractiveBoard({ startFen, moves, orientation = "white
           <div>
             <div className="flex items-center gap-2 mb-1.5 text-[11px] uppercase tracking-wider text-muted-foreground">
               <span className="font-mono font-bold text-primary">
-                {getMoveNumber(moveIndex - 1) || "…"} {effectiveMoves[moveIndex - 1].san}
+                {getMoveNumber(moveIndex - 1) || "…"} {effectiveMoves[moveIndex - 1]!.san}
               </span>
               <span className="opacity-60">·</span>
               <span>Move {moveIndex} of {totalMoves}</span>
@@ -936,9 +936,9 @@ function MoveListPanel({ moves, activeIdx, branchAt, onJump }: MoveListPanelProp
   for (let i = 0; i < moves.length; i++) {
     const num = Math.floor(i / 2) + 1;
     if (i % 2 === 0) {
-      rows.push({ num, w: { san: moves[i].san, idx: i } });
+      rows.push({ num, w: { san: moves[i]!.san, idx: i } });
     } else {
-      rows[rows.length - 1].b = { san: moves[i].san, idx: i };
+      rows[rows.length - 1]!.b = { san: moves[i]!.san, idx: i };
     }
   }
 

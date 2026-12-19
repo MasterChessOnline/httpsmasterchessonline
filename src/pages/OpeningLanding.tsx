@@ -22,7 +22,7 @@ export default function OpeningLanding() {
   // Resolve display fields — prefer the database, fall back to meta-provided fields.
   const opening = {
     id: meta.id,
-    name: dbOpening?.name ?? meta.name ?? meta.longTitle.split("—")[0].trim(),
+    name: dbOpening?.name ?? meta.name ?? meta.longTitle.split("—")[0]!.trim(),
     eco: dbOpening?.eco ?? meta.eco ?? "—",
     category: dbOpening?.category ?? meta.category ?? "opening",
     difficulty: dbOpening?.difficulty ?? meta.difficulty ?? "intermediate",
@@ -217,7 +217,7 @@ export default function OpeningLanding() {
           <div className="grid sm:grid-cols-2 gap-3">
             {otherOpenings.map((o) => {
               const op = OPENINGS_DATABASE.find((x) => x.id === o.id);
-              const name = op?.name ?? o.name ?? o.longTitle.split("—")[0].trim();
+              const name = op?.name ?? o.name ?? o.longTitle.split("—")[0]!.trim();
               const eco = op?.eco ?? o.eco ?? "—";
               const desc = op?.description ?? o.description ?? o.longDescription;
               return (

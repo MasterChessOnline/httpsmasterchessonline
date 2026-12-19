@@ -62,15 +62,15 @@ export default function NewsSubmit() {
         <form onSubmit={submit} className="space-y-4">
           <div>
             <label className="text-sm font-medium block mb-1">Title</label>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={200} className="w-full rounded-lg bg-card/60 border border-border/40 p-2.5 text-sm focus:outline-none focus:border-amber-400/50" />
+            <input value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={200} className="w-full rounded-lg bg-card/60 border border-border/40 p-2.5 text-sm focus:outline-hidden focus:border-amber-400/50" />
           </div>
           <div>
             <label className="text-sm font-medium block mb-1">URL <span className="text-muted-foreground">(optional)</span></label>
-            <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" className="w-full rounded-lg bg-card/60 border border-border/40 p-2.5 text-sm focus:outline-none focus:border-amber-400/50" />
+            <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" className="w-full rounded-lg bg-card/60 border border-border/40 p-2.5 text-sm focus:outline-hidden focus:border-amber-400/50" />
           </div>
           <div>
             <label className="text-sm font-medium block mb-1">Text <span className="text-muted-foreground">(optional, markdown)</span></label>
-            <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={8} className="w-full rounded-lg bg-card/60 border border-border/40 p-2.5 text-sm font-mono focus:outline-none focus:border-amber-400/50" />
+            <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={8} className="w-full rounded-lg bg-card/60 border border-border/40 p-2.5 text-sm font-mono focus:outline-hidden focus:border-amber-400/50" />
           </div>
           <button type="submit" disabled={busy} className="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-black font-semibold">
             {busy ? "Submitting…" : "Submit"}

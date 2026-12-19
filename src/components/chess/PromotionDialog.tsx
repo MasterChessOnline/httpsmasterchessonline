@@ -56,7 +56,7 @@ export default function PromotionDialog({ isOpen, color, onSelect, onCancel }: P
                   "group flex flex-col items-center gap-1.5 p-3 rounded-lg border transition-all duration-150",
                   "hover:scale-110 hover:shadow-lg active:scale-95",
                   "border-border/50 bg-background hover:border-primary/60 hover:bg-primary/10",
-                  "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-card"
+                  "focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-card"
                 )}
                 aria-label={`Promote to ${opt.label}`}
               >

@@ -273,7 +273,7 @@ export default function CoachReviewPanel({
           <ul className="space-y-2">
             {review.key_moments.map((m, i) => (
               <li key={i} className="text-xs sm:text-sm flex gap-2">
-                <span className={`shrink-0 px-2 py-0.5 rounded-md border text-[10px] font-medium uppercase tracking-wide ${VERDICT_STYLES[m.verdict] ?? "text-muted-foreground bg-muted/40 border-border/40"}`}>
+                <span className={`shrink-0 px-2 py-0.5 rounded-md border text-[10px] font-medium uppercase tracking-wide ${VERDICT_STYLES[m.verdict as Verdict] ?? "text-muted-foreground bg-muted/40 border-border/40"}`}>
                   {VERDICT_LABEL[m.verdict as Verdict] ?? m.verdict}
                 </span>
                 <span className="text-foreground/90">

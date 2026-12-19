@@ -31,11 +31,11 @@ export default function MasterGameView() {
 
   const board = useMemo(() => {
     const c = new Chess();
-    for (let i = 0; i < idx; i++) c.move(moves[i].san);
+    for (let i = 0; i < idx; i++) c.move(moves[i]!.san);
     return c;
   }, [idx, moves]);
 
-  const lastMove = idx > 0 ? { from: moves[idx - 1].from, to: moves[idx - 1].to } : null;
+  const lastMove = idx > 0 ? { from: moves[idx - 1]!.from, to: moves[idx - 1]!.to } : null;
 
   if (!game) {
     return (
@@ -93,7 +93,7 @@ export default function MasterGameView() {
               <Button size="sm" variant="ghost" onClick={() => setIdx(Math.min(moves.length, idx + 1))}><ChevronRight className="w-4 h-4" /></Button>
               <Button size="sm" variant="ghost" onClick={() => setIdx(moves.length)}><ChevronsRight className="w-4 h-4" /></Button>
             </div>
-            <Slider value={[idx]} min={0} max={moves.length} step={1} onValueChange={([v]) => setIdx(v)} className="mt-2" />
+            <Slider value={[idx]} min={0} max={moves.length} step={1} onValueChange={([v]) => setIdx(v!)} className="mt-2" />
             <p className="text-center text-xs text-muted-foreground mt-1">Move {idx} / {moves.length}</p>
           </div>
 

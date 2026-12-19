@@ -38,7 +38,7 @@ export default function NikolaCoachAvatar({ voice, transcript, onReplay, size = 
         analyser.getByteFrequencyData(data);
         let sum = 0;
         const end = Math.min(data.length, 40);
-        for (let i = 0; i < end; i++) sum += data[i];
+        for (let i = 0; i < end; i++) sum += data[i]!;
         const avg = sum / end / 255;
         const scale = 1 + Math.min(1, avg * 2.2) * 0.04;
         if (mouthRef.current) mouthRef.current.style.transform = `scale(${scale})`;

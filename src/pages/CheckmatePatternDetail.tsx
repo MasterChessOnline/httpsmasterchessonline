@@ -21,7 +21,7 @@ export default function CheckmatePatternDetail() {
   const faq = mateFaq(m);
 
   const related = MATE_PATTERNS.filter(p => p.slug !== m.slug && p.difficulty === m.difficulty).slice(0, 3);
-  const nextPattern = MATE_PATTERNS[(MATE_PATTERNS.findIndex(p => p.slug === m.slug) + 1) % MATE_PATTERNS.length];
+  const nextPattern = MATE_PATTERNS[(MATE_PATTERNS.findIndex(p => p.slug === m.slug) + 1) % MATE_PATTERNS.length]!;
 
 
   return (

@@ -67,6 +67,7 @@ export default function ClubEditModal({ open, onOpenChange, club, onSaved }: Pro
     if (error) return toast.error(error.message);
     onSaved(patch);
     toast.success("Sačuvano");
+    return undefined;
   };
 
   const addNews = async () => {
@@ -75,12 +76,13 @@ export default function ClubEditModal({ open, onOpenChange, club, onSaved }: Pro
       club_id: club.id,
       title: newsTitle.trim(),
       body: newsBody.trim(),
-      author_id: user?.id,
+      ...(user?.id !== undefined ? { author_id: user.id } : {}),
     });
     if (error) return toast.error(error.message);
     setNewsTitle("");
     setNewsBody("");
     toast.success("Vest objavljena");
+    return undefined;
   };
 
   const addEvent = async () => {
@@ -90,13 +92,14 @@ export default function ClubEditModal({ open, onOpenChange, club, onSaved }: Pro
       title: eventTitle.trim(),
       starts_at: new Date(eventWhen).toISOString(),
       location: eventLocation || null,
-      created_by: user?.id,
+      ...(user?.id !== undefined ? { created_by: user.id } : {}),
     });
     if (error) return toast.error(error.message);
     setEventTitle("");
     setEventWhen("");
     setEventLocation("");
     toast.success("Događaj dodat");
+    return undefined;
   };
 
   const addPhoto = async () => {
@@ -105,12 +108,13 @@ export default function ClubEditModal({ open, onOpenChange, club, onSaved }: Pro
       club_id: club.id,
       image_url: photoUrl.trim(),
       caption: photoCaption || null,
-      uploaded_by: user?.id,
+      ...(user?.id !== undefined ? { uploaded_by: user.id } : {}),
     });
     if (error) return toast.error(error.message);
     setPhotoUrl("");
     setPhotoCaption("");
     toast.success("Fotografija dodata");
+    return undefined;
   };
 
   return (

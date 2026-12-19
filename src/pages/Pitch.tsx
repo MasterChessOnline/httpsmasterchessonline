@@ -221,7 +221,7 @@ export default function Pitch() {
                 "Tournament cadence: 24/7 lobbies, low cost to scale",
                 "Full PGN + analytics base for product decisions",
               ].map((t) => (
-                <li key={t} className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" /> <span>{t}</span></li>
+                <li key={t} className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" /> <span>{t}</span></li>
               ))}
             </ul>
           </div>
@@ -233,7 +233,7 @@ export default function Pitch() {
             <ol className="space-y-3">
               {roadmap.map((r, i) => (
                 <li key={r} className="flex gap-3 items-start">
-                  <span className="flex-shrink-0 h-7 w-7 rounded-lg bg-primary/15 border border-primary/25 flex items-center justify-center font-display text-xs font-bold text-primary">{i + 1}</span>
+                  <span className="shrink-0 h-7 w-7 rounded-lg bg-primary/15 border border-primary/25 flex items-center justify-center font-display text-xs font-bold text-primary">{i + 1}</span>
                   <span className="text-sm text-foreground/90 leading-relaxed pt-0.5">{r}</span>
                 </li>
               ))}

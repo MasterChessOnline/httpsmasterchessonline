@@ -101,6 +101,7 @@ export default function ChessClock({
       return () => clearTimeout(id);
     }
     prevWhiteRef.current = whiteTime;
+    return undefined;
   }, [whiteTime]);
 
   useEffect(() => {
@@ -111,6 +112,7 @@ export default function ChessClock({
       return () => clearTimeout(id);
     }
     prevBlackRef.current = blackTime;
+    return undefined;
   }, [blackTime]);
 
   // Keep refs in sync after flashes settle

@@ -243,7 +243,7 @@ export default function BattleRoyale() {
                   <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                     {ROUND_LABEL[round]}
                   </div>
-                  {rounds[round].map((m) => (
+                  {rounds[round]!.map((m) => (
                     <MatchCard
                       key={m.id}
                       match={m}
@@ -278,7 +278,7 @@ function MatchCard({
 }: {
   match: Match;
   profiles: Record<string, Profile>;
-  currentUser?: string;
+  currentUser?: string | undefined;
   onReport: (m: Match, winner: string) => void;
 }) {
   const a = match.player_a ? profiles[match.player_a] : null;
@@ -311,7 +311,7 @@ function MatchCard({
   );
 }
 
-function Slot({ profile, placeholder, highlight }: { profile: Profile | null; placeholder: string; highlight?: boolean }) {
+function Slot({ profile, placeholder, highlight }: { profile: Profile | null | undefined; placeholder: string; highlight?: boolean }) {
   return (
     <div className={`flex items-center gap-2 rounded-lg px-2 py-1.5 ${highlight ? "bg-emerald-500/15 ring-1 ring-emerald-500/40" : ""}`}>
       <div className="w-7 h-7 rounded-full bg-muted overflow-hidden flex items-center justify-center text-xs font-bold text-muted-foreground">

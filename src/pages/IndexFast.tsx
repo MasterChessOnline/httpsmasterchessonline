@@ -6,17 +6,17 @@ import { useAuth } from "@/contexts/AuthContext";
 const IndexFull = lazy(() => import("./IndexFull"));
 
 class HomeErrorBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { hasError: boolean }> {
-  state = { hasError: false };
+  override state = { hasError: false };
 
   static getDerivedStateFromError() {
     return { hasError: true };
   }
 
-  componentDidCatch(error: unknown) {
+  override componentDidCatch(error: unknown) {
     console.info("[MasterChess Startup] ERROR_STATE", { step: "HOME_FULL_RENDER", message: "fast shell kept visible", error });
   }
 
-  render() {
+  override render() {
     if (this.state.hasError) return this.props.fallback;
     return this.props.children;
   }

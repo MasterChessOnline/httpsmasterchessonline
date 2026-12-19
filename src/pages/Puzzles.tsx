@@ -16,7 +16,7 @@ const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
 const RANKS = ["8", "7", "6", "5", "4", "3", "2", "1"];
 
 function fenToBoard(fen: string): (string | null)[][] {
-  const rows = fen.split(" ")[0].split("/");
+  const rows = fen.split(" ")[0]!.split("/");
   return rows.map((row) => {
     const out: (string | null)[] = [];
     for (const ch of row) {
@@ -84,7 +84,7 @@ export default function Puzzles() {
     if (!chess || !data || status !== "playing") return;
     if (selected && legal.includes(sq)) {
       // Attempt move
-      const expectedUci = data.puzzle.solution[solutionIdx];
+      const expectedUci = data.puzzle.solution[solutionIdx]!;
       const moveUci = `${selected}${sq}`;
       // Lichess solution moves include promotion suffix (e.g. e7e8q)
       const matches = expectedUci.startsWith(moveUci);
@@ -96,7 +96,7 @@ export default function Puzzles() {
       }
       const promotion = expectedUci.length === 5 ? expectedUci[4] : undefined;
       try {
-        chess.move({ from: selected, to: sq, promotion });
+        chess.move({ from: selected, to: sq, ...(promotion !== undefined ? { promotion } : {}) });
       } catch {
         setSelected(null);
         setLegal([]);
@@ -108,10 +108,10 @@ export default function Puzzles() {
       const nextIdx = solutionIdx + 1;
       // Play opponent's reply automatically (next move in solution)
       if (nextIdx < data.puzzle.solution.length) {
-        const reply = data.puzzle.solution[nextIdx];
+        const reply = data.puzzle.solution[nextIdx]!;
         setTimeout(() => {
           try {
-            chess.move({ from: reply.slice(0, 2) as Square, to: reply.slice(2, 4) as Square, promotion: reply[4] });
+            chess.move({ from: reply.slice(0, 2) as Square, to: reply.slice(2, 4) as Square, ...(reply[4] !== undefined ? { promotion: reply[4] } : {}) });
             setLastMove({ from: reply.slice(0, 2), to: reply.slice(2, 4) });
             setChess(new Chess(chess.fen())); // force rerender
             setSolutionIdx(nextIdx + 1);
@@ -210,14 +210,14 @@ export default function Puzzles() {
                       const sq = `${file}${rank}` as Square;
                       const boardR = orientation === "w" ? r : 7 - r;
                       const boardC = orientation === "w" ? c : 7 - c;
-                      const piece = board[boardR][boardC];
+                      const piece = board[boardR]![boardC];
                       const isLight = (r + c) % 2 === 0;
                       const isSelected = selected === sq;
                       const isLegal = legal.includes(sq);
                       const isLast = lastMove && (lastMove.from === sq || lastMove.to === sq);
                       const svg =
                         piece && style.mode === "svg" && style.svgFolder
-                          ? `/pieces/${style.svgFolder}/${piece[0]}${piece[1].toUpperCase()}.svg`
+                          ? `/pieces/${style.svgFolder}/${piece[0]}${piece[1]!.toUpperCase()}.svg`
                           : null;
                       return (
                         <button

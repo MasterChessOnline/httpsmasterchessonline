@@ -23,7 +23,6 @@ export default function NotificationPrompt() {
 
     const isStandalone =
       window.matchMedia?.("(display-mode: standalone)").matches ||
-      // @ts-expect-error iOS
       window.navigator.standalone === true;
     const wasInstalled = localStorage.getItem(INSTALLED_KEY) === "1";
 

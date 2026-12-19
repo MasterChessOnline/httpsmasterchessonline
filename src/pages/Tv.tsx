@@ -87,7 +87,7 @@ export default function Tv() {
       const br = playerNames[g.black_player_id]?.rating || 0;
       return { i, score: wr + br };
     }).sort((a, b) => b.score - a.score);
-    if (ranked.length > 0) setCurrentIndex(ranked[0].i);
+    if (ranked.length > 0) setCurrentIndex(ranked[0]!.i);
   }, [liveGames.length > 0 && Object.keys(playerNames).length > 0]);
 
   const game = liveGames[currentIndex];
@@ -136,7 +136,7 @@ export default function Tv() {
             <div className="flex justify-center py-12">
               <div className="w-8 h-8 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
             </div>
-          ) : liveGames.length === 0 ? (
+          ) : liveGames.length === 0 || !game ? (
             <EmptyLobbyActions
               title="No live games right now"
               subtitle="Start a match and MasterChess TV will pick it up automatically."

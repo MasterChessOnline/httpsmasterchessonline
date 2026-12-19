@@ -81,7 +81,7 @@ export default function SiteRating() {
     const buckets = [0, 0, 0, 0, 0]; // index 0 = 1 star
     ratings.forEach((r) => {
       const i = Math.max(1, Math.min(5, r.rating)) - 1;
-      buckets[i] += 1;
+      buckets[i]! += 1;
     });
     return buckets;
   }, [ratings]);
@@ -164,7 +164,7 @@ export default function SiteRating() {
           </div>
           <div className="rounded-xl border border-border/50 bg-background/40 p-4">
             {[5, 4, 3, 2, 1].map((n) => {
-              const count = distribution[n - 1];
+              const count = distribution[n - 1]!;
               const pct = ratings.length > 0 ? (count / ratings.length) * 100 : 0;
               return (
                 <div key={n} className="flex items-center gap-2 mb-1 last:mb-0">

@@ -194,7 +194,7 @@ function FeatureRow({
   };
   return (
     <div className="flex items-start gap-3 rounded-lg border border-white/5 bg-white/[0.03] px-3.5 py-3 transition hover:bg-white/[0.05]">
-      <div className={`mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border ${toneMap[tone]}`}>
+      <div className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${toneMap[tone]}`}>
         {icon}
       </div>
       <div className="min-w-0">

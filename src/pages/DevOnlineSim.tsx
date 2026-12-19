@@ -17,8 +17,8 @@ import ChessBoard from "@/components/chess/ChessBoard";
 import { TIME_CONTROLS } from "@/components/ChessClock";
 import type { Database } from "@/integrations/supabase/types";
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+const SUPABASE_URL = import.meta.env["VITE_SUPABASE_URL"] as string;
+const SUPABASE_KEY = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] as string;
 
 // In-memory storage so the secondary client never touches localStorage.
 function memoryStorage() {
@@ -163,7 +163,7 @@ function SimPanel({ label, accent, initialClient, usePrimarySession }: SimPanelP
   const joinQueue = async () => {
     if (!session) return;
     setQueueing(true);
-    const tc = TIME_CONTROLS[tcIdx];
+    const tc = TIME_CONTROLS[tcIdx]!;
     const client = session.client;
     const { data: gate } = await client.rpc("assert_can_queue" as any);
     if (gate && (gate as any).ok === false) {

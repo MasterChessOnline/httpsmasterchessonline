@@ -55,7 +55,7 @@ export const CreateTournamentDialog = ({ trigger, onCreated }: Props) => {
   const [maxPlayers, setMaxPlayers] = useState("32");
   const [startsIn, setStartsIn] = useState("5"); // minutes
 
-  const tc = TIME_CONTROLS[parseInt(tcIdx)];
+  const tc = TIME_CONTROLS[parseInt(tcIdx)]!;
   const preset = FORMAT_PRESETS[tFormat];
   const isArenaLike = tFormat !== "swiss";
 

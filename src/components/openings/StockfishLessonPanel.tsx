@@ -94,7 +94,7 @@ export default function StockfishLessonPanel({ fen, playedSan, fenBeforePlayed }
     const id = ++abortRef.current;
     setAnalyzing(true);
     const engine = engineRef.current;
-    engine.getMultiPV(fen, 3, depth[0]).then((res) => {
+    engine.getMultiPV(fen, 3, depth[0]!).then((res) => {
       if (abortRef.current !== id) return;
       setLines(res);
       setAnalyzing(false);
@@ -112,22 +112,23 @@ export default function StockfishLessonPanel({ fen, playedSan, fenBeforePlayed }
     (async () => {
       try {
         // Top engine lines BEFORE the played move
-        const before = await engine.getMultiPV(fenBeforePlayed, 3, Math.min(14, depth[0]));
+        const before = await engine.getMultiPV(fenBeforePlayed, 3, Math.min(14, depth[0]!));
         if (abortRef.current !== id) return;
         if (!before.length) { setMoveComment(null); return; }
+        const top = before[0]!;
 
-        const bestUci = before[0].pv[0] || "";
+        const bestUci = top.pv[0] || "";
         const bestSan = bestUci ? uciToSan(fenBeforePlayed, bestUci) : "?";
-        const bestCp = before[0].mate !== null ? (before[0].mate > 0 ? 10000 : -10000) : before[0].eval;
+        const bestCp = top.mate !== null ? (top.mate > 0 ? 10000 : -10000) : top.eval;
 
         // Was the played move the engine's top choice?
         const isBest = bestSan === playedSan;
         let playedCp = bestCp;
-        let playedMate: number | null = before[0].mate;
+        let playedMate: number | null = top.mate;
 
         if (!isBest) {
           // Evaluate the position after the played move (eval from opponent POV → flip sign)
-          const evalAfter = await engine.evaluate(fen, Math.min(12, depth[0]));
+          const evalAfter = await engine.evaluate(fen, Math.min(12, depth[0]!));
           if (abortRef.current !== id) return;
           playedCp = evalAfter.mate !== null
             ? (evalAfter.mate > 0 ? -10000 : 10000)
@@ -142,9 +143,9 @@ export default function StockfishLessonPanel({ fen, playedSan, fenBeforePlayed }
 
         let text: string;
         if (isBest) {
-          text = `${playedSan} is Stockfish's top choice (${formatEval(bestCp, before[0].mate)}).`;
+          text = `${playedSan} is Stockfish's top choice (${formatEval(bestCp, top.mate)}).`;
         } else {
-          text = `Engine prefers ${bestSan} (${formatEval(bestCp, before[0].mate)}). ${playedSan} drops the eval to ${formatEval(playedCp, playedMate)}.`;
+          text = `Engine prefers ${bestSan} (${formatEval(bestCp, top.mate)}). ${playedSan} drops the eval to ${formatEval(playedCp, playedMate)}.`;
         }
 
         setMoveComment({
@@ -152,7 +153,7 @@ export default function StockfishLessonPanel({ fen, playedSan, fenBeforePlayed }
           label,
           cls,
           bestSan,
-          bestEval: { cp: bestCp, mate: before[0].mate },
+          bestEval: { cp: bestCp, mate: top.mate },
           playedEval: { cp: playedCp, mate: playedMate },
         });
       } catch {

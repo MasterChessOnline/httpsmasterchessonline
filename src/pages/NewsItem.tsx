@@ -175,7 +175,7 @@ export default function NewsItem() {
           <h2 className="font-display text-xl font-semibold mb-3">{comments.length} comments</h2>
           {user ? (
             <form onSubmit={submitComment} className="mb-6">
-              <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={3} maxLength={4000} placeholder="Add a comment…" className="w-full rounded-lg bg-card/60 border border-border/40 p-3 text-sm focus:outline-none focus:border-amber-400/50" />
+              <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={3} maxLength={4000} placeholder="Add a comment…" className="w-full rounded-lg bg-card/60 border border-border/40 p-3 text-sm focus:outline-hidden focus:border-amber-400/50" />
               <button type="submit" disabled={sending || !body.trim()} className="mt-2 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-black text-sm font-semibold">
                 <Send className="w-4 h-4" /> Post comment
               </button>

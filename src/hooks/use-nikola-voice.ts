@@ -10,8 +10,8 @@ import { supabase } from "@/integrations/supabase/client";
  * - Cancels any in-flight playback when a new speak() is called.
  * - Honors a "muted" toggle persisted in localStorage.
  */
-const FN_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/nikola-tts`;
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const FN_URL = `${import.meta.env["VITE_SUPABASE_URL"]}/functions/v1/nikola-tts`;
+const SUPABASE_ANON_KEY = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
 const STORAGE_MUTE = "nikola_voice_muted_v2";
 const DEFAULT_VOICE = "ash";
 const SPEAK_DEBOUNCE_MS = 220;

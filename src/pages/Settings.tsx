@@ -263,7 +263,7 @@ const Settings = () => {
   };
 
   const insertEmoji = (emoji: string) => {
-    setBio(prev => (prev + emoji).slice(0, 500));
+    setBio((prev: string) => (prev + emoji).slice(0, 500));
   };
 
   const handleSignOut = async () => { await signOut(); navigate("/"); };
@@ -452,7 +452,7 @@ const Settings = () => {
               <div>
                 <Label className="text-xs text-muted-foreground">Country</Label>
                 <select
-                  className="mt-1 w-full rounded-lg border border-border/50 bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary"
+                  className="mt-1 w-full rounded-lg border border-border/50 bg-background px-3 py-2 text-sm text-foreground focus:outline-hidden focus:border-primary"
                   value={(profile as any)?.country ?? ""}
                   onChange={async (e) => {
                     const code = e.target.value;
@@ -592,8 +592,8 @@ const Settings = () => {
         );
 
       case "appearance": {
-        const activeTheme = BOARD_THEMES.find(t => t.key === boardTheme) || BOARD_THEMES[0];
-        const activePiece = PIECE_STYLES.find(p => p.key === pieceStyle) || PIECE_STYLES[0];
+        const activeTheme = BOARD_THEMES.find(t => t.key === boardTheme) || BOARD_THEMES[0]!;
+        const activePiece = PIECE_STYLES.find(p => p.key === pieceStyle) || PIECE_STYLES[0]!;
         return (
           <div className="space-y-6">
             <div>
@@ -749,7 +749,8 @@ const Settings = () => {
                   <div className="flex-1">
                     <Slider
                       value={[volume]}
-                      onValueChange={([v]) => {
+                      onValueChange={(vals) => {
+                        const v = vals[0]!;
                         setVolume(v);
                         saveSetting("volume", v);
                         setMasterVolume(v / 100);
@@ -911,14 +912,14 @@ const Settings = () => {
                       <span className="text-sm text-foreground">Games per day</span>
                       <span className="text-xs text-muted-foreground font-mono">{dailyGoalGames}</span>
                     </div>
-                    <Slider value={[dailyGoalGames]} onValueChange={([v]) => { setDailyGoalGames(v); saveSetting("dailyGoalGames", v); }} min={1} max={10} step={1} />
+                    <Slider value={[dailyGoalGames]} onValueChange={([v]) => { setDailyGoalGames(v!); saveSetting("dailyGoalGames", v); }} min={1} max={10} step={1} />
                   </div>
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm text-foreground">Training sessions per day</span>
                       <span className="text-xs text-muted-foreground font-mono">{dailyGoalTrainings}</span>
                     </div>
-                    <Slider value={[dailyGoalTrainings]} onValueChange={([v]) => { setDailyGoalTrainings(v); saveSetting("dailyGoalTrainings", v); }} min={1} max={10} step={1} />
+                    <Slider value={[dailyGoalTrainings]} onValueChange={([v]) => { setDailyGoalTrainings(v!); saveSetting("dailyGoalTrainings", v); }} min={1} max={10} step={1} />
                   </div>
                 </div>
               </div>

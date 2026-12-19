@@ -90,7 +90,8 @@ export default function IgIntroReel({
     onDone();
   };
 
-  const Icon = FRAMES[index].icon;
+  const frame = FRAMES[index]!;
+  const Icon = frame.icon;
 
   return (
     <motion.div
@@ -144,9 +145,9 @@ export default function IgIntroReel({
               <Icon className="h-7 w-7 text-primary" />
             </span>
             <h2 className="font-display text-2xl font-black leading-tight sm:text-3xl">
-              {FRAMES[index].title}
+              {frame.title}
             </h2>
-            <p className="text-sm text-muted-foreground">{FRAMES[index].line}</p>
+            <p className="text-sm text-muted-foreground">{frame.line}</p>
           </motion.div>
         </AnimatePresence>
       </div>

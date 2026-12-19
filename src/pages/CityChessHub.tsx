@@ -135,7 +135,7 @@ export default function CityChessHub() {
                         </div>
                       )}
                     </div>
-                    <div className="flex gap-2 flex-shrink-0">
+                    <div className="flex gap-2 shrink-0">
                       {p.googleMapsUri && (
                         <a href={p.googleMapsUri} target="_blank" rel="noopener noreferrer" className="text-xs px-2 py-1 border border-border rounded hover:bg-muted inline-flex items-center gap-1">
                           Maps <ExternalLink className="w-3 h-3" />

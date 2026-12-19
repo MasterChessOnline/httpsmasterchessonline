@@ -27,7 +27,7 @@ interface UniqueBadgeRow {
   owner?: { username: string | null; avatar_url: string | null } | null;
 }
 
-const ICON: Record<string, JSX.Element> = {
+const ICON: Record<string, React.JSX.Element> = {
   tournament_champion: <Crown className="h-5 w-5 text-yellow-400" />,
   tournament_runner_up: <Trophy className="h-5 w-5 text-zinc-300" />,
   tournament_bronze: <Medal className="h-5 w-5 text-amber-600" />,

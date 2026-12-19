@@ -196,15 +196,15 @@ export default function Analysis() {
       // If a side variation is active at the current index, analyze its tip position
       const v = variations.find(x => x.fromIdx === pgnCurrentIdx);
       if (v && v.moves.length > 0) {
-        return v.moves[v.moves.length - 1].fen;
+        return v.moves[v.moves.length - 1]!.fen;
       }
       if (pgnCurrentIdx >= 0 && pgnCurrentIdx < pgnMoveEvals.length) {
-        return pgnMoveEvals[pgnCurrentIdx].fen;
+        return pgnMoveEvals[pgnCurrentIdx]!.fen;
       }
       return new Chess().fen();
     }
     if (liveViewIdx >= 0 && liveViewIdx < liveMoveHistory.length) {
-      return liveMoveHistory[liveViewIdx].fen;
+      return liveMoveHistory[liveViewIdx]!.fen;
     }
     return liveGame.fen();
   }, [pgnComplete, pgnCurrentIdx, pgnMoveEvals, liveViewIdx, liveMoveHistory, liveGame, variations]);
@@ -217,10 +217,10 @@ export default function Analysis() {
       // load() doesn't replay moves; we instead reconstruct from PGN/live history
       const moves: string[] = [];
       if (pgnComplete) {
-        for (let i = 0; i <= pgnCurrentIdx && i < pgnMoveEvals.length; i++) moves.push(pgnMoveEvals[i].san);
+        for (let i = 0; i <= pgnCurrentIdx && i < pgnMoveEvals.length; i++) moves.push(pgnMoveEvals[i]!.san);
       } else {
         const limit = liveViewIdx >= 0 ? liveViewIdx + 1 : liveMoveHistory.length;
-        for (let i = 0; i < limit; i++) moves.push(liveMoveHistory[i].san);
+        for (let i = 0; i < limit; i++) moves.push(liveMoveHistory[i]!.san);
       }
       return moves.join(" ");
     } catch { return ""; }
@@ -282,8 +282,8 @@ export default function Analysis() {
     };
     const out: MoveClass[] = [];
     for (let i = 0; i < pgnMoveEvals.length; i++) {
-      const cur = pgnMoveEvals[i];
-      const prev = i === 0 ? { eval: 0, mate: null as number | null } : pgnMoveEvals[i - 1];
+      const cur = pgnMoveEvals[i]!;
+      const prev = i === 0 ? { eval: 0, mate: null as number | null } : pgnMoveEvals[i - 1]!;
       const matBefore = materialFor(cur.fenBefore, cur.color);
       const matAfter = materialFor(cur.fen, cur.color);
       const sacrificed = Math.max(0, matBefore - matAfter);
@@ -314,7 +314,7 @@ export default function Analysis() {
       let blackOutOfBook = false;
       const MAX_PLY = 30;
       for (let i = 0; i < Math.min(pgnMoveEvals.length, MAX_PLY); i++) {
-        const m = pgnMoveEvals[i];
+        const m = pgnMoveEvals[i]!;
         const sideOut = m.color === "w" ? whiteOutOfBook : blackOutOfBook;
         if (sideOut) continue;
         try {
@@ -348,7 +348,7 @@ export default function Analysis() {
     if (!pgnComplete || pgnMoveEvals.length === 0) return { white: 0, black: 0 };
     return computeAccuracy(pgnMoveEvals.map((m, i) => ({
       color: m.color,
-      before: { cp: i === 0 ? 0 : pgnMoveEvals[i - 1].eval, mate: i === 0 ? null : pgnMoveEvals[i - 1].mate },
+      before: { cp: i === 0 ? 0 : pgnMoveEvals[i - 1]!.eval, mate: i === 0 ? null : pgnMoveEvals[i - 1]!.mate },
       after: { cp: m.eval, mate: m.mate },
     })));
   }, [pgnComplete, pgnMoveEvals]);
@@ -362,7 +362,7 @@ export default function Analysis() {
       missed_win: { w: 0, b: 0 }, missed_draw: { w: 0, b: 0 },
     };
     reviewClassifications.forEach((c, i) => {
-      const color = pgnMoveEvals[i].color;
+      const color = pgnMoveEvals[i]!.color;
       counts[c][color === "w" ? "w" : "b"]++;
     });
     return counts;
@@ -491,7 +491,7 @@ export default function Analysis() {
             const from = uci.slice(0, 2);
             const to = uci.slice(2, 4);
             const promotion = uci.length > 4 ? uci[4] : undefined;
-            const mv = g.move({ from, to, promotion });
+            const mv = g.move({ from, to, ...(promotion !== undefined ? { promotion } : {}) });
             if (!mv) break;
             san.push(mv.san);
           }
@@ -533,7 +533,7 @@ export default function Analysis() {
       if (variation && variation.fromIdx === pgnCurrentIdx) {
         g = variationGameRef.current ?? new Chess();
       } else {
-        g = pgnCurrentIdx === -1 ? new Chess() : new Chess(pgnMoveEvals[pgnCurrentIdx].fen);
+        g = pgnCurrentIdx === -1 ? new Chess() : new Chess(pgnMoveEvals[pgnCurrentIdx]!.fen);
         variationGameRef.current = g;
       }
       // If a variation is already in progress and the user clicked back to a deeper index,
@@ -623,11 +623,11 @@ export default function Analysis() {
     const game = new Chess();
     for (const mv of newHistory) game.move(mv.san);
     setLiveGame(new Chess(game.fen())); setLiveFen(game.fen()); setLiveMoveHistory(newHistory);
-    setLiveLastMove(newHistory.length > 0 ? { from: newHistory[newHistory.length - 1].from, to: newHistory[newHistory.length - 1].to } : null);
+    setLiveLastMove(newHistory.length > 0 ? { from: newHistory[newHistory.length - 1]!.from, to: newHistory[newHistory.length - 1]!.to } : null);
     setSelectedSquare(null); setLegalMoves([]); setLiveViewIdx(-1);
-    prevEvalRef.current = newHistory.length > 0 ? newHistory[newHistory.length - 1].eval : 0;
+    prevEvalRef.current = newHistory.length > 0 ? newHistory[newHistory.length - 1]!.eval : 0;
     if (newHistory.length > 0) {
-      const last = newHistory[newHistory.length - 1];
+      const last = newHistory[newHistory.length - 1]!;
       setLiveCurrentEval({ cp: last.eval, mate: last.mate });
     } else { setLiveCurrentEval({ cp: 0, mate: null }); }
   }, [liveMoveHistory]);
@@ -638,11 +638,11 @@ export default function Analysis() {
       const game = new Chess();
       for (const mv of liveMoveHistory) game.move(mv.san);
       setLiveGame(new Chess(game.fen())); setLiveFen(game.fen());
-      setLiveLastMove(liveMoveHistory.length > 0 ? { from: liveMoveHistory[liveMoveHistory.length - 1].from, to: liveMoveHistory[liveMoveHistory.length - 1].to } : null);
+      setLiveLastMove(liveMoveHistory.length > 0 ? { from: liveMoveHistory[liveMoveHistory.length - 1]!.from, to: liveMoveHistory[liveMoveHistory.length - 1]!.to } : null);
     } else {
       const clamped = Math.min(idx, liveMoveHistory.length - 1);
       setLiveViewIdx(clamped);
-      const mv = liveMoveHistory[clamped];
+      const mv = liveMoveHistory[clamped]!;
       setLiveFen(mv.fen); setLiveGame(new Chess(mv.fen)); setLiveLastMove({ from: mv.from, to: mv.to });
     }
     setSelectedSquare(null); setLegalMoves([]);
@@ -652,7 +652,7 @@ export default function Analysis() {
   const goToPgnMove = useCallback((idx: number) => {
     const clamped = Math.max(-1, Math.min(idx, pgnMoveEvals.length - 1));
     setPgnCurrentIdx(clamped);
-    pgnDisplayGame.current = clamped === -1 ? new Chess() : new Chess(pgnMoveEvals[clamped].fen);
+    pgnDisplayGame.current = clamped === -1 ? new Chess() : new Chess(pgnMoveEvals[clamped]!.fen);
     setPgnDisplayFen(pgnDisplayGame.current.fen());
     // Variations persist across navigation — they remain visible inline so the
     // user can browse the main line and still see all the alt lines they built.
@@ -670,10 +670,10 @@ export default function Analysis() {
     const engine = stockfishReady.current ? getStockfishEngine() : null;
     const newEvals: MoveEval[] = [...baseEvals];
     for (let i = 0; i < v.moves.length; i++) {
-      const vm = v.moves[i];
+      const vm = v.moves[i]!;
       const fenBefore = i === 0
-        ? (v.fromIdx === -1 ? new Chess().fen() : pgnMoveEvals[v.fromIdx].fen)
-        : v.moves[i - 1].fen;
+        ? (v.fromIdx === -1 ? new Chess().fen() : pgnMoveEvals[v.fromIdx]!.fen)
+        : v.moves[i - 1]!.fen;
       let evalCp = 0; let mateW: number | null = null;
       if (engine) {
         try {
@@ -694,8 +694,8 @@ export default function Analysis() {
     variationGameRef.current = null;
     const newIdx = newEvals.length - 1;
     setPgnCurrentIdx(newIdx);
-    pgnDisplayGame.current = new Chess(newEvals[newIdx].fen);
-    setPgnDisplayFen(newEvals[newIdx].fen);
+    pgnDisplayGame.current = new Chess(newEvals[newIdx]!.fen);
+    setPgnDisplayFen(newEvals[newIdx]!.fen);
   }, [variation, pgnMoveEvals, depth]);
 
   const discardVariation = useCallback((target?: VariationT) => {
@@ -707,8 +707,8 @@ export default function Analysis() {
       pgnDisplayGame.current = new Chess();
       setPgnDisplayFen("start");
     } else {
-      pgnDisplayGame.current = new Chess(pgnMoveEvals[pgnCurrentIdx].fen);
-      setPgnDisplayFen(pgnMoveEvals[pgnCurrentIdx].fen);
+      pgnDisplayGame.current = new Chess(pgnMoveEvals[pgnCurrentIdx]!.fen);
+      setPgnDisplayFen(pgnMoveEvals[pgnCurrentIdx]!.fen);
     }
     setSelectedSquare(null); setLegalMoves([]);
   }, [variation, pgnCurrentIdx, pgnMoveEvals]);
@@ -787,7 +787,7 @@ export default function Analysis() {
     const evals: MoveEval[] = [];
     for (let i = 0; i < fens.length; i++) {
       setProgress(Math.round(((i + 1) / fens.length) * 100));
-      const { move, fenBefore, fenAfter } = fens[i];
+      const { move, fenBefore, fenAfter } = fens[i]!;
       const posEval = cached.get(fenAfter) ?? await engine.evaluate(fenAfter, depth);
       if (!cached.has(fenAfter)) void saveCachedStockfishEval(fenAfter, depth, posEval.evaluation, posEval.mate);
       const evalCp = scoreToWhitePov(fenAfter, posEval.evaluation, posEval.mate);
@@ -873,7 +873,7 @@ export default function Analysis() {
     const evals: MoveEval[] = [];
     for (let i = 0; i < fens.length; i++) {
       setProgress(Math.round(((i + 1) / fens.length) * 100));
-      const { move, fenBefore, fenAfter } = fens[i];
+      const { move, fenBefore, fenAfter } = fens[i]!;
       const posEval = cached.get(fenAfter) ?? await engine.evaluate(fenAfter, depth);
       if (!cached.has(fenAfter)) void saveCachedStockfishEval(fenAfter, depth, posEval.evaluation, posEval.mate);
       const evalCp = scoreToWhitePov(fenAfter, posEval.evaluation, posEval.mate);
@@ -895,7 +895,7 @@ export default function Analysis() {
     const sourceHeaders: Record<string, string> = {};
     const headerRe = /\[(\w+)\s+"([^"]*)"\]/g;
     let m: RegExpExecArray | null;
-    while ((m = headerRe.exec(pgnInput)) !== null) sourceHeaders[m[1]] = m[2];
+    while ((m = headerRe.exec(pgnInput)) !== null) sourceHeaders[m[1]!] = m[2]!;
 
     // Build a fresh game so chess.js renders headers + moves cleanly.
     const out = new Chess();
@@ -905,21 +905,21 @@ export default function Analysis() {
 
     const today = new Date();
     const dateTag = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}`;
-    const whiteName = sourceHeaders.White || gameMeta?.white?.display_name || gameMeta?.white?.username || "White";
-    const blackName = sourceHeaders.Black || gameMeta?.black?.display_name || gameMeta?.black?.username || "Black";
-    const whiteElo = sourceHeaders.WhiteElo || (gameMeta?.white?.rating != null ? String(gameMeta.white.rating) : "");
-    const blackElo = sourceHeaders.BlackElo || (gameMeta?.black?.rating != null ? String(gameMeta.black.rating) : "");
-    const tcLabel = sourceHeaders.TimeControl || gameMeta?.time_control_label || "-";
-    const resultTag = sourceHeaders.Result || gameMeta?.result || "*";
-    const dateOut = sourceHeaders.Date || (gameMeta?.created_at ? new Date(gameMeta.created_at).toISOString().slice(0, 10).replace(/-/g, ".") : dateTag);
-    const eventOut = sourceHeaders.Event || "MasterChess Game";
-    const siteOut = sourceHeaders.Site || "masterchess.live";
+    const whiteName = sourceHeaders["White"] || gameMeta?.white?.display_name || gameMeta?.white?.username || "White";
+    const blackName = sourceHeaders["Black"] || gameMeta?.black?.display_name || gameMeta?.black?.username || "Black";
+    const whiteElo = sourceHeaders["WhiteElo"] || (gameMeta?.white?.rating != null ? String(gameMeta.white.rating) : "");
+    const blackElo = sourceHeaders["BlackElo"] || (gameMeta?.black?.rating != null ? String(gameMeta.black.rating) : "");
+    const tcLabel = sourceHeaders["TimeControl"] || gameMeta?.time_control_label || "-";
+    const resultTag = sourceHeaders["Result"] || gameMeta?.result || "*";
+    const dateOut = sourceHeaders["Date"] || (gameMeta?.created_at ? new Date(gameMeta.created_at).toISOString().slice(0, 10).replace(/-/g, ".") : dateTag);
+    const eventOut = sourceHeaders["Event"] || "MasterChess Game";
+    const siteOut = sourceHeaders["Site"] || "masterchess.live";
 
     out.header(
       "Event", eventOut,
       "Site", siteOut,
       "Date", dateOut,
-      "Round", sourceHeaders.Round || "-",
+      "Round", sourceHeaders["Round"] || "-",
       "White", whiteName,
       "Black", blackName,
       "Result", resultTag,
@@ -945,7 +945,7 @@ export default function Analysis() {
   const evalMateForBar = exactPositionEval?.mate ?? (!pgnComplete ? liveCurrentEval.mate : (currentEval?.mate ?? null));
   const evalPercent = evalToBarPct(evalCpForBar, evalMateForBar);
   const lastMoveDisplay = pgnComplete
-    ? (pgnCurrentIdx >= 0 ? { from: pgnMoveEvals[pgnCurrentIdx].from, to: pgnMoveEvals[pgnCurrentIdx].to } : null)
+    ? (pgnCurrentIdx >= 0 ? { from: pgnMoveEvals[pgnCurrentIdx]!.from, to: pgnMoveEvals[pgnCurrentIdx]!.to } : null)
     : liveLastMove;
   const boardGame = pgnComplete ? pgnDisplayGame.current : liveGame;
   const graphData = useMemo(() => activeEvals.map((ev) => ({
@@ -1121,7 +1121,7 @@ export default function Analysis() {
               {/* Depth slider */}
               <div className="flex items-center gap-2 mt-2">
                 <span className="text-[9px] text-muted-foreground">Depth</span>
-                <Slider value={[depth]} onValueChange={([v]) => setDepth(v)} min={8} max={22} step={1} className="flex-1" />
+                <Slider value={[depth]} onValueChange={([v]) => setDepth(v!)} min={8} max={22} step={1} className="flex-1" />
                 <span className="text-[9px] text-muted-foreground w-4 text-right">{depth}</span>
               </div>
             </div>
@@ -1624,7 +1624,7 @@ export default function Analysis() {
                         <span>Depth: {depth}</span>
                         <span>{depth <= 10 ? "Fast" : depth <= 18 ? "Standard" : "Deep"}</span>
                       </div>
-                      <Slider value={[depth]} onValueChange={([v]) => setDepth(v)} min={8} max={22} step={1} />
+                      <Slider value={[depth]} onValueChange={([v]) => setDepth(v!)} min={8} max={22} step={1} />
                       {error && <p className="text-xs text-destructive">{error}</p>}
                       <Button onClick={runAnalysis} disabled={analyzing || !pgnInput.trim()} className="w-full bg-[hsl(120,40%,45%)] hover:bg-[hsl(120,40%,50%)] text-white font-semibold text-xs">
                         {analyzing ? <><Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />Analyzing {progress}%</> : <><Brain className="mr-2 h-3.5 w-3.5" />Analyze Game</>}

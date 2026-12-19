@@ -100,7 +100,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: FONTS_HREF },
       { rel: "canonical", href: "https://masterchess.live/" },
       { rel: "icon", type: "image/png", href: "/favicon.png?v=3" },
-      { rel: "icon", type: "image/x-icon", href: "/favicon.ico?v=3", sizes: "any" },
       { rel: "manifest", href: "/manifest.json" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       {

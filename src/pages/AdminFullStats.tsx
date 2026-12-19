@@ -32,7 +32,7 @@ export default function AdminFullStats() {
   const [totals, setTotals] = useState<SiteTotals | null>(null);
   const [loading, setLoading] = useState(false);
   const [pinging, setPinging] = useState(false);
-  const ga4Enabled = Boolean(import.meta.env.VITE_GA4_ID);
+  const ga4Enabled = Boolean(import.meta.env["VITE_GA4_ID"]);
 
   useEffect(() => {
     if (authLoading) return;

@@ -11,7 +11,7 @@ export function canEquip(item: ShopItem): boolean {
 export function isEquipped(item: ShopItem): boolean {
   const p = getShopPreview(item.key, item.preview);
   const settings = getSettings();
-  return p.kind === "board" ? settings.boardTheme === p.themeKey : p.kind === "pieces" ? settings.pieceStyle === p.style.key : false;
+  return p.kind === "board" ? settings.boardTheme === p.themeKey : p.kind === "pieces" ? settings["pieceStyle"] === p.style.key : false;
 }
 
 export function equipShopItem(item: ShopItem, owned: Set<string>): boolean {

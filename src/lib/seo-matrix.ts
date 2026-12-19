@@ -39,7 +39,7 @@ export interface MatrixOpening {
 function toMatrixOpening(meta: OpeningSeoMeta): MatrixOpening {
   return {
     slug: meta.slug,
-    name: meta.name ?? meta.longTitle.split("—")[0].trim(),
+    name: meta.name ?? meta.longTitle.split("—")[0]!.trim(),
     eco: meta.eco ?? "—",
     category: meta.category ?? "opening",
     difficulty: meta.difficulty ?? "intermediate",
@@ -691,7 +691,7 @@ export function isIndexedMatrixPage(openingSlug: string, intentSlug: string): bo
 export function listIndexedMatrixPaths(): string[] {
   return [...new Set(listMatrixPaths())].filter((p) => {
     const [, , slug, intent] = p.split("/");
-    return isIndexedMatrixPage(slug, intent);
+    return isIndexedMatrixPage(slug ?? "", intent ?? "");
   });
 }
 export { sideOf };

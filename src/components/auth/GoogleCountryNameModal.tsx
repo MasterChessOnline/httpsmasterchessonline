@@ -97,7 +97,7 @@ export default function GoogleCountryNameModal({ open, onClose, onError }: Props
                     id="g-country"
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    className="mt-1.5 w-full h-11 rounded-md border border-border/60 bg-muted/20 px-3 text-sm text-foreground focus:border-primary/60 focus:outline-none"
+                    className="mt-1.5 w-full h-11 rounded-md border border-border/60 bg-muted/20 px-3 text-sm text-foreground focus:border-primary/60 focus:outline-hidden"
                   >
                     <option value="">Select your country…</option>
                     {COUNTRIES.map((c) => (

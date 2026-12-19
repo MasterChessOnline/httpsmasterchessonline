@@ -47,15 +47,15 @@ export function analyzePersonality(profile: {
   games_drawn: number;
   rating: number;
 }): PlayPersonality {
-  if (profile.games_played < 1) return PERSONALITIES[4]; // Balanced default
+  if (profile.games_played < 1) return PERSONALITIES[4]!; // Balanced default
 
   const winRate = profile.games_won / Math.max(profile.games_played, 1);
   const drawRate = profile.games_drawn / Math.max(profile.games_played, 1);
 
   // Heuristic assignment based on stats
-  if (winRate > 0.6 && drawRate < 0.1) return PERSONALITIES[0]; // Aggressive
-  if (drawRate > 0.3) return PERSONALITIES[1]; // Defensive
-  if (profile.rating >= 1600 && winRate > 0.5) return PERSONALITIES[2]; // Positional
-  if (winRate > 0.5 && drawRate < 0.15) return PERSONALITIES[3]; // Tactical
-  return PERSONALITIES[4]; // Balanced
+  if (winRate > 0.6 && drawRate < 0.1) return PERSONALITIES[0]!; // Aggressive
+  if (drawRate > 0.3) return PERSONALITIES[1]!; // Defensive
+  if (profile.rating >= 1600 && winRate > 0.5) return PERSONALITIES[2]!; // Positional
+  if (winRate > 0.5 && drawRate < 0.15) return PERSONALITIES[3]!; // Tactical
+  return PERSONALITIES[4]!; // Balanced
 }

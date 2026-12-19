@@ -73,7 +73,7 @@ export default function BadgeGrid({
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
       {visible.map((badge, i) => {
         const isEarned = earnedSet.has(badge.key);
-        const tier = TIER_COLORS[badge.tier] ?? TIER_COLORS.bronze;
+        const tier = TIER_COLORS[badge.tier] ?? TIER_COLORS["bronze"]!;
         const Icon = ICON_MAP[badge.icon] ?? Award;
         return (
           <motion.div

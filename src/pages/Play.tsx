@@ -1363,7 +1363,7 @@ const Play = () => {
                       <p className="text-[10px] font-semibold text-primary leading-tight">{currentBot.name}</p>
                       <p className="text-sm text-foreground leading-snug">{botMessage}</p>
                     </div>
-                    <MessageCircle className="w-4 h-4 text-primary/50 flex-shrink-0" />
+                    <MessageCircle className="w-4 h-4 text-primary/50 shrink-0" />
                   </div>
                 </motion.div>
               )}

@@ -18,7 +18,7 @@ export default function FamousGameDetail() {
 
   const faq = famousGameFaq(g);
   const related = FAMOUS_GAMES.filter((x) => x.slug !== g.slug).slice(0, 4);
-  const nextGame = FAMOUS_GAMES[(FAMOUS_GAMES.findIndex((x) => x.slug === g.slug) + 1) % FAMOUS_GAMES.length];
+  const nextGame = FAMOUS_GAMES[(FAMOUS_GAMES.findIndex((x) => x.slug === g.slug) + 1) % FAMOUS_GAMES.length]!;
 
 
   return (

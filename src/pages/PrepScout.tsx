@@ -33,7 +33,7 @@ export default function PrepScout() {
     try {
       const full = new Chess(); full.loadPgn(active.pgn);
       const moves = full.history();
-      const initial = full.getHeaders().FEN;
+      const initial = full.getHeaders()["FEN"];
       if (initial) board.load(initial);
       for (const move of moves.slice(0, ply)) board.move(move);
       return { board, moves };

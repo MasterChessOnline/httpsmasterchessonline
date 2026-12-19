@@ -125,7 +125,7 @@ export default function RateMasterChess() {
     isPartOf: { "@type": "WebSite", name: "MasterChess", url: "https://masterchess.live" },
   };
   if (stats.total > 0) {
-    jsonLd.mainEntity = {
+    jsonLd["mainEntity"] = {
       "@type": "Product",
       name: "MasterChess",
       description:

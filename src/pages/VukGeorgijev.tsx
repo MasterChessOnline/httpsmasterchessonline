@@ -132,7 +132,7 @@ function FullBio() {
   );
 }
 
-function RelatedLinks({ currentSlug }: { currentSlug?: string }) {
+function RelatedLinks({ currentSlug }: { currentSlug?: string | undefined }) {
   return (
     <section className="space-y-4">
       <h2 className="text-xl font-semibold">More about {VUK.name}</h2>

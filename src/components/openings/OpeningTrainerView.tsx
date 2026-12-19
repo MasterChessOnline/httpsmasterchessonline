@@ -52,7 +52,7 @@ interface MasterclassLine {
   id: string;
   title: string;
   moves: OpeningMove[];
-  startFen?: string;
+  startFen?: string | undefined;
 }
 
 /**
@@ -60,7 +60,7 @@ interface MasterclassLine {
  * interleaving the player's moves with the opponent's autoResponses based on
  * who moves first in the position (derived from startFen, or playerColor).
  */
-function buildMovesFromLesson(lesson: Lesson): { moves: OpeningMove[]; startFen?: string } | null {
+function buildMovesFromLesson(lesson: Lesson): { moves: OpeningMove[]; startFen?: string | undefined } | null {
   // Prefer the auto-generated, chess.js-validated SAN sequence so every
   // variation plays cleanly from start to end (script: scripts/build-masterclass-validated.ts).
   const validated = MASTERCLASS_VALIDATED_LINES[lesson.id];
@@ -70,7 +70,10 @@ function buildMovesFromLesson(lesson: Lesson): { moves: OpeningMove[]; startFen?
       if (m.explanation && !explanationBySan.has(m.move)) explanationBySan.set(m.move, m.explanation);
     }
     return {
-      moves: validated.sans.map((san) => ({ san, explanation: explanationBySan.get(san), children: [], isMainLine: true })),
+      moves: validated.sans.map((san) => {
+        const explanation = explanationBySan.get(san);
+        return { san, ...(explanation !== undefined ? { explanation } : {}), children: [], isMainLine: true };
+      }),
       startFen: validated.startFen,
     };
   }
@@ -98,19 +101,20 @@ function buildMovesFromLesson(lesson: Lesson): { moves: OpeningMove[]; startFen?
 
   const tryFromQueue = (q: "p" | "a"): { ok: boolean } => {
     if (q === "p" && pi < pl.moves.length) {
-      const san = pl.moves[pi].move;
+      const pm = pl.moves[pi]!;
+      const san = pm.move;
       try {
         if (game.move(san)) {
-          out.push({ san, explanation: pl.moves[pi].explanation, children: [], isMainLine: true });
+          out.push({ san, ...(pm.explanation !== undefined ? { explanation: pm.explanation } : {}), children: [], isMainLine: true });
           pi++;
           return { ok: true };
         }
       } catch { /* illegal */ }
     } else if (q === "a" && ai < pl.autoResponses.length) {
-      const san = pl.autoResponses[ai];
+      const san = pl.autoResponses[ai]!;
       try {
         if (game.move(san)) {
-          out.push({ san, explanation: undefined, children: [], isMainLine: true });
+          out.push({ san, children: [], isMainLine: true });
           ai++;
           return { ok: true };
         }
@@ -148,8 +152,8 @@ function getMovesForPath(tree: OpeningMove[], path: number[]): OpeningMove[] {
   let nodes = tree;
   for (const idx of path) {
     if (idx < nodes.length) {
-      moves.push(nodes[idx]);
-      nodes = nodes[idx].children;
+      moves.push(nodes[idx]!);
+      nodes = nodes[idx]!.children;
     }
   }
   return moves;
@@ -161,8 +165,9 @@ function getNodeAtPath(tree: OpeningMove[], path: number[]): OpeningMove | null 
   let node: OpeningMove | null = null;
   for (const idx of path) {
     if (idx >= nodes.length) return null;
-    node = nodes[idx];
-    nodes = node.children;
+    const n: OpeningMove = nodes[idx]!;
+    node = n;
+    nodes = n.children;
   }
   return node;
 }
@@ -228,7 +233,7 @@ export default function OpeningTrainerView({ opening, onBack }: OpeningTrainerVi
       const lastMoveWithExpl = [...path].reverse().find((m) => m.explanation);
       const fallbackTitle = `Variation ${index + 1}`;
       const title = lastMoveWithExpl?.explanation
-        ? lastMoveWithExpl.explanation.split(/[.—–-]/)[0].trim().slice(0, 60) || fallbackTitle
+        ? lastMoveWithExpl.explanation.split(/[.—–-]/)[0]!.trim().slice(0, 60) || fallbackTitle
         : fallbackTitle;
       return {
         id: `${opening.id}-var-${index}`,
@@ -281,7 +286,7 @@ export default function OpeningTrainerView({ opening, onBack }: OpeningTrainerVi
     try { game = activeMasterLine?.startFen ? new Chess(activeMasterLine.startFen) : new Chess(); }
     catch { game = new Chess(); }
     for (let i = 0; i < clampedView; i++) {
-      try { game.move(fullMovePath[i].san); } catch { break; }
+      try { game.move(fullMovePath[i]!.san); } catch { break; }
     }
     return game.fen();
   }, [fullMovePath, clampedView, activeMasterLine]);
@@ -376,7 +381,7 @@ export default function OpeningTrainerView({ opening, onBack }: OpeningTrainerVi
       const idx = nodes.findIndex(n => n.san === mv.san);
       if (idx >= 0) {
         pathIndices.push(idx);
-        nodes = nodes[idx].children;
+        nodes = nodes[idx]!.children;
       }
     }
     setTrainPath(pathIndices);
@@ -403,7 +408,7 @@ export default function OpeningTrainerView({ opening, onBack }: OpeningTrainerVi
   const trainFen = useMemo(() => {
     const game = newTrainGame();
     for (let i = 0; i < trainMoveIndex; i++) {
-      try { game.move(trainMovesSequence[i].san); } catch { break; }
+      try { game.move(trainMovesSequence[i]!.san); } catch { break; }
     }
     return game.fen();
   }, [trainMovesSequence, trainMoveIndex, newTrainGame]);
@@ -414,7 +419,7 @@ export default function OpeningTrainerView({ opening, onBack }: OpeningTrainerVi
     let last: { from: string; to: string } | null = null;
     for (let i = 0; i < trainMoveIndex; i++) {
       try {
-        const r = game.move(trainMovesSequence[i].san);
+        const r = game.move(trainMovesSequence[i]!.san);
         if (r) last = { from: r.from, to: r.to };
       } catch { break; }
     }
@@ -439,6 +444,7 @@ export default function OpeningTrainerView({ opening, onBack }: OpeningTrainerVi
       }, 600);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [mode, trainMoveIndex, isUserTurnInTraining, trainCompleted, trainMovesSequence.length]);
 
   const handleTrainSquareClick = useCallback((square: Square) => {
@@ -447,10 +453,10 @@ export default function OpeningTrainerView({ opening, onBack }: OpeningTrainerVi
 
     const game = newTrainGame();
     for (let i = 0; i < trainMoveIndex; i++) {
-      try { game.move(trainMovesSequence[i].san); } catch { break; }
+      try { game.move(trainMovesSequence[i]!.san); } catch { break; }
     }
 
-    const expectedSan = trainMovesSequence[trainMoveIndex].san;
+    const expectedSan = trainMovesSequence[trainMoveIndex]!.san;
 
     if (selectedSquare) {
       // Try the move
@@ -513,9 +519,9 @@ export default function OpeningTrainerView({ opening, onBack }: OpeningTrainerVi
     if (trainMoveIndex >= trainMovesSequence.length) return;
     const game = newTrainGame();
     for (let i = 0; i < trainMoveIndex; i++) {
-      try { game.move(trainMovesSequence[i].san); } catch { break; }
+      try { game.move(trainMovesSequence[i]!.san); } catch { break; }
     }
-    const expectedSan = trainMovesSequence[trainMoveIndex].san;
+    const expectedSan = trainMovesSequence[trainMoveIndex]!.san;
     try {
       const move = game.move(expectedSan);
       if (move) {
@@ -647,7 +653,7 @@ export default function OpeningTrainerView({ opening, onBack }: OpeningTrainerVi
                       exit={{ opacity: 0 }}
                       className="flex items-center gap-2 p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive"
                     >
-                      <XCircle className="h-5 w-5 flex-shrink-0" />
+                      <XCircle className="h-5 w-5 shrink-0" />
                       <span className="text-sm font-medium">Incorrect — try again!</span>
                     </motion.div>
                   )}
@@ -659,7 +665,7 @@ export default function OpeningTrainerView({ opening, onBack }: OpeningTrainerVi
                       exit={{ opacity: 0 }}
                       className="flex items-center gap-2 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400"
                     >
-                      <CheckCircle2 className="h-5 w-5 flex-shrink-0" />
+                      <CheckCircle2 className="h-5 w-5 shrink-0" />
                       <span className="text-sm font-medium">Correct!</span>
                     </motion.div>
                   )}
@@ -727,7 +733,7 @@ export default function OpeningTrainerView({ opening, onBack }: OpeningTrainerVi
                 className="p-3 rounded-lg bg-muted/50 border border-border/50"
               >
                 <div className="flex items-start gap-2">
-                  <BookOpen className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                  <BookOpen className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                   <div>
                     <span className="text-sm font-mono text-primary mr-2">
                       {Math.floor(clampedView / 2) + 1}{clampedView % 2 === 0 ? "." : "..."}{currentNode.san}

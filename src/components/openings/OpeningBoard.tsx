@@ -63,7 +63,7 @@ export default function OpeningBoard({
       </div>
 
       <div className="flex">
-        <div className="flex flex-col w-7 flex-shrink-0">
+        <div className="flex flex-col w-7 shrink-0">
           {displayRanks.map((r) => (
             <span key={r} className="flex-1 flex items-center justify-center text-[13px] sm:text-[12px] font-mono font-bold text-foreground [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]">{r}</span>
           ))}
@@ -77,7 +77,7 @@ export default function OpeningBoard({
                 const origRi = RANKS.indexOf(rank);
                 const origFi = FILES.indexOf(file);
                 const isLight = (origRi + origFi) % 2 === 0;
-                const piece = board[origRi][origFi];
+                const piece = board[origRi]![origFi];
                 const isSelected = selectedSquare === square;
                 const isLegal = legalMoves.includes(square);
                 const isLastMv = lastMove && (lastMove.from === square || lastMove.to === square);
@@ -100,7 +100,7 @@ export default function OpeningBoard({
                     key={square}
                     className={`
                       aspect-square w-[12.5%] flex items-center justify-center select-none
-                      transition-colors duration-150 focus:outline-none relative
+                      transition-colors duration-150 focus:outline-hidden relative
                       ${bgClass} cursor-pointer
                     `}
                     onClick={() => onSquareClick?.(square)}
@@ -146,10 +146,10 @@ export default function OpeningBoard({
                             ? "[filter:drop-shadow(0_0_1.5px_#000)_drop-shadow(0_0_1.5px_#000)_drop-shadow(0_1px_2px_rgba(0,0,0,0.9))]"
                             : "[filter:drop-shadow(0_0_1.5px_#fff)_drop-shadow(0_0_1.5px_#fff)_drop-shadow(0_1px_2px_rgba(255,255,255,0.55))]"
                         }`}
-                        style={pd.svgUrl ? undefined : {
+                        {...(pd.svgUrl ? {} : { style: {
                           color: pd.white ? "#ffffff" : "#000000",
                           WebkitTextStroke: pd.white ? "2px #000000" : "2px #ffffff",
-                        }}
+                        } })}
                       >
                         {pd.svgUrl ? (
                           <img
@@ -183,7 +183,7 @@ export default function OpeningBoard({
           ))}
         </div>
 
-        <div className="flex flex-col w-6 flex-shrink-0">
+        <div className="flex flex-col w-6 shrink-0">
           {displayRanks.map((r) => (
             <span key={r} className="flex-1 flex items-center justify-center text-[13px] sm:text-[12px] font-mono font-bold text-foreground [text-shadow:0_1px_2px_rgba(0,0,0,0.85)]">{r}</span>
           ))}

@@ -132,9 +132,9 @@ export default function AdminMapsSetup() {
               }`}
             >
               {result.ok ? (
-                <CheckCircle2 className="h-5 w-5 flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" />
               ) : (
-                <XCircle className="h-5 w-5 flex-shrink-0 mt-0.5" />
+                <XCircle className="h-5 w-5 shrink-0 mt-0.5" />
               )}
               <div className="space-y-1">
                 <div className="font-semibold">

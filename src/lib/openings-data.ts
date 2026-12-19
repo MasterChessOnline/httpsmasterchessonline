@@ -1749,7 +1749,7 @@ export function getMainLine(tree: OpeningMove[]): OpeningMove[] {
   const line: OpeningMove[] = [];
   let nodes = tree;
   while (nodes.length > 0) {
-    const main = nodes.find(n => n.isMainLine) || nodes[0];
+    const main = nodes.find(n => n.isMainLine) || nodes[0]!;
     line.push(main);
     nodes = main.children;
   }

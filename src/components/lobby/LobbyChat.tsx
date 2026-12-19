@@ -12,8 +12,8 @@ interface LobbyMessage {
   user_id: string;
   content: string;
   created_at: string;
-  display_name?: string | null;
-  avatar_url?: string | null;
+  display_name?: string | null | undefined;
+  avatar_url?: string | null | undefined;
 }
 
 const MAX_MESSAGES = 80;
@@ -220,7 +220,7 @@ export default function LobbyChat({ floating = false }: { floating?: boolean }) 
               onKeyDown={(e) => e.key === "Enter" && handleSend()}
               maxLength={280}
               placeholder="Napiši poruku…"
-              className="flex-1 h-9 px-3 rounded-lg bg-background/80 border border-emerald-500/20 focus:border-emerald-500/60 outline-none text-sm placeholder:text-muted-foreground/50"
+              className="flex-1 h-9 px-3 rounded-lg bg-background/80 border border-emerald-500/20 focus:border-emerald-500/60 outline-hidden text-sm placeholder:text-muted-foreground/50"
             />
             <Button
               size="sm"

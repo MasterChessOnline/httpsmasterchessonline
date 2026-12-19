@@ -20,8 +20,9 @@ export function parseScoutPgn(text: string): { games: ScoutGame[]; rejected: num
       chess.loadPgn(block);
       const h = chess.getHeaders();
       // Only completed games enter preparation statistics.
-      if (!chess.history().length || !["1-0", "0-1", "1/2-1/2"].includes(h.Result)) { rejected++; continue; }
-      games.push({ id: `pgn-${games.length}`, white: h.White || "Unknown", black: h.Black || "Unknown", result: h.Result, date: h.Date || "Unknown", event: h.Event || "Imported game", opening: h.Opening || chess.history().slice(0, 6).join(" "), eco: h.ECO || "—", pgn: block.trim() });
+      const result = h["Result"];
+      if (!chess.history().length || !result || !["1-0", "0-1", "1/2-1/2"].includes(result)) { rejected++; continue; }
+      games.push({ id: `pgn-${games.length}`, white: h["White"] || "Unknown", black: h["Black"] || "Unknown", result, date: h["Date"] || "Unknown", event: h["Event"] || "Imported game", opening: h["Opening"] || chess.history().slice(0, 6).join(" "), eco: h["ECO"] || "—", pgn: block.trim() });
     } catch { rejected++; }
   }
   return { games, rejected };

@@ -72,9 +72,9 @@ const TournamentLobby = () => {
   }, [tournament?.status, isOverdue, registrations.length]);
 
   const currentRound = tournament?.current_round ?? 0;
-  const isReadyDismissed = dismissedBanners.ready === currentRound;
-  const isCompleteDismissed = dismissedBanners.complete === currentRound;
-  const isByeDismissed = dismissedBanners.bye === currentRound;
+  const isReadyDismissed = dismissedBanners["ready"] === currentRound;
+  const isCompleteDismissed = dismissedBanners["complete"] === currentRound;
+  const isByeDismissed = dismissedBanners["bye"] === currentRound;
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -233,8 +233,8 @@ const TournamentLobby = () => {
             return (
               <CheckInPanel
                 tournamentId={tournament.id}
-                checkinOpensAt={tournament.checkin_opens_at}
-                checkinClosesAt={tournament.checkin_closes_at}
+                checkinOpensAt={tournament.checkin_opens_at ?? null}
+                checkinClosesAt={tournament.checkin_closes_at ?? null}
                 isRegistered={isRegistered}
                 checkedIn={Boolean((myReg as any)?.checked_in)}
               />
@@ -387,7 +387,7 @@ const TournamentLobby = () => {
                       {i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : <span className="text-xs text-muted-foreground">{i + 1}</span>}
                     </span>
                     <span className="font-medium text-foreground truncate flex items-center">
-                      <CountryFlag country={reg.country} country_flag={reg.country_flag} />
+                      <CountryFlag country={reg.country ?? null} country_flag={reg.country_flag ?? null} />
                       {getPlayerName(reg)}
                       {user && reg.user_id === user.id && <span className="text-primary text-xs ml-1">(you)</span>}
                     </span>
@@ -433,14 +433,14 @@ const TournamentLobby = () => {
                         <div className="flex items-center gap-3 flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-1 min-w-0">
                             <span className="text-sm font-medium text-foreground truncate flex items-center">
-                              {white && <CountryFlag country={white.country} country_flag={white.country_flag} />}
+                              {white && <CountryFlag country={white.country ?? null} country_flag={white.country_flag ?? null} />}
                               {white ? getPlayerName(white) : "?"}
                             </span>
                             <span className="text-xs text-muted-foreground">vs</span>
                             <span className="text-sm font-medium text-foreground truncate flex items-center">
                               {isBye ? <span className="text-muted-foreground italic">BYE</span> : (
                                 <>
-                                  {black && <CountryFlag country={black.country} country_flag={black.country_flag} />}
+                                  {black && <CountryFlag country={black.country ?? null} country_flag={black.country_flag ?? null} />}
                                   {black ? getPlayerName(black) : "?"}
                                 </>
                               )}

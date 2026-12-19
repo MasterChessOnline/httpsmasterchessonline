@@ -122,7 +122,7 @@ export function computeChessDNA(userId: string, games: DNAGame[]): ChessDNA {
     for (let i = 0; i < moves.length; i++) {
       const isOurMove = isWhite ? i % 2 === 0 : i % 2 === 1;
       if (!isOurMove) continue;
-      const m = moves[i];
+      const m = moves[i]!;
       totalMovesScanned++;
       if (m.includes("x")) captures++;
       if (m.includes("+") || m.includes("#")) checks++;

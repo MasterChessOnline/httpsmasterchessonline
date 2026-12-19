@@ -15,7 +15,7 @@ function hash(s: string): number {
 }
 
 export function getDailyDrill(day = todayKey()): EndgameDrill {
-  return ENDGAME_DRILLS[hash(day) % ENDGAME_DRILLS.length];
+  return ENDGAME_DRILLS[hash(day) % ENDGAME_DRILLS.length]!;
 }
 
 type StreakState = { last: string; count: number; best: number };
@@ -23,7 +23,7 @@ type StreakState = { last: string; count: number; best: number };
 export function getStreak(): StreakState {
   try {
     const raw = localStorage.getItem(STREAK_KEY);
-    if (raw) return { best: 0, ...(JSON.parse(raw) as StreakState) };
+    if (raw) return { best: 0, ...(JSON.parse(raw) as Omit<StreakState, "best"> & { best?: number }) };
   } catch {
     /* ignore */
   }

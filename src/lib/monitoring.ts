@@ -8,7 +8,7 @@
 import { supabase } from "@/integrations/supabase/client";
 
 const SESSION_KEY = "mc_session_id";
-const RELEASE = import.meta.env.VITE_APP_RELEASE || "dev";
+const RELEASE = import.meta.env["VITE_APP_RELEASE"] || "dev";
 const MAX_PER_SESSION = 12;
 
 let errorsSent = 0;

@@ -32,7 +32,7 @@ export default function EvalBar({ evalCp, mate, flipped = false, loading }: Eval
   const whiteOnTop = flipped;
 
   return (
-    <div className="flex flex-col items-center w-5 sm:w-6 flex-shrink-0">
+    <div className="flex flex-col items-center w-5 sm:w-6 shrink-0">
       <div className="relative flex-1 w-full rounded-md overflow-hidden border border-border/40 bg-[hsl(220,15%,8%)] shadow-inner">
         {/* White segment */}
         <div

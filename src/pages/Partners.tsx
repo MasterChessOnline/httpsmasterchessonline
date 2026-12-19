@@ -105,6 +105,7 @@ export default function Partners() {
     if (error) return toast.error(error.message);
     setSubmitted(true);
     toast.success("Prijava poslata! Javićemo se u roku od 48h.");
+    return undefined;
   };
 
   return (

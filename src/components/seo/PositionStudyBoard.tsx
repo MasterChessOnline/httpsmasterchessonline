@@ -113,8 +113,8 @@ export default function PositionStudyBoard({
   const [selected, setSelected] = useState<Square | null>(null);
   const timer = useRef<number | null>(null);
 
-  const currentFen = cursor < 0 ? startFen : steps[cursor].fen;
-  const lastMove = cursor >= 0 ? { from: steps[cursor].from, to: steps[cursor].to } : null;
+  const currentFen = cursor < 0 ? startFen : steps[cursor]!.fen;
+  const lastMove = cursor >= 0 ? { from: steps[cursor]!.from, to: steps[cursor]!.to } : null;
 
   // Auto-advance through the sequence.
   useEffect(() => {
