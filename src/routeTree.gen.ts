@@ -244,6 +244,7 @@ import { Route as WatchIndexRouteImport } from './routes/watch/index'
 import { Route as WatchIdRouteImport } from './routes/watch/$id'
 import { Route as AdminTournamentsIdRouteImport } from './routes/admin/tournaments/$id'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicSiteRouteImport } from './routes/api/public/site'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ClubsLegacyIdRouteImport } from './routes/clubs/legacy/$id'
 import { Route as EmbedBoardGameIdRouteImport } from './routes/embed/board/$gameId'
@@ -1441,6 +1442,11 @@ const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
   path: '/api/public/me',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSiteRoute = ApiPublicSiteRouteImport.update({
+  id: '/api/public/site',
+  path: '/api/public/site',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -1760,6 +1766,7 @@ export interface FileRoutesByFullPath {
   '/watch/': typeof WatchIndexRoute
   '/admin/tournaments/$id': typeof AdminTournamentsIdRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/site': typeof ApiPublicSiteRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/clubs/legacy/$id': typeof ClubsLegacyIdRoute
   '/embed/board/$gameId': typeof EmbedBoardGameIdRoute
@@ -2013,6 +2020,7 @@ export interface FileRoutesByTo {
   '/watch': typeof WatchIndexRoute
   '/admin/tournaments/$id': typeof AdminTournamentsIdRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/site': typeof ApiPublicSiteRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/clubs/legacy/$id': typeof ClubsLegacyIdRoute
   '/embed/board/$gameId': typeof EmbedBoardGameIdRoute
@@ -2267,6 +2275,7 @@ export interface FileRoutesById {
   '/watch/': typeof WatchIndexRoute
   '/admin/tournaments/$id': typeof AdminTournamentsIdRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/site': typeof ApiPublicSiteRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/clubs/legacy/$id': typeof ClubsLegacyIdRoute
   '/embed/board/$gameId': typeof EmbedBoardGameIdRoute
@@ -2522,6 +2531,7 @@ export interface FileRouteTypes {
     | '/watch/'
     | '/admin/tournaments/$id'
     | '/api/public/me'
+    | '/api/public/site'
     | '/api/public/version'
     | '/clubs/legacy/$id'
     | '/embed/board/$gameId'
@@ -2775,6 +2785,7 @@ export interface FileRouteTypes {
     | '/watch'
     | '/admin/tournaments/$id'
     | '/api/public/me'
+    | '/api/public/site'
     | '/api/public/version'
     | '/clubs/legacy/$id'
     | '/embed/board/$gameId'
@@ -3028,6 +3039,7 @@ export interface FileRouteTypes {
     | '/watch/'
     | '/admin/tournaments/$id'
     | '/api/public/me'
+    | '/api/public/site'
     | '/api/public/version'
     | '/clubs/legacy/$id'
     | '/embed/board/$gameId'
@@ -3282,6 +3294,7 @@ export interface RootRouteChildren {
   WatchIndexRoute: typeof WatchIndexRoute
   AdminTournamentsIdRoute: typeof AdminTournamentsIdRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicSiteRoute: typeof ApiPublicSiteRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ClubsLegacyIdRoute: typeof ClubsLegacyIdRoute
   EmbedBoardGameIdRoute: typeof EmbedBoardGameIdRoute
@@ -4947,6 +4960,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/site': {
+      id: '/api/public/site'
+      path: '/api/public/site'
+      fullPath: '/api/public/site'
+      preLoaderRoute: typeof ApiPublicSiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -5298,6 +5318,7 @@ const rootRouteChildren: RootRouteChildren = {
   WatchIndexRoute: WatchIndexRoute,
   AdminTournamentsIdRoute: AdminTournamentsIdRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicSiteRoute: ApiPublicSiteRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ClubsLegacyIdRoute: ClubsLegacyIdRoute,
   EmbedBoardGameIdRoute: EmbedBoardGameIdRoute,

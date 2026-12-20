@@ -20,3 +20,11 @@ export interface GetMeOutput {
 export function getMe(): Promise<GetMeOutput> {
   return api.get<GetMeOutput>(`/api/public/me`);
 }
+
+export interface GetSiteOutput {
+  homeUrl: string;
+}
+/** The public address of the MasterChess site, which the app shows inside its Home tab. */
+export function getSite(): Promise<GetSiteOutput> {
+  return api.get<GetSiteOutput>(`/api/public/site`);
+}

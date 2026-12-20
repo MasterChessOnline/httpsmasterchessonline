@@ -11,7 +11,8 @@ export type AppTab = {
 };
 
 export const tabs: readonly AppTab[] = [
-  { name: "index", title: "Play", sf: { default: "crown", selected: "crown.fill" }, md: "chess", web: "chess" },
+  { name: "index", title: "Home", sf: { default: "house", selected: "house.fill" }, md: "home", web: "home" },
+  { name: "bots", title: "Bots", sf: { default: "crown", selected: "crown.fill" }, md: "chess", web: "chess" },
   {
     name: "games",
     title: "Games",

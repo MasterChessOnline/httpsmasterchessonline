@@ -38,7 +38,7 @@ export default function GamesScreen() {
         <EmptyState
           title="No games yet"
           description="Every game you finish is kept here with its result."
-          action={{ label: "Play a game", onPress: () => router.navigate("/") }}
+          action={{ label: "Play a game", onPress: () => router.navigate("/bots") }}
         />
       }
       ItemSeparatorComponent={Separator}
