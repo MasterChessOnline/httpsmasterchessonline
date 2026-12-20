@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -14,6 +15,9 @@ export default function HomeScreen() {
   const clearance = useSafeAreaInsets().bottom;
   const [url, setUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  // A link into the app may name a page of the site ("/puzzles"); without one the app opens on the home page.
+  const { path } = useLocalSearchParams<{ path?: string }>();
+  const page = url && path && path.startsWith("/") && !path.startsWith("//") ? url.replace(/\/+$/, "") + path : url;
 
   const load = useCallback(() => {
     setFailed(false);
@@ -32,7 +36,7 @@ export default function HomeScreen() {
       style={{ paddingTop: insets.top, paddingBottom: clearance }}
     >
       {url ? (
-        <SiteView url={url} />
+        <SiteView key={page} url={page ?? url} />
       ) : failed ? (
         <View className="flex-1 items-center justify-center gap-stack px-margin">
           <Text accessibilityRole="header" className="text-center text-[22px] font-semibold text-foreground">
