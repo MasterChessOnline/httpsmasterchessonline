@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Platform, View } from "react-native";
+import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { SiteView } from "@/components/SiteView";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
@@ -12,7 +11,7 @@ const SITE_FALLBACK = "https://masterchess.live/";
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
-  const clearance = useTabBarClearance();
+  const clearance = useSafeAreaInsets().bottom;
   const [url, setUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -30,7 +29,7 @@ export default function HomeScreen() {
   return (
     <View
       className="flex-1 bg-background"
-      style={{ paddingTop: insets.top, paddingBottom: Platform.OS === "web" ? clearance : 0 }}
+      style={{ paddingTop: insets.top, paddingBottom: clearance }}
     >
       {url ? (
         <SiteView url={url} />

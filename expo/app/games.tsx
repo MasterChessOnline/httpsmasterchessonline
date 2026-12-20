@@ -2,7 +2,6 @@ import { useRouter } from "expo-router";
 import { FlatList, Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { EmptyState } from "@/components/native";
 import { Text } from "@/components/ui/Text";
 import { type FinishedGame, useGames } from "@/lib/games";
@@ -13,7 +12,7 @@ const DAY = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" 
 
 export default function GamesScreen() {
   const insets = useSafeAreaInsets();
-  const clearance = useTabBarClearance();
+  const clearance = useSafeAreaInsets().bottom;
   const router = useRouter();
   const games = useGames();
 

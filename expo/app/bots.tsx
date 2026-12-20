@@ -4,7 +4,6 @@ import { Platform, Pressable, ScrollView, type ScrollViewInstance, useWindowDime
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Board, type BoardPiece } from "@/components/Board";
-import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
@@ -19,7 +18,7 @@ const RESIGNED: Outcome = { result: "loss", reason: "You resigned", score: "0–
 
 export default function PlayScreen() {
   const insets = useSafeAreaInsets();
-  const clearance = useTabBarClearance();
+  const clearance = useSafeAreaInsets().bottom;
   const { width, height } = useWindowDimensions();
   const toast = useToast();
 

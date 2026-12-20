@@ -3,7 +3,6 @@ import { useCallback, useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
@@ -14,7 +13,7 @@ import { space } from "@/lib/theme";
 
 export default function AccountScreen() {
   const insets = useSafeAreaInsets();
-  const clearance = useTabBarClearance();
+  const clearance = useSafeAreaInsets().bottom;
   const { session, loading } = useSession();
 
   return (
