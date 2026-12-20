@@ -1,6 +1,7 @@
 import { Chess, type Square } from "chess.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, Pressable, ScrollView, type ScrollViewInstance, useWindowDimensions, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Board, type BoardPiece } from "@/components/Board";
@@ -103,6 +104,16 @@ export default function PlayScreen() {
   useEffect(() => {
     sheet.current?.scrollToEnd({ animated: true });
   }, [history.length]);
+
+  // An opponent picked on Home sits down here, unless a game is already under way.
+  const { bot: wanted } = useLocalSearchParams<{ bot?: string }>();
+  const started = history.length > 0;
+  useEffect(() => {
+    if (!ready || !wanted || started) return;
+    const next = botById(wanted).id;
+    setBotId(next);
+    writeCurrentGame({ botId: next, pgn: "" });
+  }, [ready, wanted, started]);
 
   const targets = useMemo(
     () => (selected ? game.moves({ square: selected, verbose: true }).map((move) => move.to) : []),
