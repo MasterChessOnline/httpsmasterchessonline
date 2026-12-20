@@ -33,7 +33,7 @@
     ],
     "android": {
       "package": "app.masterchessonline.hcpswx",
-      "versionCode": 2
+      "versionCode": 3
     }
   }
 }
