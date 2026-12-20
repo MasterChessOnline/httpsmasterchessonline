@@ -1,0 +1,23 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "MasterChess: Play Chess",
+        "subtitle": "Online games, bots and puzzles",
+        "description": "MasterChess is a free place to play chess: against real people online, or against bots from beginner to club level. It was built by a teenage chess player who wanted a clean board and honest numbers.\n\n- Play online with real opponents at bullet, blitz, rapid and classical time controls\n- Play bots with their own styles and ratings\n- Solve a daily puzzle and practise endgames move by move\n- Replay your games and review them yourself, with no engine doing the thinking in games between people\n- Prepare for your next opponent with Prep Scout\n- Collect boards and piece sets in the shop, and earn the Master Token by playing an hour a day for seven days in a row\n\nNo fake players and no invented activity: the player counts you see are real.",
+        "keywords": ["board", "blitz", "rapid", "endgame", "opening", "tactics", "trainer", "strategy", "checkmate", "multiplayer", "tournament"],
+        "promoText": "Play an hour a day for seven days in a row and unlock every board and piece set in the shop, plus chess courses in PGN format."
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "MasterChess: Play Chess",
+        "shortDescription": "Play chess online with real people, train with bots, puzzles and endgames.",
+        "fullDescription": "MasterChess lets you play chess online against real people or against bots from beginner to club level. You can also solve a daily chess puzzle, practise endgames and prepare openings for your next opponent.\n\nOnline chess comes with bullet, blitz, rapid and classical time controls and a rating that follows your results. Games between people have no engine help, so every move is your own.\n\nThe chess bots each have a rating and a playing style, so you can pick an opponent at your level and work your way up.\n\nFor training there is a daily puzzle, endgame practice played out move by move, an opening trainer, and Prep Scout, which shows what an opponent tends to play with White and with Black.\n\nThe shop holds boards and piece sets. Play an hour a day for seven days in a row to earn the Master Token, which unlocks all of them along with chess courses in PGN format.\n\nMasterChess shows real player counts only. There are no fake players and no invented activity."
+      }
+    }
+  }
+}
