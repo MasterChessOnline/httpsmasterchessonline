@@ -24,8 +24,7 @@
 ## Phone app (expo/)
 - [x] First version: play the site's bots on the board, take back, resign, result, finished games kept on the phone.
 - [x] Sign in with the MasterChess account (email and password); rating, MasterCoins and Master Token progress in the Account tab. Signed-in view not checked with a real account; accounts made with Google cannot sign in in the app yet.
-- [x] Home is a native screen (2026-12-20: user wants the app better and prettier than the site, not a copy): night-board picture, continue or play, opponents on board squares, Master Token days, last games; site sections (online, puzzles, endgames, analysis, Prep Scout, shop) open inside the app. Checked in Quick view only.
-- [ ] Redesign Bots, Games and Account in the same look, then rebuild the site sections natively one by one.
+- [x] Home tab opens the whole site inside the app, same as on a laptop. A native redesign of Home was built and rejected by the user on 2026-12-20; restored. Checked in Quick view only.
 - [ ] User wants the app to carry everything the site has (answer 2026-12-20), in this order: online games, shop and Master Token, puzzles and endgames, analysis and Prep Scout; plus a home screen and navigation that match the site.
 - [ ] Create account and delete account inside the app (the site has no account deletion yet; Apple requires it once sign-up is in the app).
 - [ ] Site: when online matchmaking finds nobody, user asked for a bot shown as "Guest". Not built as asked: it conflicts with the project's no-ghost-players rule; waiting on the user's choice of an honest fallback.

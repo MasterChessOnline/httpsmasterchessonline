@@ -7,9 +7,6 @@ export { innerRadius, radius } from "./radius";
 // Spacing steps in pt; the same names as the Tailwind spacing tokens.
 export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, group: 32, pause: 48, hero: 96 } as const;
 
-// The site's display face (Cormorant Garamond), loaded in app/_layout.tsx: headlines and the wordmark only.
-export const display = { semibold: "CormorantGaramond_600SemiBold", bold: "CormorantGaramond_700Bold" } as const;
-
 // One device pixel: the width of every separator line (`border-hairline`, `h-hairline` in classes).
 export const hairline = StyleSheet.hairlineWidth;
 

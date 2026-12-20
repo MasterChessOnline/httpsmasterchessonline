@@ -1,10 +1,7 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
-import { CormorantGaramond_600SemiBold } from "@expo-google-fonts/cormorant-garamond/600SemiBold";
-import { CormorantGaramond_700Bold } from "@expo-google-fonts/cormorant-garamond/700Bold";
 import Constants from "expo-constants";
-import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -21,7 +18,7 @@ import { LovableApiGate } from "../components/lovable-api-gate";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, palette, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -61,8 +58,6 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
-  // Headlines fall back to the system face until the display face is in; nothing waits on it.
-  useFonts({ CormorantGaramond_600SemiBold, CormorantGaramond_700Bold });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -99,21 +94,7 @@ export default function RootLayout() {
                         headerShown: false,
                         ...platformStackOptions,
                       }}
-                    >
-                      <Stack.Screen name="(tabs)" />
-                      <Stack.Screen
-                        name="site"
-                        options={({ route }) => ({
-                          headerShown: true,
-                          title: (route.params as { title?: string } | undefined)?.title ?? "MasterChess",
-                          headerBackTitle: "Home",
-                          headerTintColor: palette.dark.primary,
-                          headerTitleStyle: { color: palette.dark.foreground },
-                          headerShadowVisible: false,
-                          headerStyle: Platform.OS === "ios" ? undefined : { backgroundColor: palette.dark.background },
-                        })}
-                      />
-                    </Stack>
+                    />
                   </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />
