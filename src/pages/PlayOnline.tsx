@@ -1,3 +1,6 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
+import { useBlocks } from "@/hooks/use-blocks";
+import { hideBlocked } from "@/lib/moderation";
 import Seo from "@/components/Seo";
 import { useGameMode } from "@/hooks/use-game-mode";
 import { useState, useEffect, useRef, useCallback } from "react";
@@ -85,6 +88,7 @@ function resolveTcParam(raw: string): number {
 
 const PlayOnline = () => {
   const { user, profile, loading: authLoading } = useAuth();
+  const { blocked } = useBlocks();
   useGameMode(true);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -1420,9 +1424,10 @@ const PlayOnline = () => {
             <div className="rounded-xl border border-border/50 bg-card/80 p-3">
               <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Chat</p>
               <div className="space-y-1 max-h-32 overflow-y-auto mb-2">
-                {chatMessages.filter(m => !m.message.startsWith("__")).map(msg => (
-                  <div key={msg.id} className={`text-xs ${msg.user_id === user?.id ? "text-primary" : "text-foreground"}`}>
-                    <span className="font-medium">{msg.user_id === user?.id ? "You" : "Opponent"}:</span> {msg.message}
+                {hideBlocked(chatMessages, (x) => x.user_id, blocked, user?.id).filter(m => !m.message.startsWith("__")).map(msg => (
+                  <div key={msg.id} className={`flex items-start gap-1 text-xs ${msg.user_id === user?.id ? "text-primary" : "text-foreground"}`}>
+                    <span className="min-w-0 flex-1 break-words"><span className="font-medium">{msg.user_id === user?.id ? "You" : "Opponent"}:</span> {msg.message}</span>
+                    <UserContentMenu userId={msg.user_id} source="game_chat" contentId={msg.id} excerpt={msg.message} name="your opponent" />
                   </div>
                 ))}
                 <div ref={chatEndRef} />

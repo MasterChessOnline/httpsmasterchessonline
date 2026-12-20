@@ -1,3 +1,4 @@
+import { isInPhoneApp } from "@/lib/in-app";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
@@ -42,6 +43,15 @@ export default function PaymentSuccess() {
       ? new Intl.NumberFormat("en-US", { style: "currency", currency: currency.toUpperCase() }).format(amount / 100)
       : null;
 
+  if (isInPhoneApp()) {
+    // Card payments are not offered inside the phone app (store rules).
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 px-6 text-center">
+        <h1 className="text-2xl font-semibold text-foreground">This page is not available in the app</h1>
+        <Link to="/" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">Back to MasterChess</Link>
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4">
       <Helmet>

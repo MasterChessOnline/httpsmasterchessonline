@@ -1,3 +1,6 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
+import { useBlocks } from "@/hooks/use-blocks";
+import { hideBlocked } from "@/lib/moderation";
 import { useState, useEffect, useRef } from "react";
 import { MessageCircle, Send, Users, Search, Smile, Check, CheckCheck } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -38,6 +41,10 @@ const Chat = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [emojiOpen, setEmojiOpen] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const { blocked } = useBlocks();
+  useEffect(() => {
+    if (selectedFriend && blocked.has(selectedFriend.user_id)) setSelectedFriend(null);
+  }, [blocked, selectedFriend]);
 
   // Load friend list + unread counts
   useEffect(() => {
@@ -150,7 +157,7 @@ const Chat = () => {
     );
   }
 
-  const filtered = friends.filter(f =>
+  const filtered = hideBlocked(friends, (x) => x.user_id, blocked, user?.id).filter(f =>
     !searchQuery || (f.display_name || f.username || "").toLowerCase().includes(searchQuery.toLowerCase())
   );
 
@@ -228,6 +235,13 @@ const Chat = () => {
                     </p>
                     <p className="text-[10px] text-muted-foreground font-mono">{selectedFriend.rating} ELO</p>
                   </div>
+                  <UserContentMenu
+                    userId={selectedFriend.user_id}
+                    source="direct_message"
+                    excerpt={messages.filter((m) => m.sender_id === selectedFriend.user_id).slice(-5).map((m) => m.message).join("\n")}
+                    name={selectedFriend.display_name || selectedFriend.username}
+                    className="h-9 w-9"
+                  />
                 </div>
                 <div className="flex-1 overflow-y-auto p-4 space-y-3">
                   {messages.length === 0 && (

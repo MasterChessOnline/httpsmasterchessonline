@@ -1,3 +1,6 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
+import { useBlocks } from "@/hooks/use-blocks";
+import { hideBlocked } from "@/lib/moderation";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Send, Trash2 } from "lucide-react";
@@ -22,6 +25,7 @@ const SEND_COOLDOWN_MS = 2000;
 
 export default function TournamentChat({ tournamentId }: { tournamentId: string }) {
   const { user } = useAuth();
+  const { blocked } = useBlocks();
   const [messages, setMessages] = useState<TournamentMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
@@ -155,7 +159,7 @@ export default function TournamentChat({ tournamentId }: { tournamentId: string 
             Niko nije pisao u ovom turniru još.
           </p>
         )}
-        {messages.map((m) => {
+        {hideBlocked(messages, (x) => x.user_id, blocked, user?.id).map((m) => {
           const mine = user?.id === m.user_id;
           return (
             <motion.div
@@ -185,6 +189,7 @@ export default function TournamentChat({ tournamentId }: { tournamentId: string 
                     {m.display_name || "Player"}
                   </Link>
                   <span className="text-[10px] text-muted-foreground/60">{fmt(m.created_at)}</span>
+                  <UserContentMenu userId={m.user_id} source="tournament_chat" contentId={m.id} excerpt={m.content} name={m.display_name} className="ml-auto" />
                   {mine && (
                     <button
                       onClick={() => handleDelete(m.id)}

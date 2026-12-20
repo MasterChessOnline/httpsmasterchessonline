@@ -1,3 +1,6 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
+import { useBlocks } from "@/hooks/use-blocks";
+import { hideBlocked } from "@/lib/moderation";
 import Seo from "@/components/Seo";
 import { useState, useEffect } from "react";
 import { Link } from "@/lib/router-compat";
@@ -30,6 +33,7 @@ interface CommunityPost {
 
 export default function Community() {
   const { user, profile } = useAuth();
+  const { blocked } = useBlocks();
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [newPost, setNewPost] = useState("");
   const [posting, setPosting] = useState(false);
@@ -168,7 +172,7 @@ export default function Community() {
             </AnimatePresence>
 
             {/* Post List */}
-            {posts.map((post, i) => {
+            {hideBlocked(posts, (x) => x.user_id, blocked, user?.id).map((post, i) => {
               const rank = post.profile ? getRank(post.profile.rating) : null;
               return (
                 <motion.div key={post.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}
@@ -188,6 +192,7 @@ export default function Community() {
                         <span>{timeAgo(post.created_at)}</span>
                       </div>
                     </div>
+                    <UserContentMenu userId={post.user_id} source="community_post" contentId={post.id} excerpt={post.content} name={post.profile?.display_name} />
                   </div>
 
                   {/* Content */}

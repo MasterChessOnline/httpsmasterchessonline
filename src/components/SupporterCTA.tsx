@@ -1,5 +1,6 @@
 // Homepage / landing page supporter CTA. No paywall framing — just a soft
 // "tip the project" card. Routes to /supporter for the full checkout flow.
+import { isInPhoneApp } from "@/lib/in-app";
 import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { Heart, Coffee, Sparkles, Crown } from "lucide-react";
@@ -12,6 +13,8 @@ const QUICK_TIPS = [
 ];
 
 export default function SupporterCTA() {
+  // Card payments are not offered inside the phone app (store rules).
+  if (isInPhoneApp()) return null;
   return (
     <section className="py-12 px-4">
       <motion.div

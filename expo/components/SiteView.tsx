@@ -62,6 +62,9 @@ export function SiteView({ url }: { url: string }) {
       allowsInlineMediaPlayback
       pullToRefreshEnabled
       setSupportMultipleWindows={false}
+      // Tells the site it runs inside the app, so it leaves out card payments (store rules).
+      applicationNameForUserAgent="MasterChessApp"
+      onShouldStartLoadWithRequest={(request) => !/^https:\/\/([a-z0-9-]+\.)?stripe\.com\//i.test(request.url)}
       onNavigationStateChange={(state) => {
         canGoBack.current = state.canGoBack;
       }}

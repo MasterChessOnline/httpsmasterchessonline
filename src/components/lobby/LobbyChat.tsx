@@ -1,3 +1,6 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
+import { useBlocks } from "@/hooks/use-blocks";
+import { hideBlocked } from "@/lib/moderation";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, MessageCircle, X, Trash2 } from "lucide-react";
@@ -21,6 +24,7 @@ const SEND_COOLDOWN_MS = 2000;
 
 export default function LobbyChat({ floating = false }: { floating?: boolean }) {
   const { user } = useAuth();
+  const { blocked } = useBlocks();
   const [open, setOpen] = useState(!floating);
   const [messages, setMessages] = useState<LobbyMessage[]>([]);
   const [draft, setDraft] = useState("");
@@ -160,7 +164,7 @@ export default function LobbyChat({ floating = false }: { floating?: boolean }) 
             Niko nije pisao još. Budi prvi 👋
           </p>
         )}
-        {messages.map((m) => {
+        {hideBlocked(messages, (x) => x.user_id, blocked, user?.id).map((m) => {
           const mine = user?.id === m.user_id;
           return (
             <motion.div
@@ -192,6 +196,7 @@ export default function LobbyChat({ floating = false }: { floating?: boolean }) 
                   <span className="text-[10px] text-muted-foreground/60">
                     {formatTime(m.created_at)}
                   </span>
+                  <UserContentMenu userId={m.user_id} source="lobby_chat" contentId={m.id} excerpt={m.content} name={m.display_name} className="ml-auto" />
                   {mine && (
                     <button
                       onClick={() => handleDelete(m.id)}

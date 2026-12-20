@@ -120,6 +120,20 @@
       "when": 1797785921906,
       "tag": "0016_delete_account_data",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797809931595,
+      "tag": "0017_user_blocks_and_content_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797810168046,
+      "tag": "0018_blocks_enforcement_and_cleanup",
+      "breakpoints": true
     }
   ]
 }

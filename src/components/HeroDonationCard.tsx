@@ -1,3 +1,4 @@
+import { isInPhoneApp } from "@/lib/in-app";
 import { Link } from "@/lib/router-compat";
 import { Heart, Users, ArrowRight, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
@@ -6,6 +7,8 @@ import { useDonationProgress } from "@/hooks/use-donation-progress";
 export default function HeroDonationCard() {
   const { totalCents, goal, donorCount, loading } = useDonationProgress();
 
+  // Card payments are not offered inside the phone app (store rules).
+  if (isInPhoneApp()) return null;
   if (loading || !goal || goal.targetCents <= 0) return null;
 
   const pct = Math.min(100, (totalCents / goal.targetCents) * 100);

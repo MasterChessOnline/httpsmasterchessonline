@@ -1,5 +1,6 @@
 // Compact public progress bar for the donation goal.
 // Two variants: 'card' (homepage) and 'inline' (footer).
+import { isInPhoneApp } from "@/lib/in-app";
 import { Link } from "@/lib/router-compat";
 import { Heart } from "lucide-react";
 import { useDonationProgress } from "@/hooks/use-donation-progress";
@@ -18,6 +19,8 @@ interface Props {
 
 export default function DonationProgressBar({ variant = "card" }: Props) {
   const { totalCents, donorCount, goal, loading } = useDonationProgress();
+  // Card payments are not offered inside the phone app (store rules).
+  if (isInPhoneApp()) return null;
 
   // Fallback if no active goal seeded yet
   const targetCents = goal?.targetCents ?? 10000;

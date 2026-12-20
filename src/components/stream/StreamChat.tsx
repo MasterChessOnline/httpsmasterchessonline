@@ -1,3 +1,6 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
+import { useBlocks } from "@/hooks/use-blocks";
+import { hideBlocked } from "@/lib/moderation";
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { MessageCircle, Send, Volume2, VolumeX, Crown, Flame, Star, Shield } from "lucide-react";
@@ -29,6 +32,7 @@ const ROLE_BADGES: Record<string, { icon: typeof Crown; color: string; label: st
 
 export default function StreamChat() {
   const { user, profile } = useAuth();
+  const { blocked } = useBlocks();
   const { toast } = useToast();
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [input, setInput] = useState("");
@@ -132,7 +136,7 @@ export default function StreamChat() {
       </div>
 
       <div className="flex-1 overflow-y-auto p-3 space-y-1">
-        {messages.map(msg => {
+        {hideBlocked(messages, (x) => x.user_id, blocked, user?.id).map(msg => {
           const badge = ROLE_BADGES[msg.role];
           return (
             <motion.div
@@ -152,7 +156,8 @@ export default function StreamChat() {
               }`}>
                 {msg.username}:
               </span>
-              <span className="text-foreground/70 break-words">{msg.message}</span>
+              <span className="text-foreground/70 break-words min-w-0 flex-1">{msg.message}</span>
+              <UserContentMenu userId={msg.user_id} source="stream_chat" contentId={msg.id} excerpt={msg.message} name={msg.username} />
             </motion.div>
           );
         })}

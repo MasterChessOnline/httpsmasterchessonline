@@ -1,3 +1,4 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
 import { useEffect, useRef, useState } from "react";
 import { useParams, Link as RouterLink } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
@@ -345,6 +346,9 @@ const Profile = () => {
                   <PlayerVerifiedBadge userId={profileData.user_id} />
                   <CoachBadge userId={profileData.user_id} />
                   <PresenceDot userId={profileData.user_id} showLabel />
+                  {!isOwnProfile && (
+                    <UserContentMenu userId={profileData.user_id} source="profile" excerpt={[profileData.display_name, profileData.bio].filter(Boolean).join(" — ")} name={profileData.display_name} className="h-9 w-9" />
+                  )}
                   {profileData.peak_rating && profileData.peak_rating > profileData.rating && (
                     <span className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/5 px-2 py-0.5 text-[10px] font-mono">
                       <Trophy className="h-3 w-3 text-primary" /> Peak {profileData.peak_rating}

@@ -1,3 +1,6 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
+import { useBlocks } from "@/hooks/use-blocks";
+import { hideBlocked } from "@/lib/moderation";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "@/lib/router-compat";
 import ReactMarkdown from "react-markdown";
@@ -22,6 +25,7 @@ const INTERNAL = [
 export default function NewsItem() {
   const { slug = "" } = useParams();
   const { user } = useAuth();
+  const { blocked } = useBlocks();
   const [post, setPost] = useState<NewsPost | null>(null);
   const [comments, setComments] = useState<NewsComment[]>([]);
   const [myVote, setMyVote] = useState(0);
@@ -185,9 +189,9 @@ export default function NewsItem() {
           )}
 
           <div className="space-y-3">
-            {comments.map((c) => (
+            {hideBlocked(comments, (x) => x.user_id, blocked, user?.id).map((c) => (
               <div key={c.id} className="rounded-lg bg-card/40 border border-border/30 p-3">
-                <div className="text-xs text-muted-foreground mb-1">{timeAgo(c.created_at)}</div>
+                <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground mb-1"><span>{timeAgo(c.created_at)}</span><UserContentMenu userId={c.user_id} source="news_comment" contentId={c.id} excerpt={c.body} /></div>
                 <p className="text-sm whitespace-pre-wrap">{c.body}</p>
               </div>
             ))}

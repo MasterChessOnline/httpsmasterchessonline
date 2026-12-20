@@ -1,3 +1,4 @@
+import { isInPhoneApp } from "@/lib/in-app";
 import { Link } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -5,6 +6,15 @@ import { XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function PaymentCanceled() {
+  if (isInPhoneApp()) {
+    // Card payments are not offered inside the phone app (store rules).
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 px-6 text-center">
+        <h1 className="text-2xl font-semibold text-foreground">This page is not available in the app</h1>
+        <Link to="/" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">Back to MasterChess</Link>
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4">
       <Helmet>

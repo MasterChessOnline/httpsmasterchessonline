@@ -1,3 +1,6 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
+import { useBlocks } from "@/hooks/use-blocks";
+import { hideBlocked } from "@/lib/moderation";
 import { useState, useRef, useEffect } from "react";
 import { useParams, useNavigate, Link } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
@@ -32,6 +35,7 @@ const TournamentLobby = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { blocked } = useBlocks();
   const {
     tournament, registrations, pairings, chatMessages,
     isRegistered, loading, myPairing,
@@ -482,7 +486,7 @@ const TournamentLobby = () => {
               {chatMessages.length === 0 && (
                 <p className="text-center text-muted-foreground text-sm py-8">No messages yet. Say hello!</p>
               )}
-              {chatMessages.map(msg => {
+              {hideBlocked(chatMessages, (x) => x.user_id, blocked, user?.id).map(msg => {
                 const sender = regMap.get(msg.user_id);
                 const isMe = user && msg.user_id === user.id;
                 return (
@@ -493,6 +497,7 @@ const TournamentLobby = () => {
                       </p>
                       <p className="text-sm">{msg.message}</p>
                     </div>
+                    <UserContentMenu userId={msg.user_id} source="tournament_chat" contentId={msg.id} excerpt={msg.message} name={sender ? getPlayerName(sender) : null} className="ml-1 self-center" />
                   </div>
                 );
               })}

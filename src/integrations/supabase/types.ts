@@ -1190,6 +1190,43 @@ export type Database = {
         }
         Relationships: []
       }
+      content_reports: {
+        Row: {
+          content_id: string | null
+          created_at: string
+          excerpt: string | null
+          id: string
+          reason: string
+          reported_user_id: string
+          reporter_id: string
+          source: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_id?: string | null
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          reason: string
+          reported_user_id: string
+          reporter_id: string
+          source: string
+          status?: string
+        }
+        Update: {
+          content_id?: string | null
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          reason?: string
+          reported_user_id?: string
+          reporter_id?: string
+          source?: string
+          status?: string
+        }
+        Relationships: []
+      }
       custom_lessons: {
         Row: {
           created_at: string
@@ -5404,6 +5441,28 @@ export type Database = {
         }
         Relationships: []
       }
+      user_blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
       user_collectibles: {
         Row: {
           collectible_key: string
@@ -6309,6 +6368,7 @@ export type Database = {
         Args: { _roast_id: string }
         Returns: undefined
       }
+      is_blocked_by: { Args: { _recipient: string }; Returns: boolean }
       is_br_session_player: {
         Args: { _session: string; _uid: string }
         Returns: boolean

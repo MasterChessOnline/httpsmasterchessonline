@@ -1,3 +1,6 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
+import { useBlocks } from "@/hooks/use-blocks";
+import { hideBlocked } from "@/lib/moderation";
 import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate, Link } from "@/lib/router-compat";
 import { Shield, Users, Trophy, Send, ArrowLeft, Crown, ShieldCheck, LogOut, Loader2, Smile, Trash2 } from "lucide-react";
@@ -32,6 +35,7 @@ interface ClubMsg {
 const ClubDetail = () => {
   const { id: clubId } = useParams();
   const { user } = useAuth();
+  const { blocked } = useBlocks();
   const navigate = useNavigate();
   const [club, setClub] = useState<Club | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
@@ -242,7 +246,7 @@ const ClubDetail = () => {
                 <>
                   <div className="flex-1 overflow-y-auto p-4 space-y-3">
                     {messages.length === 0 && <p className="text-xs text-muted-foreground text-center pt-16">No messages yet. Be the first!</p>}
-                    {messages.map(msg => {
+                    {hideBlocked(messages, (x) => x.user_id, blocked, user?.id).map(msg => {
                       const mine = msg.user_id === user?.id;
                       return (
                         <div key={msg.id} className={`flex gap-2 ${mine ? "flex-row-reverse" : ""}`}>
@@ -250,7 +254,7 @@ const ClubDetail = () => {
                             {msg.avatar_url ? <img src={msg.avatar_url} className="h-full w-full object-cover" alt="" /> : (msg.display_name || "?")[0]?.toUpperCase()}
                           </div>
                           <div className={`flex flex-col ${mine ? "items-end" : "items-start"} max-w-[75%]`}>
-                            <span className="text-[10px] text-muted-foreground px-1">{msg.display_name || "Player"}</span>
+                            <span className="flex items-center gap-1 text-[10px] text-muted-foreground px-1">{msg.display_name || "Player"}<UserContentMenu userId={msg.user_id} source="club_chat" contentId={msg.id} excerpt={msg.message} name={msg.display_name} /></span>
                             <span className={`inline-block px-3 py-1.5 rounded-2xl text-xs break-words ${
                               mine ? "bg-primary/20 text-primary rounded-br-sm" : "bg-muted/50 text-foreground rounded-bl-sm"
                             }`}>{msg.message}</span>

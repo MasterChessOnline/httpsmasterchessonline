@@ -1,3 +1,6 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
+import { useBlocks } from "@/hooks/use-blocks";
+import { hideBlocked } from "@/lib/moderation";
 import { useEffect, useState, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -35,6 +38,7 @@ type Comment = {
 
 export default function Feed() {
   const { user } = useAuth();
+  const { blocked } = useBlocks();
   const [items, setItems] = useState<FeedItem[]>([]);
   const [filter, setFilter] = useState<"following" | "global">("global");
   const [loading, setLoading] = useState(true);
@@ -274,14 +278,14 @@ export default function Feed() {
           </Card>
         ) : (
           <div className="space-y-4">
-            {items.map((item) => (
+            {hideBlocked(items, (x) => x.user_id, blocked, user?.id).map((item) => (
               <FeedItemCard
                 key={item.id}
                 item={item}
                 onReact={(e) => toggleReaction(item, e)}
                 onToggleComments={() => loadComments(item)}
                 commentsOpen={!!openComments[item.id]}
-                comments={openComments[item.id] ?? []}
+                comments={hideBlocked(openComments[item.id] ?? [], (x) => x.user_id, blocked, user?.id)}
                 draft={commentDraft[item.id] ?? ""}
                 setDraft={(v) => setCommentDraft({ ...commentDraft, [item.id]: v })}
                 onPost={() => postComment(item)}
@@ -482,6 +486,7 @@ function FeedItemCard({
                 </Link>
                 <div className="text-neutral-300">{c.body}</div>
               </div>
+              <UserContentMenu userId={c.user_id} source="feed_comment" contentId={c.id} excerpt={c.body} name={c.profile?.username} />
             </div>
           ))}
           <div className="flex gap-2 pt-2">

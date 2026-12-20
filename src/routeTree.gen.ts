@@ -146,6 +146,7 @@ import { Route as AdminGscRouteImport } from './routes/admin/gsc'
 import { Route as AdminHealthRouteImport } from './routes/admin/health'
 import { Route as AdminMapsSetupRouteImport } from './routes/admin/maps-setup'
 import { Route as AdminPartnersRouteImport } from './routes/admin/partners'
+import { Route as AdminReportsRouteImport } from './routes/admin/reports'
 import { Route as AdminSeoConsoleRouteImport } from './routes/admin/seo-console'
 import { Route as AdminSeoStatusRouteImport } from './routes/admin/seo-status'
 import { Route as AdsVariantRouteImport } from './routes/ads/$variant'
@@ -950,6 +951,11 @@ const AdminPartnersRoute = AdminPartnersRouteImport.update({
   path: '/admin/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/admin/reports',
+  path: '/admin/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminSeoConsoleRoute = AdminSeoConsoleRouteImport.update({
   id: '/admin/seo-console',
   path: '/admin/seo-console',
@@ -1674,6 +1680,7 @@ export interface FileRoutesByFullPath {
   '/admin/health': typeof AdminHealthRoute
   '/admin/maps-setup': typeof AdminMapsSetupRoute
   '/admin/partners': typeof AdminPartnersRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/seo-console': typeof AdminSeoConsoleRoute
   '/admin/seo-status': typeof AdminSeoStatusRoute
   '/ads/$variant': typeof AdsVariantRoute
@@ -1929,6 +1936,7 @@ export interface FileRoutesByTo {
   '/admin/health': typeof AdminHealthRoute
   '/admin/maps-setup': typeof AdminMapsSetupRoute
   '/admin/partners': typeof AdminPartnersRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/seo-console': typeof AdminSeoConsoleRoute
   '/admin/seo-status': typeof AdminSeoStatusRoute
   '/ads/$variant': typeof AdsVariantRoute
@@ -2185,6 +2193,7 @@ export interface FileRoutesById {
   '/admin/health': typeof AdminHealthRoute
   '/admin/maps-setup': typeof AdminMapsSetupRoute
   '/admin/partners': typeof AdminPartnersRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/seo-console': typeof AdminSeoConsoleRoute
   '/admin/seo-status': typeof AdminSeoStatusRoute
   '/ads/$variant': typeof AdsVariantRoute
@@ -2442,6 +2451,7 @@ export interface FileRouteTypes {
     | '/admin/health'
     | '/admin/maps-setup'
     | '/admin/partners'
+    | '/admin/reports'
     | '/admin/seo-console'
     | '/admin/seo-status'
     | '/ads/$variant'
@@ -2697,6 +2707,7 @@ export interface FileRouteTypes {
     | '/admin/health'
     | '/admin/maps-setup'
     | '/admin/partners'
+    | '/admin/reports'
     | '/admin/seo-console'
     | '/admin/seo-status'
     | '/ads/$variant'
@@ -2952,6 +2963,7 @@ export interface FileRouteTypes {
     | '/admin/health'
     | '/admin/maps-setup'
     | '/admin/partners'
+    | '/admin/reports'
     | '/admin/seo-console'
     | '/admin/seo-status'
     | '/ads/$variant'
@@ -3208,6 +3220,7 @@ export interface RootRouteChildren {
   AdminHealthRoute: typeof AdminHealthRoute
   AdminMapsSetupRoute: typeof AdminMapsSetupRoute
   AdminPartnersRoute: typeof AdminPartnersRoute
+  AdminReportsRoute: typeof AdminReportsRoute
   AdminSeoConsoleRoute: typeof AdminSeoConsoleRoute
   AdminSeoStatusRoute: typeof AdminSeoStatusRoute
   AdsVariantRoute: typeof AdsVariantRoute
@@ -4287,6 +4300,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/admin/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/seo-console': {
       id: '/admin/seo-console'
       path: '/admin/seo-console'
@@ -5240,6 +5260,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminHealthRoute: AdminHealthRoute,
   AdminMapsSetupRoute: AdminMapsSetupRoute,
   AdminPartnersRoute: AdminPartnersRoute,
+  AdminReportsRoute: AdminReportsRoute,
   AdminSeoConsoleRoute: AdminSeoConsoleRoute,
   AdminSeoStatusRoute: AdminSeoStatusRoute,
   AdsVariantRoute: AdsVariantRoute,

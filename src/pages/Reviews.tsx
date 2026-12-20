@@ -1,3 +1,6 @@
+import UserContentMenu from "@/components/moderation/UserContentMenu";
+import { useBlocks } from "@/hooks/use-blocks";
+import { hideBlocked } from "@/lib/moderation";
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "@/lib/router-compat";
@@ -75,6 +78,7 @@ function isVerified(p?: ProfileLite | null) {
 
 export default function Reviews() {
   const { user } = useAuth();
+  const { blocked } = useBlocks();
   const { reviewUrl: GOOGLE_REVIEW_URL } = useGoogleReview();
   const [reviews, setReviews] = useState<ReviewRow[]>([]);
   const [profiles, setProfiles] = useState<Record<string, ProfileLite>>({});
@@ -554,7 +558,7 @@ export default function Reviews() {
             <TrendingUp className="w-5 h-5 text-yellow-400" /> Top reviews
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {topReviews.map((r) => (
+            {hideBlocked(topReviews, (x) => x.user_id, blocked, user?.id).map((r) => (
               <ReviewCard
                 key={r.id}
                 review={r}
@@ -627,7 +631,7 @@ export default function Reviews() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4">
-            {filtered.map((r) => (
+            {hideBlocked(filtered, (x) => x.user_id, blocked, user?.id).map((r) => (
               <ReviewCard
                 key={r.id}
                 review={r}

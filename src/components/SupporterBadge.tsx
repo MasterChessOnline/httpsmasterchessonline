@@ -1,6 +1,7 @@
 // Supporter badge — shown next to a player's name when they've donated.
 // Tier is derived live from `purchases` via the `supporter_tier` RPC, so
 // every real donation immediately unlocks the badge described on /supporter.
+import { isInPhoneApp } from "@/lib/in-app";
 import { useEffect, useState } from "react";
 import { Coffee, Sparkles, Crown } from "lucide-react";
 import { Link } from "@/lib/router-compat";
@@ -86,5 +87,5 @@ export default function SupporterBadge({ userId, size = "sm", asLink = true }: P
     </span>
   );
 
-  return asLink ? <Link to="/supporter">{inner}</Link> : inner;
+  return asLink && !isInPhoneApp() ? <Link to="/supporter">{inner}</Link> : inner;
 }
