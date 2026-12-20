@@ -23,5 +23,8 @@
 
 ## Phone app (expo/)
 - [x] First version: play the site's bots on the board, take back, resign, result, finished games kept on the phone.
-- [ ] Sign in with the MasterChess account, rating and Master Token progress in the app: waits for the app's Lovable Cloud client, which is generated at the start of the next message.
+- [x] Sign in with the MasterChess account (email and password); rating, MasterCoins and Master Token progress in the Account tab. Signed-in view not checked with a real account; accounts made with Google cannot sign in in the app yet.
+- [ ] User wants the app to carry everything the site has (answer 2026-12-20), in this order: online games, shop and Master Token, puzzles and endgames, analysis and Prep Scout; plus a home screen and navigation that match the site.
+- [ ] Create account and delete account inside the app (the site has no account deletion yet; Apple requires it once sign-up is in the app).
+- [ ] Site: when online matchmaking finds nobody, user asked for a bot shown as "Guest". Not built as asked: it conflicts with the project's no-ghost-players rule; waiting on the user's choice of an honest fallback.
 - [ ] Store release: needs the user's paid Apple and Google developer accounts; App Store review also expects Sign in with Apple beside Google sign-in.

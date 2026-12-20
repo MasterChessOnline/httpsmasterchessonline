@@ -19,6 +19,7 @@ export const tabs: readonly AppTab[] = [
     md: "receipt_long",
     web: "receipt_long",
   },
+  { name: "account", title: "Account", sf: { default: "person", selected: "person.fill" }, md: "person", web: "person" },
 ];
 
 export const accent = palette.dark.primary;

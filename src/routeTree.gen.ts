@@ -243,6 +243,8 @@ import { Route as VukGeorgijevSlugRouteImport } from './routes/vuk-georgijev/$sl
 import { Route as WatchIndexRouteImport } from './routes/watch/index'
 import { Route as WatchIdRouteImport } from './routes/watch/$id'
 import { Route as AdminTournamentsIdRouteImport } from './routes/admin/tournaments/$id'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ClubsLegacyIdRouteImport } from './routes/clubs/legacy/$id'
 import { Route as EmbedBoardGameIdRouteImport } from './routes/embed/board/$gameId'
 import { Route as EmbedRatingUsernameRouteImport } from './routes/embed/rating/$username'
@@ -1434,6 +1436,16 @@ const AdminTournamentsIdRoute = AdminTournamentsIdRouteImport.update({
   path: '/admin/tournaments/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ClubsLegacyIdRoute = ClubsLegacyIdRouteImport.update({
   id: '/clubs/legacy/$id',
   path: '/clubs/legacy/$id',
@@ -1747,6 +1759,8 @@ export interface FileRoutesByFullPath {
   '/vuk-georgijev/': typeof VukGeorgijevIndexRoute
   '/watch/': typeof WatchIndexRoute
   '/admin/tournaments/$id': typeof AdminTournamentsIdRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/clubs/legacy/$id': typeof ClubsLegacyIdRoute
   '/embed/board/$gameId': typeof EmbedBoardGameIdRoute
   '/embed/rating/$username': typeof EmbedRatingUsernameRoute
@@ -1998,6 +2012,8 @@ export interface FileRoutesByTo {
   '/vuk-georgijev': typeof VukGeorgijevIndexRoute
   '/watch': typeof WatchIndexRoute
   '/admin/tournaments/$id': typeof AdminTournamentsIdRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/clubs/legacy/$id': typeof ClubsLegacyIdRoute
   '/embed/board/$gameId': typeof EmbedBoardGameIdRoute
   '/embed/rating/$username': typeof EmbedRatingUsernameRoute
@@ -2250,6 +2266,8 @@ export interface FileRoutesById {
   '/vuk-georgijev/': typeof VukGeorgijevIndexRoute
   '/watch/': typeof WatchIndexRoute
   '/admin/tournaments/$id': typeof AdminTournamentsIdRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/clubs/legacy/$id': typeof ClubsLegacyIdRoute
   '/embed/board/$gameId': typeof EmbedBoardGameIdRoute
   '/embed/rating/$username': typeof EmbedRatingUsernameRoute
@@ -2503,6 +2521,8 @@ export interface FileRouteTypes {
     | '/vuk-georgijev/'
     | '/watch/'
     | '/admin/tournaments/$id'
+    | '/api/public/me'
+    | '/api/public/version'
     | '/clubs/legacy/$id'
     | '/embed/board/$gameId'
     | '/embed/rating/$username'
@@ -2754,6 +2774,8 @@ export interface FileRouteTypes {
     | '/vuk-georgijev'
     | '/watch'
     | '/admin/tournaments/$id'
+    | '/api/public/me'
+    | '/api/public/version'
     | '/clubs/legacy/$id'
     | '/embed/board/$gameId'
     | '/embed/rating/$username'
@@ -3005,6 +3027,8 @@ export interface FileRouteTypes {
     | '/vuk-georgijev/'
     | '/watch/'
     | '/admin/tournaments/$id'
+    | '/api/public/me'
+    | '/api/public/version'
     | '/clubs/legacy/$id'
     | '/embed/board/$gameId'
     | '/embed/rating/$username'
@@ -3257,6 +3281,8 @@ export interface RootRouteChildren {
   VukGeorgijevIndexRoute: typeof VukGeorgijevIndexRoute
   WatchIndexRoute: typeof WatchIndexRoute
   AdminTournamentsIdRoute: typeof AdminTournamentsIdRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ClubsLegacyIdRoute: typeof ClubsLegacyIdRoute
   EmbedBoardGameIdRoute: typeof EmbedBoardGameIdRoute
   EmbedRatingUsernameRoute: typeof EmbedRatingUsernameRoute
@@ -4914,6 +4940,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminTournamentsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/clubs/legacy/$id': {
       id: '/clubs/legacy/$id'
       path: '/clubs/legacy/$id'
@@ -5257,6 +5297,8 @@ const rootRouteChildren: RootRouteChildren = {
   VukGeorgijevIndexRoute: VukGeorgijevIndexRoute,
   WatchIndexRoute: WatchIndexRoute,
   AdminTournamentsIdRoute: AdminTournamentsIdRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
   ClubsLegacyIdRoute: ClubsLegacyIdRoute,
   EmbedBoardGameIdRoute: EmbedBoardGameIdRoute,
   EmbedRatingUsernameRoute: EmbedRatingUsernameRoute,
