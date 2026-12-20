@@ -82,7 +82,7 @@
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/token-streak.ts": "sha256:817bc78741a7fb85e2c3a902411ff28621b5b1ccc6b39c4e27c30af8f1c3c3a2",
     "src/routes/api/public/me.ts": "sha256:55793577c626e89752f2456ab27de1d9eac6ef243fadaa38b344eb4859ef8d68",
-    "src/routes/api/public/site.ts": "sha256:ce4e305b55dd1f3068f15f34e4de56bdfb9002725e95cbe5a266d600e1fadb4d",
+    "src/routes/api/public/site.ts": "sha256:fc6da0a694bc1b2d2406ed7a5553afc553281c5763308e1e25610f9f1ba24558",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }
 }

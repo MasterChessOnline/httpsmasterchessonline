@@ -13,7 +13,10 @@ export const Route = createFileRoute("/api/public/site")({
         output: z.object({ homeUrl: z.string() }),
         handler: async ({ request }) => {
           const site = process.env["LOVABLE_SITE_URL"] ?? new URL(request.url).origin;
-          return { homeUrl: `${site.replace(/\/+$/, "")}/` };
+          // A preview address sits behind Lovable's own sign-in and cannot be shown inside the app: use the live site.
+          const host = new URL(site).hostname;
+          const preview = host === "localhost" || host.startsWith("id-preview--") || /-dev\./.test(host) || host.endsWith("lovableproject.com");
+          return { homeUrl: preview ? "https://masterchess.live/" : `${site.replace(/\/+$/, "")}/` };
         },
       }),
     ),

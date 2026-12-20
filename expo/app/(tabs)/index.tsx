@@ -19,7 +19,8 @@ export default function HomeScreen() {
   const load = useCallback(() => {
     setFailed(false);
     getSite()
-      .then((site) => setUrl(site.homeUrl))
+      // A preview address sits behind Lovable's own sign-in and cannot be shown inside the app: open the live site.
+      .then((site) => setUrl(/\/\/(localhost|id-preview--)|-dev\.|lovableproject\.com/.test(site.homeUrl) ? SITE_FALLBACK : site.homeUrl))
       // A backend published before this operation existed answers 404: open the site's own public address then.
       .catch(() => setUrl(SITE_FALLBACK));
   }, []);
