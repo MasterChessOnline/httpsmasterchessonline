@@ -15,11 +15,9 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/contexts/AuthContext";
 import { deleteMyAccount } from "@/lib/account.functions";
 
 export default function DeleteAccountButton() {
-  const { signOut } = useAuth();
   const remove = useServerFn(deleteMyAccount);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -33,12 +31,16 @@ export default function DeleteAccountButton() {
       toast.error("Your account couldn't be deleted. Nothing was removed. Please try again.");
       return;
     }
+    // The account is gone. Drop this browser's saved session directly and leave with a full page load:
+    // signing out in place would re-render this signed-in page with no user before the page changes.
     try {
-      await signOut();
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith("sb-") && key.endsWith("-auth-token")) localStorage.removeItem(key);
+      }
     } catch {
-      // The account is gone, so the session is already invalid.
+      // Storage can be blocked; the next page load finds the session invalid and signs out.
     }
-    window.location.assign("/");
+    window.location.replace("/");
   }
 
   return (
