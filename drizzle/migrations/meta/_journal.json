@@ -113,6 +113,13 @@
       "when": 1796062177108,
       "tag": "0015_master_token_uses_server_shop_catalog",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797785921906,
+      "tag": "0016_delete_account_data",
+      "breakpoints": true
     }
   ]
 }

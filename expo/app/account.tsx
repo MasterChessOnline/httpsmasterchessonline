@@ -1,12 +1,12 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
-import { type GetMeOutput, getMe } from "@/lib/api.gen";
+import { type GetMeOutput, deleteAccount, getMe } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { signIn, signOut, useSession } from "@/lib/supabase-auth";
 import { space } from "@/lib/theme";
@@ -179,6 +179,63 @@ function Profile({ email }: { email: string }) {
 
       <Button variant="ghost" className="mt-group min-h-[52px]" onPress={() => void signOut()}>
         Sign out
+      </Button>
+      <DeleteAccount />
+    </View>
+  );
+}
+
+function DeleteAccount() {
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+
+  async function remove() {
+    setBusy(true);
+    setProblem(null);
+    try {
+      await deleteAccount();
+    } catch {
+      setBusy(false);
+      setProblem("Your account couldn't be deleted. Nothing was removed. Try again.");
+      return;
+    }
+    await signOut();
+  }
+
+  if (!confirming) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        className="min-h-[52px] items-center justify-center rounded-control active:bg-secondary"
+        onPress={() => setConfirming(true)}
+      >
+        <Text className="text-[17px] text-destructive">Delete account</Text>
+      </Pressable>
+    );
+  }
+
+  return (
+    <View className="gap-item pt-item">
+      <Text className="text-[17px] font-semibold text-foreground">Delete your MasterChess account?</Text>
+      <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 20 }}>
+        Your account and everything tied to it will be removed for good: rating, MasterCoins, shop items, Master Token
+        days, messages and progress. Games you played against other people stay in their history without your name.
+        This can't be undone.
+      </Text>
+      {problem ? <Text className="text-[15px] text-destructive">{problem}</Text> : null}
+      <Pressable
+        accessibilityRole="button"
+        disabled={busy}
+        className="min-h-[52px] items-center justify-center rounded-control bg-destructive active:opacity-90"
+        onPress={() => void remove()}
+      >
+        <Text className="text-[17px] font-semibold text-destructive-foreground">
+          {busy ? "Deleting…" : "Delete permanently"}
+        </Text>
+      </Pressable>
+      <Button variant="tinted" className="min-h-[52px]" disabled={busy} onPress={() => setConfirming(false)}>
+        Keep my account
       </Button>
     </View>
   );

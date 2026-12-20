@@ -11,6 +11,7 @@ import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
+import DeleteAccountButton from "@/components/settings/DeleteAccountButton";
 import {
   User, Palette, Volume2, VolumeX, Globe, Bell, Shield, Gamepad2,
   LogOut, Check, ChevronRight, Settings2, Brain, Target as TargetIcon,
@@ -340,6 +341,8 @@ const Settings = () => {
 
               <Separator />
               <Button variant="destructive" onClick={handleSignOut} className="gap-2"><LogOut className="w-4 h-4" /> Sign Out</Button>
+              <Separator />
+              <DeleteAccountButton />
             </div>
           </div>
         );

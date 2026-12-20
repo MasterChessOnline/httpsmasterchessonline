@@ -6,6 +6,14 @@ export { ApiError } from "./lovable-api";
 
 setTokenProvider(getAccessToken);
 
+export interface DeleteAccountOutput {
+  deleted: boolean;
+}
+/** Permanently deletes the signed-in player's own account and personal data. */
+export function deleteAccount(): Promise<DeleteAccountOutput> {
+  return api.delete<DeleteAccountOutput>(`/api/public/account`);
+}
+
 export interface GetMeOutput {
   name: string;
   rating: number;

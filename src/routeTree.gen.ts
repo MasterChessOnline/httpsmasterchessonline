@@ -243,6 +243,7 @@ import { Route as VukGeorgijevSlugRouteImport } from './routes/vuk-georgijev/$sl
 import { Route as WatchIndexRouteImport } from './routes/watch/index'
 import { Route as WatchIdRouteImport } from './routes/watch/$id'
 import { Route as AdminTournamentsIdRouteImport } from './routes/admin/tournaments/$id'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicSiteRouteImport } from './routes/api/public/site'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
@@ -1437,6 +1438,11 @@ const AdminTournamentsIdRoute = AdminTournamentsIdRouteImport.update({
   path: '/admin/tournaments/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
   id: '/api/public/me',
   path: '/api/public/me',
@@ -1765,6 +1771,7 @@ export interface FileRoutesByFullPath {
   '/vuk-georgijev/': typeof VukGeorgijevIndexRoute
   '/watch/': typeof WatchIndexRoute
   '/admin/tournaments/$id': typeof AdminTournamentsIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/site': typeof ApiPublicSiteRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -2019,6 +2026,7 @@ export interface FileRoutesByTo {
   '/vuk-georgijev': typeof VukGeorgijevIndexRoute
   '/watch': typeof WatchIndexRoute
   '/admin/tournaments/$id': typeof AdminTournamentsIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/site': typeof ApiPublicSiteRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -2274,6 +2282,7 @@ export interface FileRoutesById {
   '/vuk-georgijev/': typeof VukGeorgijevIndexRoute
   '/watch/': typeof WatchIndexRoute
   '/admin/tournaments/$id': typeof AdminTournamentsIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/site': typeof ApiPublicSiteRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -2530,6 +2539,7 @@ export interface FileRouteTypes {
     | '/vuk-georgijev/'
     | '/watch/'
     | '/admin/tournaments/$id'
+    | '/api/public/account'
     | '/api/public/me'
     | '/api/public/site'
     | '/api/public/version'
@@ -2784,6 +2794,7 @@ export interface FileRouteTypes {
     | '/vuk-georgijev'
     | '/watch'
     | '/admin/tournaments/$id'
+    | '/api/public/account'
     | '/api/public/me'
     | '/api/public/site'
     | '/api/public/version'
@@ -3038,6 +3049,7 @@ export interface FileRouteTypes {
     | '/vuk-georgijev/'
     | '/watch/'
     | '/admin/tournaments/$id'
+    | '/api/public/account'
     | '/api/public/me'
     | '/api/public/site'
     | '/api/public/version'
@@ -3293,6 +3305,7 @@ export interface RootRouteChildren {
   VukGeorgijevIndexRoute: typeof VukGeorgijevIndexRoute
   WatchIndexRoute: typeof WatchIndexRoute
   AdminTournamentsIdRoute: typeof AdminTournamentsIdRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicSiteRoute: typeof ApiPublicSiteRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
@@ -4953,6 +4966,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminTournamentsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/me': {
       id: '/api/public/me'
       path: '/api/public/me'
@@ -5317,6 +5337,7 @@ const rootRouteChildren: RootRouteChildren = {
   VukGeorgijevIndexRoute: VukGeorgijevIndexRoute,
   WatchIndexRoute: WatchIndexRoute,
   AdminTournamentsIdRoute: AdminTournamentsIdRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicSiteRoute: ApiPublicSiteRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,

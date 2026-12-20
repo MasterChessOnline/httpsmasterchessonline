@@ -6,7 +6,7 @@
         "title": "MasterChess: Play Chess",
         "subtitle": "Online games, bots and puzzles",
         "description": "MasterChess is a free place to play chess: against real people online, or against bots from beginner to club level. It was built by a teenage chess player who wanted a clean board and honest numbers.\n\n- Play online with real opponents at bullet, blitz, rapid and classical time controls\n- Play bots with their own styles and ratings\n- Solve a daily puzzle and practise endgames move by move\n- Replay your games and review them yourself, with no engine doing the thinking in games between people\n- Prepare for your next opponent with Prep Scout\n- Collect boards and piece sets in the shop, and earn the Master Token by playing an hour a day for seven days in a row\n\nNo fake players and no invented activity: the player counts you see are real.",
-        "keywords": ["board", "blitz", "rapid", "endgame", "opening", "tactics", "trainer", "strategy", "checkmate", "multiplayer", "tournament"],
+        "keywords": ["board", "blitz", "rapid", "endgame", "opening", "tactics", "trainer", "strategy", "checkmate", "tournament"],
         "promoText": "Play an hour a day for seven days in a row and unlock every board and piece set in the shop, plus chess courses in PGN format."
       }
     }

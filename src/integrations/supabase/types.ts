@@ -6012,6 +6012,7 @@ export type Database = {
         Args: { p_amount?: number; p_metric: string }
         Returns: Json
       }
+      delete_account_data: { Args: { _user_id: string }; Returns: undefined }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
