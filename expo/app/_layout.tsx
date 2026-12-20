@@ -61,7 +61,8 @@ export default function RootLayout() {
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
     if (Platform.OS !== "web") return;
-    colorScheme.set(userInterfaceStyle === "automatic" ? "system" : userInterfaceStyle);
+    // MasterChess is dark in both appearances (app.json "dark"); Quick view does not always carry that value.
+    colorScheme.set(userInterfaceStyle === "automatic" || userInterfaceStyle === "light" ? "dark" : userInterfaceStyle);
   }, []);
 
   useLayoutEffect(() => {

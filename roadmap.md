@@ -20,3 +20,8 @@
 - [x] Simplify homepage
 - [x] Prune thin SEO pages: keep ~100 best opening pages indexable, noindex the rest (user approved)
 - [x] Translate key pages to es, pt, de, fr, ru with auto-detect + switcher
+
+## Phone app (expo/)
+- [x] First version: play the site's bots on the board, take back, resign, result, finished games kept on the phone.
+- [ ] Sign in with the MasterChess account, rating and Master Token progress in the app: waits for the app's Lovable Cloud client, which is generated at the start of the next message.
+- [ ] Store release: needs the user's paid Apple and Google developer accounts; App Store review also expects Sign in with Apple beside Google sign-in.

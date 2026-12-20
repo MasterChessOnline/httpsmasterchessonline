@@ -11,3 +11,4 @@
 - Shop only sells registry-backed equippable boards/pieces; original training PGNs and guided courses share shop-learning.ts so downloads and practice use the same legal move sequences.
 - MasterCoins transactions and prices are server-authoritative with per-game idempotency and a private ledger; local bot PGNs cannot earn coins until trusted server gameplay verifies their moves.
 - Live bot and online layouts use game-layout.css and board-sizing.ts with a centered board track; coordinate labels are positioned outside the square grid so small landscape boards cannot stretch.
+- The phone app lives in expo/ (Expo Router, NativeWind); it shares bot ids and the Merida pieces with the site, plays bot games on-device with chess.js, and reaches accounts and shared data only through routes under src/routes/api/public, so installed builds keep working.
