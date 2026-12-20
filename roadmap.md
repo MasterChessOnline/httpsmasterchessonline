@@ -30,3 +30,4 @@
 - [ ] Site: when online matchmaking finds nobody, user asked for a bot shown as "Guest". Not built as asked: it conflicts with the project's no-ghost-players rule; waiting on the user's choice of an honest fallback.
 - [ ] Store release: needs the user's paid Apple and Google developer accounts; App Store review also expects Sign in with Apple beside Google sign-in.
 - [x] Phone app: its own bottom bar (Home, Bots, Games, Account) removed at the user's request 2026-12-20; the app is the site only. Native Bots, Games and Account screens are kept as routes but nothing links to them.
+- [x] Store listing (expo/store.config.json), 4 App Store screenshots and Google Play graphics made 2026-12-20; iOS and Android captures taken on the simulator and emulator.
