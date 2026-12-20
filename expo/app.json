@@ -2,7 +2,7 @@
   "expo": {
     "name": "MasterChess",
     "slug": "p79241b66778b473fb92a7bbbb228fe07",
-    "version": "1.0.0",
+    "version": "1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
