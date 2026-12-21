@@ -24,14 +24,31 @@ import {
 
 // ---------- shared URL parsing ----------
 
-function parseTo(to: string): { pathname: string; search?: Record<string, string>; hash?: string } {
+type SearchValue = string | number | boolean;
+
+/**
+ * The router writes a text value that looks like a number or true/false in
+ * quotes ("?auto=1" became ?auto=%221%22), so pages reading the plain value
+ * never matched it. Passing the real number or boolean keeps the URL as typed.
+ */
+function toSearchObject(params: URLSearchParams): Record<string, SearchValue> {
+  const out: Record<string, SearchValue> = {};
+  params.forEach((value, key) => {
+    out[key] = value;
+    if (value === "true" || value === "false") out[key] = value === "true";
+    else if (/^-?(0|[1-9]\d{0,14})(\.\d+)?$/.test(value) && String(Number(value)) === value) out[key] = Number(value);
+  });
+  return out;
+}
+
+function parseTo(to: string): { pathname: string; search?: Record<string, SearchValue>; hash?: string } {
   const [beforeHash = "", hashStr] = (to ?? "").split("#");
   const [pathname, searchStr] = beforeHash.split("?");
   return {
     // react-router keeps the current path for search-only ("?a=1") and
     // hash-only ("#section") targets; TanStack's "." means current route.
     pathname: pathname || ".",
-    ...(searchStr ? { search: Object.fromEntries(new URLSearchParams(searchStr)) } : {}),
+    ...(searchStr ? { search: toSearchObject(new URLSearchParams(searchStr)) } : {}),
     ...(hashStr ? { hash: hashStr } : {}),
   };
 }
@@ -110,8 +127,7 @@ export function useSearchParams(): [URLSearchParams, (init: URLSearchParams | Re
           : init instanceof URLSearchParams
             ? init
             : new URLSearchParams(init);
-      const searchObj: Record<string, string> = {};
-      next.forEach((v, k) => { searchObj[k] = v; });
+      const searchObj = toSearchObject(next);
       nav({
         to: live.pathname,
         search: searchObj as never,

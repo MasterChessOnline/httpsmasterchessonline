@@ -50,7 +50,7 @@ export function useMatchGame() {
   const guestGameRef = useRef<OnlineGame | null>(null);
   const guestStatusRef = useRef<OnlineGameStatus>("idle");
   const onlineStatusRef = useRef(online.status);
-  const waitTimer = useRef<number | null>(null);
+  const [pendingSearch, setPendingSearch] = useState<{ tcIdx: number; startedAt: number } | null>(null);
   const replyTimer = useRef<number | null>(null);
   const turnStartedAt = useRef(0);
   const savedRef = useRef(false);
@@ -62,11 +62,15 @@ export function useMatchGame() {
   const putGame = useCallback((g: OnlineGame | null) => { guestGameRef.current = g; setGuestGame(g); }, []);
   const putStatus = useCallback((s: OnlineGameStatus) => { guestStatusRef.current = s; setGuestStatus(s); }, []);
 
-  const clearTimers = useCallback(() => {
-    if (waitTimer.current) { window.clearTimeout(waitTimer.current); waitTimer.current = null; }
+  const stopReply = useCallback(() => {
     if (replyTimer.current) { window.clearTimeout(replyTimer.current); replyTimer.current = null; }
   }, []);
-  useEffect(() => clearTimers, [clearTimers]);
+  const clearTimers = useCallback(() => {
+    stopReply();
+    setPendingSearch(null);
+  }, [stopReply]);
+  // Leaving the page stops the reply only; the pending search has its own cleanup.
+  useEffect(() => stopReply, [stopReply]);
 
   const record = useCallback(async (g: OnlineGame, result: string) => {
     if (savedRef.current || !user) return;
@@ -157,26 +161,39 @@ export function useMatchGame() {
     if (myColor === "b") scheduleReply(g);
   }, [myId, putGame, putStatus, scheduleReply]);
 
+  // The wait runs from an effect keyed on the pending search, so a remount of
+  // the page (or of this hook) restarts the timer instead of losing it.
+  const seatAfterWait = useCallback(async (tcIdx: number, startedAt: number) => {
+    const waited = Date.now() - startedAt + 50; // timers may fire a few ms early
+    if (user) {
+      if (!shouldSeatGuest(waited, onlineStatusRef.current === "searching")) return;
+      setBridging(true);
+      try { await online.cancelSearch(); } catch { /* queue row expires on its own */ }
+      setBridging(false);
+    } else if (!shouldSeatGuest(waited, guestStatusRef.current === "searching")) {
+      return;
+    }
+    setPendingSearch(null);
+    startGuestGame(tcIdx);
+  }, [user, online, startGuestGame]);
+  const seatAfterWaitRef = useRef(seatAfterWait);
+  useEffect(() => { seatAfterWaitRef.current = seatAfterWait; }, [seatAfterWait]);
+
+  useEffect(() => {
+    if (!pendingSearch) return;
+    const { tcIdx, startedAt } = pendingSearch;
+    const left = Math.max(0, GUEST_WAIT_MS - (Date.now() - startedAt));
+    const id = window.setTimeout(() => { void seatAfterWaitRef.current(tcIdx, startedAt); }, left);
+    return () => window.clearTimeout(id);
+  }, [pendingSearch]);
+
   const searchMatch = useCallback(async (tcIdx: number) => {
     clearTimers();
     lastTcRef.current = tcIdx;
-    const startedAt = Date.now();
-    waitTimer.current = window.setTimeout(async () => {
-      waitTimer.current = null;
-      const waited = Date.now() - startedAt;
-      if (user) {
-        if (!shouldSeatGuest(waited, onlineStatusRef.current === "searching")) return;
-        setBridging(true);
-        try { await online.cancelSearch(); } catch { /* queue row expires on its own */ }
-        setBridging(false);
-      } else if (!shouldSeatGuest(waited, guestStatusRef.current === "searching")) {
-        return;
-      }
-      startGuestGame(tcIdx);
-    }, GUEST_WAIT_MS);
+    setPendingSearch({ tcIdx, startedAt: Date.now() });
     if (user) await online.searchMatch(tcIdx);
     else putStatus("searching");
-  }, [user, online, clearTimers, startGuestGame, putStatus]);
+  }, [user, online, clearTimers, putStatus]);
 
   const cancelSearch = useCallback(async () => {
     clearTimers();
