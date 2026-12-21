@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { lazy } from "react";
 import { HERO_IMAGE_SRC, HERO_IMAGE_SRCSET, HERO_IMAGE_SIZES } from "@/lib/hero-image";
 
-const Index = lazy(() => import("@/pages/IndexFull"));
+// Imported directly (not React.lazy) so the page code is announced in the first
+// response and downloads alongside the app code instead of after it has run.
+import Index from "@/pages/IndexFull";
 
 export const Route = createFileRoute("/homepage")({
   ssr: false,
