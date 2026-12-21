@@ -1,8 +1,7 @@
 // Big animated banner that floats over the chessboard for the three
 // "high-signal" states: CHECK (transient), CHECKMATE, DRAW.
-// CHECK is shown briefly each time the side-to-move is in check.
-// CHECKMATE and DRAW persist until a new game starts.
-import { useEffect, useState } from "react";
+// CHECKMATE and DRAW persist until a new game starts. CHECK shows no banner:
+// the player hears the check sound only.
 import { motion, AnimatePresence } from "framer-motion";
 
 export type GameStatusKind = "check" | "checkmate" | "draw" | null;
@@ -21,18 +20,8 @@ const COPY: Record<NonNullable<GameStatusKind>, { label: string; tone: string }>
 };
 
 const GameStatusOverlay = ({ kind, subtitle }: Props) => {
-  // CHECK auto-hides after ~1.4s so it doesn't cover the board permanently.
-  const [showCheck, setShowCheck] = useState(false);
-  useEffect(() => {
-    if (kind !== "check") { setShowCheck(false); return; }
-    setShowCheck(true);
-    const t = setTimeout(() => setShowCheck(false), 1400);
-    return () => clearTimeout(t);
-  }, [kind, subtitle]);
-
-  const visible =
-    kind === "checkmate" || kind === "draw" ? kind :
-    kind === "check" && showCheck ? "check" : null;
+  // A check is announced by its sound only; the banner is kept for game endings.
+  const visible = kind === "checkmate" || kind === "draw" ? kind : null;
 
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-30">
