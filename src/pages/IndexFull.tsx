@@ -34,7 +34,7 @@ import {
 } from "lucide-react";
 import { getRank } from "@/lib/ranks";
 import RankBadge from "@/components/RankBadge";
-import heroImage from "@/assets/hero-chess.jpg";
+import { HERO_IMAGE_SRC, HERO_IMAGE_SRCSET, HERO_IMAGE_SIZES } from "@/lib/hero-image";
 import nikolaAvatar from "@/assets/nikola-bot-avatar.jpg";
 import serbiaFlag from "@/assets/serbia-flag.png.asset.json";
 import { trackSignupCta } from "@/lib/funnel";
@@ -199,6 +199,28 @@ const Index = () => {
   // Parallax / heavy fixed backgrounds are disabled for signed-in users during
   // Home startup: registered players must always get an interactive page first.
   const heavyReady = allowHeavy && !user;
+  // The animated backdrop waits until the hero picture is on screen, so the
+  // largest thing a visitor sees first is never queued behind decoration.
+  const [heroShown, setHeroShown] = useState(false);
+  const heroImgRef = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    if (heroShown) return;
+    const markShown = () =>
+      requestAnimationFrame(() => requestAnimationFrame(() => setHeroShown(true)));
+    const img = heroImgRef.current;
+    if (img?.complete) {
+      markShown();
+      return;
+    }
+    img?.addEventListener("load", markShown, { once: true });
+    img?.addEventListener("error", markShown, { once: true });
+    const fallback = window.setTimeout(() => setHeroShown(true), 4000);
+    return () => {
+      img?.removeEventListener("load", markShown);
+      img?.removeEventListener("error", markShown);
+      window.clearTimeout(fallback);
+    };
+  }, [heroShown]);
   const imgY = useTransform(scrollYProgress, [0, 1], heavyReady ? ["0%", "25%"] : ["0%", "0%"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const heroScale = useTransform(scrollYProgress, [0, 1], heavyReady ? [1, 0.95] : [1, 1]);
@@ -278,7 +300,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background relative">
       {/* Heavy animated bg: skip entirely on mobile/low-end to protect LCP & INP. */}
-      {heavyReady && (
+      {heavyReady && heroShown && (
         <React.Suspense fallback={null}>
           <ChessUniverseBackground />
         </React.Suspense>
@@ -304,14 +326,16 @@ const Index = () => {
         <div ref={heroRef} className="relative pt-10 sm:pt-16 pb-8 px-4 overflow-hidden">
           <motion.div className="absolute inset-0" style={{ y: imgY, scale: heroScale }}>
             <img
-              src={heroImage}
+              ref={heroImgRef}
+              src={HERO_IMAGE_SRC}
+              srcSet={HERO_IMAGE_SRCSET}
+              sizes={HERO_IMAGE_SIZES}
               alt="Chess board"
-              width={1920}
-              height={1080}
+              width={1280}
+              height={720}
               className="absolute inset-0 w-full h-[120%] object-cover"
               style={{ filter: "brightness(0.28) saturate(0.85)" }}
               loading="eager"
-              decoding="async"
               fetchPriority="high"
             />
           </motion.div>
