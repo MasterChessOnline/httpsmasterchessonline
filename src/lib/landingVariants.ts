@@ -87,6 +87,14 @@ export const MATCHMAKING_PATH = "/play/online?auto=1";
  */
 export const FIRST_GAME_PATH = "/first-game";
 
+/** Instant game against the bots, no account needed. */
+export const GUEST_PLAY_PATH = "/play-guest";
+
+/** Play buttons: an account goes to online play, a visitor without one plays the bots. */
+export function playButtonHref(isSignedIn: boolean): string {
+  return isSignedIn ? MATCHMAKING_PATH : GUEST_PLAY_PATH;
+}
+
 export function playNowHref(isSignedIn: boolean): string {
   return isSignedIn
     ? MATCHMAKING_PATH

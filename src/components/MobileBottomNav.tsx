@@ -1,3 +1,4 @@
+import { playButtonHref } from "@/lib/landingVariants";
 import { Crown, ShoppingBag, Trophy, Swords, User } from "lucide-react";
 import { Link, useLocation } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
@@ -116,7 +117,7 @@ const MobileBottomNav = () => {
           {/* Center Play CTA — stays inside the bar */}
           <li className="flex min-w-0 items-center justify-center">
             <Link
-              to="/play/online?auto=1"
+              to={playButtonHref(!!user)}
               data-nav-item
               aria-label="Play a new game"
               aria-current={isActive("/play") ? "page" : undefined}

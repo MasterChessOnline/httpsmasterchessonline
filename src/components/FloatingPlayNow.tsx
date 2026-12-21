@@ -1,5 +1,6 @@
 // Persistent conversion CTA. Hidden on pages where a game/board is already
 // on screen so it never covers the board.
+import { playButtonHref } from "@/lib/landingVariants";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@/lib/router-compat";
 import { Swords } from "lucide-react";
@@ -42,7 +43,7 @@ export default function FloatingPlayNow() {
   const hidden = HIDDEN_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"));
   if (hidden || !visible) return null;
 
-  const to = "/play/online?auto=1";
+  const to = playButtonHref(!!user);
 
   return (
     <Link

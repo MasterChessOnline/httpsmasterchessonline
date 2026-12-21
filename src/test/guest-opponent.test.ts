@@ -36,3 +36,12 @@ describe("Guest opponent", () => {
     expect(outcomeFor("1/2-1/2", "b")).toBe("draw");
   });
 });
+
+import { playButtonHref } from "@/lib/landingVariants";
+
+describe("Play button target", () => {
+  it("sends a visitor without an account to the bots and an account to online play", () => {
+    expect(playButtonHref(false)).toBe("/play-guest");
+    expect(playButtonHref(true)).toBe("/play/online?auto=1");
+  });
+});

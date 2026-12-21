@@ -1,3 +1,4 @@
+import { playButtonHref } from "@/lib/landingVariants";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 
@@ -338,7 +339,7 @@ const Index = () => {
                   transition={{ delay: 0.3, duration: 0.5 }}
                 >
                   <Link
-                    to="/play/online?auto=1"
+                    to={playButtonHref(!!user)}
                     className="w-full sm:w-auto"
                     onClick={() => track("home_play_now_click", { surface: "home_hero" })}
                   >
