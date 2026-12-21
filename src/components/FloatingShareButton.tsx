@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
+import { useLocation } from "@/lib/router-compat";
 import {
   Share2,
   MessageCircle,
@@ -28,6 +29,8 @@ export default function FloatingShareButton() {
   const [copied, setCopied] = useState(false);
   const [visible, setVisible] = useState(false);
   const [igHint, setIgHint] = useState(false);
+  // A board is on screen on the play pages; the round button would sit on top of it.
+  const onPlayPage = useLocation().pathname.startsWith("/play");
 
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), 3000);
@@ -156,7 +159,7 @@ export default function FloatingShareButton() {
       : []),
   ];
 
-  if (!visible) return null;
+  if (!visible || onPlayPage) return null;
 
   return (
     <div className="fixed bottom-20 right-4 z-[100] md:bottom-8 md:right-8">

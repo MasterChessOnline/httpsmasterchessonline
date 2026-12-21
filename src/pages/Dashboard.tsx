@@ -106,7 +106,7 @@ const Dashboard = () => {
               </div>
             </div>
             <div className="flex gap-2 flex-wrap">
-              <Link to="/play/online?auto=1">
+              <Link to="/play/online">
                 <Button size="sm"><Swords className="mr-2 h-4 w-4" /> Play Now</Button>
               </Link>
               <Link to="/leaderboard">

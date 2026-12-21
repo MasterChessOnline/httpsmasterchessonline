@@ -90,9 +90,12 @@ export const FIRST_GAME_PATH = "/first-game";
 /** Instant game against the bots, no account needed. */
 export const GUEST_PLAY_PATH = "/play-guest";
 
-/** Play buttons: an account goes to online play, a visitor without one plays the bots. */
+/** Online play lobby: the player picks the tempo and rated or casual, then starts. */
+export const ONLINE_LOBBY_PATH = "/play/online";
+
+/** Play buttons: an account goes to the online lobby, a visitor without one plays the bots. */
 export function playButtonHref(isSignedIn: boolean): string {
-  return isSignedIn ? MATCHMAKING_PATH : GUEST_PLAY_PATH;
+  return isSignedIn ? ONLINE_LOBBY_PATH : GUEST_PLAY_PATH;
 }
 
 export function playNowHref(isSignedIn: boolean): string {

@@ -40,8 +40,8 @@ describe("Guest opponent", () => {
 import { playButtonHref } from "@/lib/landingVariants";
 
 describe("Play button target", () => {
-  it("sends a visitor without an account to the bots and an account to online play", () => {
+  it("sends a visitor without an account to the bots and an account to the online lobby, where tempo and rated or casual are chosen first", () => {
     expect(playButtonHref(false)).toBe("/play-guest");
-    expect(playButtonHref(true)).toBe("/play/online?auto=1");
+    expect(playButtonHref(true)).toBe("/play/online");
   });
 });

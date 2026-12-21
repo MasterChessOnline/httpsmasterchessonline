@@ -8,7 +8,7 @@ import { Chess, Square } from "chess.js";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Wifi, Flag, Timer, Loader2, Send, Users, Swords, RotateCcw, Handshake, Zap, Eye, MonitorOff } from "lucide-react";
+import { Flag, Timer, Loader2, Send, Users, Swords, RotateCcw, Handshake, Zap, Eye, MonitorOff, Home } from "lucide-react";
 import ChessClock, { TIME_CONTROLS } from "@/components/ChessClock";
 import { useMatchGame } from "@/hooks/use-match-game";
 import { GUEST_NAME, GUEST_RATING, isGuestOpponent } from "@/lib/guest-opponent";
@@ -40,7 +40,6 @@ import EmptyLobbyActions from "@/components/EmptyLobbyActions";
 import PrimeTimeBanner from "@/components/PrimeTimeBanner";
 import QueueBeacon from "@/components/QueueBeacon";
 import QueueBotFallback from "@/components/QueueBotFallback";
-import ComeBackTomorrowCard from "@/components/ComeBackTomorrowCard";
 import { trackRetention } from "@/lib/funnel";
 
 
@@ -736,9 +735,13 @@ const PlayOnline = () => {
 
   // PLAY AGAIN — never bounce a finished player back to the homepage: clear the
   // board and immediately queue for a fresh opponent in the same time control.
-  const playAgain = () => {
-    resetAll();
-    setTimeout(() => searchMatch(timeControlIdx), 0);
+  const handleAbort = async () => {
+    const r = await abortGame();
+    if (!r.ok) {
+      toast({ title: "Cannot abort", description: r.error === "moves_played" ? "Moves have already been played." : "Try again.", variant: "destructive" });
+    } else {
+      toast({ title: "Game aborted", description: "No rating change." });
+    }
   };
 
   // ── REMATCH ──
@@ -903,17 +906,6 @@ const PlayOnline = () => {
                 </Button>
               </motion.div>
             )}
-            {/* Quick Start */}
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full">
-              <button
-                onClick={() => searchMatch(timeControlIdx)}
-                disabled={onlineStatus === "searching"}
-                className="w-full rounded-xl bg-primary text-primary-foreground py-4 text-lg font-bold shadow-glow hover:shadow-glow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50"
-              >
-                <Zap className="w-5 h-5" /> Play Now — Instant Match
-              </button>
-            </motion.div>
-
             {/* Time Control */}
             <div className="rounded-xl border border-border/50 bg-card/80 p-5 space-y-3">
               <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
@@ -950,22 +942,6 @@ const PlayOnline = () => {
                 </button>
               </div>
             </div>
-
-            {/* Player Card */}
-            <div className="rounded-xl border border-border/50 bg-card/80 p-4 flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center">
-                <Users className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-foreground">{profile?.display_name || "Player"}</p>
-                <p className="text-xs text-muted-foreground">Rating: {profile?.rating || 1200} ELO</p>
-              </div>
-            </div>
-
-            <PrimeTimeBanner />
-
-            <QueueBeacon waiting={onlineStatus === "searching"} />
-
 
             {onlineError && <p className="text-sm text-destructive text-center">{onlineError}</p>}
 
@@ -1006,11 +982,27 @@ const PlayOnline = () => {
                     <p className="text-xs text-muted-foreground mt-1">Let's find your first opponent.</p>
                   </div>
                 )}
-                <Button className="w-full" size="lg" onClick={() => searchMatch(timeControlIdx)}>
-                  <Wifi className="mr-2 h-5 w-5" /> Find Opponent
+                <Button className="w-full h-14 text-lg font-bold shadow-glow" size="lg" onClick={() => searchMatch(timeControlIdx)}>
+                  <Zap className="mr-2 h-5 w-5" /> Find Opponent
                 </Button>
               </div>
             )}
+
+            {/* Player Card */}
+            <div className="rounded-xl border border-border/50 bg-card/80 p-4 flex items-center gap-3">
+              <div className="h-10 w-10 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center">
+                <Users className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-foreground">{profile?.display_name || "Player"}</p>
+                <p className="text-xs text-muted-foreground">Rating: {profile?.rating || 1200} ELO</p>
+              </div>
+            </div>
+
+            <PrimeTimeBanner />
+
+            <QueueBeacon waiting={onlineStatus === "searching"} />
+
 
             {/* Spectate link */}
             <Link to="/spectate" className="block">
@@ -1228,6 +1220,11 @@ const PlayOnline = () => {
                   <Handshake className="h-3.5 w-3.5" />
                   {drawOfferedByMe ? "Offered…" : drawOffersUsed >= DRAW_OFFER_LIMIT ? "Draw ✕" : `Draw (${DRAW_OFFER_LIMIT - drawOffersUsed})`}
                 </Button>
+                {(onlineGame?.move_number ?? 0) === 0 && (
+                  <Button variant="ghost" size="sm" className="h-9 gap-1 text-muted-foreground" onClick={handleAbort}>
+                    <RotateCcw className="h-3.5 w-3.5" /> Abort
+                  </Button>
+                )}
               </div>
             )}
 
@@ -1268,7 +1265,7 @@ const PlayOnline = () => {
           {/* Sidebar: Status, Moves, Chat, Controls */}
           <div className="game-sidebar space-y-3">
             {/* Status */}
-            <div className={`rounded-xl border p-3 text-center text-sm font-medium ${isGameOver ? "border-primary/30 bg-primary/5 text-primary" : "border-border/50 bg-card/80 text-foreground"}`}>
+            <div className={`rounded-xl border p-3 text-center text-sm font-medium ${isGameOver ? "border-primary/30 bg-primary/5 text-primary" : "hidden lg:block border-border/50 bg-card/80 text-foreground"}`}>
               {statusText}
             </div>
 
@@ -1314,41 +1311,29 @@ const PlayOnline = () => {
               </div>
             )}
 
-            {/* Game Controls */}
+            {/* Game Controls — desktop only; phones have the row under the board */}
             {!isGameOver && onlineStatus === "playing" && (
-              <div className="flex flex-wrap gap-2">
-                <Button variant="destructive" size="sm" className="flex-1 min-w-[100px] gap-1" disabled={isResigning} onClick={handleResignNow}>
+              <div className="hidden lg:grid grid-cols-2 gap-2">
+                <Button variant="destructive" size="sm" className="gap-1" disabled={isResigning} onClick={handleResignNow}>
                   <Flag className="h-3.5 w-3.5" /> {isResigning ? "Resigning…" : "Resign"}
                 </Button>
-                {(onlineGame?.move_number ?? 0) === 0 && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="flex-1 min-w-[100px] gap-1"
-                    onClick={async () => {
-                      const r = await abortGame();
-                      if (!r.ok) {
-                        toast({ title: "Cannot abort", description: r.error === "moves_played" ? "Moves have already been played." : "Try again.", variant: "destructive" });
-                      } else {
-                        toast({ title: "Game aborted", description: "No rating change." });
-                      }
-                    }}
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" /> Abort
-                  </Button>
-                )}
                 <Button
                   variant="outline"
                   size="sm"
-                  className="flex-1 min-w-[100px] gap-1"
+                  className="gap-1"
                   onClick={offerDraw}
                   disabled={drawOfferedByMe || drawOfferedByOpponent || drawOffersUsed >= DRAW_OFFER_LIMIT}
-                  title={drawOffersUsed >= DRAW_OFFER_LIMIT ? "Draw offer limit reached" : undefined}
+                  title={drawOffersUsed >= DRAW_OFFER_LIMIT ? "Draw offer limit reached" : `${DRAW_OFFER_LIMIT - drawOffersUsed} draw offers left`}
                 >
                   <Handshake className="h-3.5 w-3.5" />
-                  {drawOfferedByMe ? "Draw offered…" : drawOffersUsed >= DRAW_OFFER_LIMIT ? "Draw limit reached" : `Offer Draw (${DRAW_OFFER_LIMIT - drawOffersUsed} left)`}
+                  {drawOfferedByMe ? "Offered…" : drawOffersUsed >= DRAW_OFFER_LIMIT ? "Draw ✕" : `Draw (${DRAW_OFFER_LIMIT - drawOffersUsed})`}
                 </Button>
-                <Button variant="outline" size="sm" className="gap-1" onClick={() => setFocusMode(true)}>
+                {(onlineGame?.move_number ?? 0) === 0 && (
+                  <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground" onClick={handleAbort}>
+                    <RotateCcw className="h-3.5 w-3.5" /> Abort
+                  </Button>
+                )}
+                <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground" onClick={() => setFocusMode(true)}>
                   <Eye className="h-3.5 w-3.5" /> Focus
                 </Button>
               </div>
@@ -1375,31 +1360,23 @@ const PlayOnline = () => {
                   </div>
                 ) : (
                   <Button
-                    variant="outline"
-                    className="w-full border-primary/50 hover:bg-primary/10"
+                    className="w-full h-12 text-base font-bold"
                     onClick={() => {
                       trackRetention("rematch_click", { surface: "online_game_over" });
                       offerRematch();
                     }}
                     disabled={rematchOfferedByMe || rematchInProgress}
                   >
-                    <Swords className="h-4 w-4 mr-2 text-primary" />
+                    <Swords className="h-4 w-4 mr-2" />
                     {rematchOfferedByMe ? "Rematch offered…" : "Rematch"}
                   </Button>
                 )}
-                <ComeBackTomorrowCard />
-                <Button className="w-full h-12 text-base font-bold" onClick={playAgain}>
-                  <Zap className="h-4 w-4 mr-2" /> Play Again
-                </Button>
-                <Button variant="outline" className="w-full" onClick={resetAll}>
-                  <RotateCcw className="h-4 w-4 mr-2" /> New Opponent
-                </Button>
                 <div className="grid grid-cols-2 gap-2">
-                  <Button asChild variant="outline" className="w-full">
-                    <Link to="/challenge">Invite Friend</Link>
+                  <Button className="w-full" onClick={resetAll}>
+                    <Zap className="h-4 w-4 mr-2" /> New game
                   </Button>
                   <Button asChild variant="outline" className="w-full">
-                    <Link to="/profile">View Profile</Link>
+                    <Link to="/"><Home className="h-4 w-4 mr-2" /> Home</Link>
                   </Button>
                 </div>
                 {onlineGame?.id && !isGuestGame && (
@@ -1413,7 +1390,8 @@ const PlayOnline = () => {
               </div>
             )}
 
-            {/* Chat */}
+            {/* Chat — between two signed-in players only */}
+            {!isGuestGame && user && (
             <div className="rounded-xl border border-border/50 bg-card/80 p-3">
               <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Chat</p>
               <div className="space-y-1 max-h-32 overflow-y-auto mb-2">
@@ -1447,6 +1425,7 @@ const PlayOnline = () => {
                 </Button>
               </div>
             </div>
+            )}
           </div>
         </div>
       </main>
