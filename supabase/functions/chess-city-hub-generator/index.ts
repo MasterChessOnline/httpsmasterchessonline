@@ -132,7 +132,9 @@ async function fetchPlaces(lat: number, lng: number, name: string) {
   const text = await r.text();
   if (!r.ok) {
     console.warn(`Places ${r.status} for ${name}: ${text}`);
-    return [];
+    // A failed lookup must not be saved as "this city has no venues": throwing
+    // keeps the city's last saved venues and reports the failure for that city.
+    throw new Error(`Venue lookup failed (${r.status})`);
   }
   return JSON.parse(text).places ?? [];
 }

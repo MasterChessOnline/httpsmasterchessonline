@@ -65,7 +65,12 @@ export default function CityChessHub() {
 
   const url = `${BASE}/chess-in/${hub.city_slug}`;
   const title = `Chess in ${hub.city_name} — Clubs, Players & Online Games`;
-  const description = `Find chess clubs in ${hub.city_name}. Compare ${hub.place_count} local venues, then play online against ${hub.city_name} players on MasterChess.`;
+  // An empty saved list can mean the venue lookup has not succeeded yet, so
+  // never print "0 venues" as if it were a fact about the city.
+  const hasVenues = hub.places_cached.length > 0;
+  const description = hasVenues
+    ? `Find chess clubs in ${hub.city_name}. Compare ${hub.place_count} local venues, then play online against ${hub.city_name} players on MasterChess.`
+    : `Find chess clubs in ${hub.city_name}, then play online against ${hub.city_name} players on MasterChess.`;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -101,7 +106,7 @@ export default function CityChessHub() {
           <div className="text-sm text-muted-foreground mb-2">{hub.region ?? hub.country}</div>
           <h1 className="text-4xl md:text-5xl font-bold mb-3">Chess in {hub.city_name}</h1>
           <p className="text-lg text-muted-foreground">
-            {hub.place_count} chess venues in {hub.city_name}. Play online now against players from your city.
+            {hasVenues ? `${hub.place_count} chess venues in ${hub.city_name}. ` : ""}Play online now against players from your city.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/play-guest?src=city-hub" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90">
@@ -116,7 +121,7 @@ export default function CityChessHub() {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4">Chess clubs & venues in {hub.city_name}</h2>
           {hub.places_cached.length === 0 ? (
-            <p className="text-muted-foreground">No public listings found yet. Check back soon.</p>
+            <p className="text-muted-foreground">The venue list for {hub.city_name} isn't available right now. Check back soon.</p>
           ) : (
             <div className="grid gap-3">
               {hub.places_cached.map((p, i) => (

@@ -57,6 +57,9 @@ Deno.serve(async (req) => {
     });
     const data = await res.json();
     if (!res.ok) {
+      console.error("google reviews lookup failed", res.status, JSON.stringify(data).slice(0, 300));
+      // Keep showing the last saved reviews rather than hiding them on a failed refresh.
+      if (cachedVal?.reviews?.length) return json(cachedVal);
       return new Response(JSON.stringify({ error: data, status: res.status }), {
         status: 502,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
