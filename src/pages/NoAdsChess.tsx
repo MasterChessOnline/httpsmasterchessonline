@@ -25,7 +25,7 @@ export default function NoAdsChess() {
         <title>Ad-Free Chess Online — No Ads, No Paywall, No Signup | MasterChess</title>
         <meta
           name="description"
-          content="MasterChess is the chess website with zero ads, zero paywalls, and instant play without signup. Free Stockfish analysis, daily tournaments, real human play."
+          content="MasterChess is the chess website with zero ads, zero paywalls, and instant play without signup. Free Stockfish analysis, daily tournaments."
         />
         <link rel="canonical" href={url} />
         <meta property="og:type" content="website" />
@@ -41,7 +41,7 @@ export default function NoAdsChess() {
           name: "Ad-Free Chess Online — MasterChess",
           url,
           description:
-            "MasterChess offers free online chess with no ads, no paywalls, and instant play. Stockfish analysis, daily tournaments, real human play.",
+            "MasterChess offers free online chess with no ads, no paywalls, and instant play. Stockfish analysis, daily tournaments.",
           isPartOf: { "@type": "WebSite", name: "MasterChess", url: "https://masterchess.live/" },
         })}</script>
       </Helmet>

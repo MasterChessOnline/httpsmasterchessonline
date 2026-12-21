@@ -100,7 +100,7 @@ export default function PlayFromCity() {
               Play Chess Online from <span className="text-primary">{city.city}</span> {city.flag}
             </h1>
             <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
-              {city.tagline}. Join MasterChess — free, no ads, real human play only. Match in 5 seconds.
+              {city.tagline}. Join MasterChess — free, no ads. Match in seconds.
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold">
@@ -120,7 +120,7 @@ export default function PlayFromCity() {
           <section className="grid sm:grid-cols-2 gap-4">
             {[
               { icon: Zap, title: "Match in 5 seconds", body: `Whether you're in central ${city.city} or the suburbs, our matchmaker finds an opponent worldwide instantly.` },
-              { icon: Users, title: "Real human play only", body: `No AI assistance, no engine eval bars. Just authentic chess with players from ${city.country} and beyond.` },
+              { icon: Users, title: "Fair play", body: `No AI assistance, no engine eval bars. Just chess with players from ${city.country} and beyond.` },
               { icon: Trophy, title: "Bullet to Classical", body: "13 time controls. Daily tournaments, ELO ratings, and free game review after every match." },
               { icon: Crown, title: "Always free, no ads", body: "No paywalls. No tracking pixels. Built for players who just want to play chess." },
             ].map((f) => (

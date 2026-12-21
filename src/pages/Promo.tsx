@@ -39,7 +39,7 @@ export default function Promo() {
 
   const shortTexts = [
     "Check out MasterChess — free online chess with tournaments, AI bots, and analysis!",
-    "I just played chess on MasterChess. Real human matches, zero ads. Join me!",
+    "I just played chess on MasterChess. Zero ads. Join me!",
     "Looking for a clean chess site? MasterChess is 🔥 Free, no clutter, instant play.",
     "MasterChess: daily tournaments, Stockfish analysis, opening trainer. All free.",
     "Just hit a new win streak on MasterChess! Who wants to play?",

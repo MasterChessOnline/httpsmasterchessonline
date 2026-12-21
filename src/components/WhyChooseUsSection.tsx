@@ -4,7 +4,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import chessPiecesBg from "@/assets/chess-pieces-dramatic.jpg";
 
 const promises = [
-  { feature: "Real human play, no bots in your matchmaking", value: "Always" },
+  { feature: "No engine help in your games", value: "Always" },
   { feature: "100% Free forever — every feature unlocked", value: "$0" },
   { feature: "Zero ads, zero popups, zero distractions", value: "0" },
   { feature: "Stockfish analysis on every single game", value: "All games" },

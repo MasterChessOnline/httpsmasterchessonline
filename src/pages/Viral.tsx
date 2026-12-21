@@ -65,7 +65,7 @@ export default function Viral() {
     {
       icon: Trophy,
       title: "Reddit r/chess",
-      desc: "Post 'Just discovered this free chess site — no ads, real human play only' in r/chess or r/chessbeginners.",
+      desc: "Post 'Just discovered this free chess site — no ads, no paywalls' in r/chess or r/chessbeginners.",
       action: "Go to Reddit",
       href: "https://reddit.com/r/chess",
       color: "bg-orange-600",

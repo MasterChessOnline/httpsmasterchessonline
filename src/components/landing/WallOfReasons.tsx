@@ -6,7 +6,7 @@ import {
 
 const reasons = [
   { icon: Ban, text: "Zero ads. Forever." },
-  { icon: Users, text: "Real humans only." },
+  { icon: Users, text: "Fair play, no engine help." },
   { icon: Award, text: "Your rank, earned." },
   { icon: Radio, text: "Streamer-grade overlays." },
   { icon: Trophy, text: "Tournaments every night." },

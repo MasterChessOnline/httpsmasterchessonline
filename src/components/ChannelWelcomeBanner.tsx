@@ -14,9 +14,9 @@ type Channel = "tiktok" | "linkedin" | "reddit" | "discord" | "x" | "kurir" | "i
 const CHANNEL_COPY: Record<Channel, { emoji: string; title: string; sub: string; accent: string; bg: string }> = {
   tiktok:    { emoji: "🎬", title: "Welcome, TikTok chess crew!",     sub: "You saw the clip — now play a real game. No signup needed.", accent: "from-pink-500 to-cyan-400", bg: "bg-black" },
   linkedin:  { emoji: "💼", title: "Welcome from LinkedIn!",           sub: "Built by a 13-year-old founder. Play a quick game and see for yourself.", accent: "from-sky-500 to-blue-700", bg: "bg-[#0a66c2]" },
-  reddit:    { emoji: "👋", title: "Welcome, r/chess!",                sub: "Ad-free, no bots-as-humans, no paywalls. Try a match.", accent: "from-orange-500 to-red-500", bg: "bg-[#ff4500]" },
+  reddit:    { emoji: "👋", title: "Welcome, r/chess!",                sub: "Ad-free, no paywalls. Try a match.", accent: "from-orange-500 to-red-500", bg: "bg-[#ff4500]" },
   discord:   { emoji: "🎮", title: "Welcome, Discord chess server!",   sub: "Jump into a game or challenge a friend in one click.", accent: "from-indigo-500 to-purple-600", bg: "bg-[#5865F2]" },
-  x:         { emoji: "✖️", title: "Welcome from X!",                  sub: "Real humans, real ratings, zero clutter. Try one game.", accent: "from-neutral-300 to-neutral-500", bg: "bg-black" },
+  x:         { emoji: "✖️", title: "Welcome from X!",                  sub: "Real ratings, zero clutter. Try one game.", accent: "from-neutral-300 to-neutral-500", bg: "bg-black" },
   kurir:     { emoji: "👑", title: "Dobrodošao sa Kurira!",            sub: "Ovo je sajt koji je napravio klinac (13) iz Srbije. Igraj odmah.", accent: "from-red-600 to-yellow-400", bg: "bg-red-700" },
   instagram: { emoji: "📸", title: "Welcome from Instagram!",          sub: "Play a quick chess game — no ads, no signup.", accent: "from-pink-500 to-orange-400", bg: "bg-black" },
   youtube:   { emoji: "▶️", title: "Welcome from YouTube!",            sub: "Play the position from the video — instantly.", accent: "from-red-600 to-rose-500", bg: "bg-black" },

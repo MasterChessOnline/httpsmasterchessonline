@@ -1,6 +1,6 @@
 # MasterChess
 
-> Play chess online vs players or AI bots, join free daily tournaments, analyze games with Stockfish, and learn openings — a premium, no-puzzles chess platform built on real human play.
+> Play chess online vs players or AI bots, join free daily tournaments, analyze games with Stockfish, and learn openings — a premium, ad-free chess platform.
 
 MasterChess is a competitive chess platform built around authentic human play. Features include online matchmaking, bot opponents across rating tiers (400–2000 ELO), free daily Swiss tournaments, master courses, openings explorer, AI-assisted post-game review (analysis only, never during live play), live streams from DailyChess_12, and an active social community. Zero fake numbers, zero ghost players, zero engine assistance in human games.
 

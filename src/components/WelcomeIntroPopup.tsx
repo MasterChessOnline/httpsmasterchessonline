@@ -124,7 +124,7 @@ export default function WelcomeIntroPopup() {
                 >
                   Hi — I'm <span className="font-bold text-amber-300">Nikola</span>, 13, from Serbia.
                   I built MasterChess because I wanted a place to play chess that feels
-                  <em> honest</em>: no engine help, no fake players, no clutter. Just
+                  <em> honest</em>: no engine help, no clutter. Just
                   you, a board, and the next move. Hope you stay a while.
                 </p>
                 <div className="mt-1 text-right text-[11px] uppercase tracking-widest text-amber-400/60">

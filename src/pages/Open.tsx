@@ -52,7 +52,7 @@ export default function Open() {
     <div className="min-h-screen bg-background text-foreground">
       <Seo
         title="Open Numbers — How Big Is MasterChess Really?"
-        description="Live, unedited MasterChess numbers: registered players, games played, live games right now. No inflated stats, no fake players."
+        description="Live, unedited MasterChess numbers: registered players, games played, live games right now. No inflated stats."
         path="/open"
         type="website"
       />
@@ -92,11 +92,6 @@ export default function Open() {
         <section className="mt-12">
           <h2 className="font-display text-xl sm:text-2xl font-bold">What this means for you</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-            <li>
-              <span className="font-semibold text-foreground">You will meet real people, not bots.</span>{" "}
-              Every bot on MasterChess is labelled a bot. We never fill a matchmaking queue with
-              software pretending to be human.
-            </li>
             <li>
               <span className="font-semibold text-foreground">Small has an upside.</span> At this size
               you can land on the leaderboard in a week, and a message to us gets answered the same

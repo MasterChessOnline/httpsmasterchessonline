@@ -2,12 +2,12 @@ import { motion } from "framer-motion";
 
 const items = [
   "No ads",
-  "No bots in human play",
+  "No engine help",
   "No clutter",
   "Streamer-first",
   "Gold-grade UI",
   "10s to first game",
-  "Human-only ELO",
+  "Live ELO",
   "Daily tournaments",
   "Skill tree + XP",
   "Real ranks",

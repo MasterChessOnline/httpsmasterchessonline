@@ -6,12 +6,13 @@ import { useGameMode } from "@/hooks/use-game-mode";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Chess, Square } from "chess.js";
 import Navbar from "@/components/Navbar";
-import CreateAccountBanner from "@/components/CreateAccountBanner";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Wifi, Flag, Timer, Loader2, Send, Users, Swords, RotateCcw, Handshake, Zap, Eye, MonitorOff } from "lucide-react";
 import ChessClock, { TIME_CONTROLS } from "@/components/ChessClock";
-import { useOnlineGame } from "@/hooks/use-online-game";
+import { useMatchGame } from "@/hooks/use-match-game";
+import { GUEST_NAME, GUEST_RATING, isGuestOpponent } from "@/lib/guest-opponent";
+import { reportGuestGameStarted } from "@/lib/google-ads";
 import ChessBoard from "@/components/chess/ChessBoard";
 import { BOARD_CONTAINER_CLASS, BOARD_CONTAINER_FOCUS_CLASS } from "@/lib/board-sizing";
 import "@/components/chess/game-layout.css";
@@ -97,7 +98,8 @@ const PlayOnline = () => {
   const {
     status: onlineStatus, game: onlineGame, myColor, error: onlineError, ratingResult, connection,
     searchMatch, cancelSearch, makeMove, endGame, resign, abortGame, reset: resetOnline, loadGameById,
-  } = useOnlineGame();
+    isGuestGame, rematchGuest,
+  } = useMatchGame();
 
   const [selectedSquare, setSelectedSquare] = useState<Square | null>(null);
   const [legalMoves, setLegalMoves] = useState<Square[]>([]);
@@ -228,6 +230,10 @@ const PlayOnline = () => {
   // Fetch opponent profile
   useEffect(() => {
     if (!opponentId) return;
+    if (isGuestOpponent(opponentId)) {
+      setOpponentProfile({ display_name: GUEST_NAME, rating: GUEST_RATING, country: null, country_flag: null });
+      return;
+    }
     supabase.from("profiles").select("display_name, rating, country, country_flag").eq("user_id", opponentId).single().then(({ data }) => {
       if (data) setOpponentProfile(data as any);
     });
@@ -451,6 +457,7 @@ const PlayOnline = () => {
   // Here we just surface a UI banner with their remaining time.
   const [opponentOnline, setOpponentOnline] = useState(true);
   useEffect(() => {
+    if (isGuestGame) { setOpponentOnline(true); return; }
     if (!onlineGame || !user?.id || onlineStatus !== "playing") return;
     const ch = supabase.channel(`presence-${onlineGame.id}`, {
       config: { presence: { key: user.id } },
@@ -466,7 +473,7 @@ const PlayOnline = () => {
         if (status === "SUBSCRIBED") await ch.track({ online_at: new Date().toISOString() });
       });
     return () => { supabase.removeChannel(ch); };
-  }, [onlineGame?.id, user?.id, opponentId, onlineStatus]);
+  }, [onlineGame?.id, user?.id, opponentId, onlineStatus, isGuestGame]);
   useEffect(() => {
     if (onlineStatus !== "playing") return;
     const last = chatMessages[chatMessages.length - 1];
@@ -513,6 +520,8 @@ const PlayOnline = () => {
 
     setMoveHistory(prev => [...prev, move.san]);
     setGameStarted(true);
+    // A visitor without an account has started their first game: the ad counts it.
+    if (!user && isGuestGame && live.history().length <= 2) void reportGuestGameStarted();
 
     let wt = whiteTime, bt = blackTime;
     const inc = onlineGame?.increment || 0;
@@ -638,6 +647,17 @@ const PlayOnline = () => {
   };
 
   const offerDraw = async () => {
+    if (isGuestGame) {
+      if (drawOfferedByMe || drawOffersUsed >= DRAW_OFFER_LIMIT) return;
+      setDrawOfferedByMe(true);
+      setDrawOffersUsed((n) => n + 1);
+      toast({ title: "Draw offered", description: `${DRAW_OFFER_LIMIT - drawOffersUsed - 1} offers remaining this game.` });
+      window.setTimeout(() => {
+        setDrawOfferedByMe(false);
+        toast({ title: "Draw declined", description: "Your opponent declined the draw." });
+      }, 2500 + Math.random() * 2500);
+      return;
+    }
     if (!user || !onlineGame || drawOfferedByMe) return;
     if (drawOffersUsed >= DRAW_OFFER_LIMIT) {
       toast({ title: "Draw offer limit reached", description: `You can only offer a draw ${DRAW_OFFER_LIMIT} times per game.`, variant: "destructive" });
@@ -683,7 +703,7 @@ const PlayOnline = () => {
 
   useEffect(() => {
     if (!autoSearch || autoFiredRef.current) return;
-    if (authLoading || !user || onlineStatus !== "idle") return;
+    if (authLoading || onlineStatus !== "idle") return;
     autoFiredRef.current = true;
     searchMatch(timeControlIdx);
   }, [autoSearch, authLoading, user, onlineStatus, timeControlIdx, searchMatch]);
@@ -727,6 +747,12 @@ const PlayOnline = () => {
   // Offers are ALSO persisted in `rematch_offers` so they survive a refresh —
   // chat-only signalling used to lose the offer whenever a player reloaded.
   const offerRematch = async () => {
+    if (isGuestGame) {
+      if (rematchOfferedByMe) return;
+      setRematchOfferedByMe(true);
+      window.setTimeout(() => { resetAll(); window.setTimeout(rematchGuest, 0); }, 1500 + Math.random() * 1500);
+      return;
+    }
     if (!user || !onlineGame || rematchOfferedByMe) return;
     setRematchOfferedByMe(true);
     const opponent = onlineGame.white_player_id === user.id
@@ -845,44 +871,11 @@ const PlayOnline = () => {
     return <div className="min-h-screen bg-background flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>;
   }
 
-  if (!user) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Seo title={"Play Chess Online Free vs Real Players — No Download | MasterChess"} description={"Play chess online free against real people in seconds — Bullet, Blitz, Rapid and Classical with ELO matchmaking. No download, no ads, no engine help in human games."} path="/play/online" type="website" />
-        <Navbar />
-        <main className="container mx-auto max-w-2xl px-4 pt-24 pb-16 text-center">
-          <Wifi className="h-14 w-14 text-primary mx-auto mb-4" />
-          <h1 className="font-display text-3xl font-bold text-foreground mb-2">Play Online</h1>
-          <p className="text-muted-foreground mb-6">
-            Online games are rated, so they need an account — it takes a few seconds and
-            you start with 500 coins.
-          </p>
-          {/* Signing up is the action here; logging in is the small link. */}
-          <CreateAccountBanner
-            surface="play_online_gate"
-            headline="Create free account to play"
-            className="text-left"
-          />
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
-            <button onClick={() => navigate("/login")} className="font-semibold text-foreground hover:underline">
-              Already have an account? Log in
-            </button>
-            <span className="opacity-30">·</span>
-            <button onClick={() => navigate("/play")} className="font-semibold text-primary hover:underline">
-              Play a bot right now
-            </button>
-          </div>
-        </main>
-
-        <Footer />
-      </div>
-    );
-  }
-
   // ── LOBBY ──
   if (onlineStatus === "idle" || onlineStatus === "searching") {
     return (
       <div className="min-h-screen bg-background relative">
+        <Seo title={"Play Chess Online Free — No Download, No Signup | MasterChess"} description={"Play chess online free in seconds — Bullet, Blitz, Rapid and Classical. No download, no ads, no account needed to start."} path="/play/online" type="website" />
         <DynamicBackground />
         <Navbar />
         <main className="container mx-auto px-4 sm:px-6 pt-20 sm:pt-24 pb-16 relative z-10">
@@ -890,7 +883,7 @@ const PlayOnline = () => {
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-1">
               Play <span className="text-gradient-gold">Online</span>
             </h1>
-            <p className="text-sm text-muted-foreground">Find a real opponent and compete</p>
+            <p className="text-sm text-muted-foreground">Find an opponent and compete</p>
           </motion.div>
 
           <div className="max-w-lg mx-auto space-y-5">
@@ -1409,7 +1402,7 @@ const PlayOnline = () => {
                     <Link to="/profile">View Profile</Link>
                   </Button>
                 </div>
-                {onlineGame?.id && (
+                {onlineGame?.id && !isGuestGame && (
                   <Button asChild variant="outline" className="w-full border-primary/40 hover:bg-primary/5">
                     <Link to={`/analysis?game=${onlineGame.id}`}>
                       <Sparkles className="h-4 w-4 mr-2 text-primary" />

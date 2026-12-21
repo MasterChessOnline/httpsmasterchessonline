@@ -20,7 +20,7 @@ export const SR_LANDINGS: Record<string, SeoLandingConfig> = {
     bullets: [
       "Besplatno zauvek — bez paywalla",
       "Bez reklama i tracking pixela",
-      "Pravi igrači, bez AI pomoći",
+      "Bez AI pomoći u partijama",
       "13 vremenskih kontrola (1+0 do 60+0)",
       "ELO rejting i ranking lista",
       "Radi na mobilnom i desktopu",

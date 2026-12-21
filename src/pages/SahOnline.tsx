@@ -72,7 +72,7 @@ export default function SahOnline() {
         <h2 className="text-2xl md:text-3xl font-semibold text-center mb-10">Zašto MasterChess?</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { icon: Swords,       title: "Pravi protivnici",   text: "Igraj protiv stvarnih igrača iz regiona — nema lažnih brojača." },
+            { icon: Swords,       title: "Protivnik za par sekundi",   text: "Uđi i igraj odmah — nema lažnih brojača." },
             { icon: Brain,        title: "9 AI botova",        text: "Od 400 do 2000 ELO. Svaki bot ima jedinstven stil i ličnost." },
             { icon: Trophy,       title: "Dnevni turniri",     text: "Besplatni Arena i Swiss turniri, sa rejtingom i nagradama." },
             { icon: ShieldCheck,  title: "Fer igra",           text: "Nula tolerancije za varanje. Detekcija engine-a u realnom vremenu." },

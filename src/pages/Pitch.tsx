@@ -11,7 +11,7 @@ import Footer from "@/components/Footer";
 const pillars = [
   { icon: Crown, title: "Premium Brand", body: "Gold & black cinematic identity. Every screen feels like a real chess club, not a game portal. The brand itself is the moat — incumbents can't rebrand without breaking their userbase." },
   { icon: Radio, title: "Creator Native", body: "Built around streamers from day one: Streamer Mode, overlay embeds, in-site live hub (DailyChess_12), referral attribution. Creator distribution is our paid-acquisition." },
-  { icon: Shield, title: "Authentic Play", body: "100% human-vs-human chess. No engine assistance, no bot farms, no fake activity, no dark patterns. Trust is the product." },
+  { icon: Shield, title: "Authentic Play", body: "No engine assistance, no inflated numbers, no dark patterns. Trust is the product." },
 ];
 
 const diff = [

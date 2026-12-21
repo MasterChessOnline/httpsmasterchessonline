@@ -11,8 +11,8 @@ const pillars = [
   },
   {
     icon: Users,
-    title: "Real Humans, Real Games",
-    body: "Authentic player-vs-player chess with ELO, ranks and profiles. No engine help in human games — just honest skill.",
+    title: "Honest Games",
+    body: "Online chess with ELO, ranks and profiles. No engine help in human games — just honest skill.",
   },
   {
     icon: ShieldCheck,
@@ -76,7 +76,7 @@ export default function WhyMasterChess() {
           <span className="text-gradient-gold">chess to feel serious again</span>
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground mt-3 max-w-2xl mx-auto leading-relaxed">
-          MasterChess is a premium home for real human play. Clean board, honest competition,
+          MasterChess is a premium home for online chess. Clean board, honest competition,
           streamer-grade tools, and a brand that makes every invite worth accepting.
         </p>
       </motion.div>

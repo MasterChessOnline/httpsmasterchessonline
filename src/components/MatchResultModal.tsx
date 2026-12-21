@@ -198,7 +198,7 @@ export default function MatchResultModal({ open, data, onClose, onRematch, onRev
                   : `https://masterchess.live/play/online`;
                 const winLine = handle
                   ? `Just won a chess game on MasterChess! 🏆 Think you can beat me? ${challengeUrl}`
-                  : `Just won a chess game on MasterChess! 🏆 Free, no ads, real human play. ${challengeUrl}`;
+                  : `Just won a chess game on MasterChess! 🏆 Free, no ads. ${challengeUrl}`;
                 const copy = async () => {
                   try {
                     await navigator.clipboard.writeText(challengeUrl);

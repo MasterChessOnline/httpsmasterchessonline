@@ -20,7 +20,7 @@ const blocks = [
     icon: Shield,
     tag: "The Moat",
     title: "Premium brand + authentic play",
-    body: "Gold & black identity, ranks, titles, badges, referrals with conversion tracking, gamified skill tree, and 100% human-vs-human play. No bot farms, no engine help.",
+    body: "Gold & black identity, ranks, titles, badges, referrals with conversion tracking, gamified skill tree, and fair play with no engine help.",
   },
   {
     icon: Globe2,

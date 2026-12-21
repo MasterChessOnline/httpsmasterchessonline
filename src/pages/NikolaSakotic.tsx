@@ -18,7 +18,7 @@ const NIKOLA_PERSON_LD = {
   "familyName": "Šakotić",
   "jobTitle": "Founder & Creator of MasterChess.live",
   "description":
-    "13-year-old self-taught programmer and chess player from Serbia. Founder of MasterChess.live — a free, ad-free chess platform for real human play.",
+    "13-year-old self-taught programmer and chess player from Serbia. Founder of MasterChess.live — a free, ad-free chess platform.",
   "birthDate": "2013",
   "nationality": "Serbian",
   "gender": "Male",
@@ -110,15 +110,15 @@ export default function NikolaSakotic() {
             <h2 className="text-2xl font-semibold pt-2">Why I built MasterChess.live</h2>
             <p>
               I love chess. But every chess site I tried was either covered in ads, locked behind a
-              paywall, full of fake players, or so cluttered it made my eyes hurt. I wanted a place
-              where you just open the page and play — real humans, real ratings, real games. No
+              paywall, or so cluttered it made my eyes hurt. I wanted a place
+              where you just open the page and play — real ratings, real games. No
               upsells. No tracking pixels in your face. So I built it.
             </p>
 
             <h2 className="text-2xl font-semibold pt-2">What&apos;s on the site</h2>
             <ul className="list-disc pl-6 space-y-2">
               <li>9 bot opponents from 400 to 2000 ELO with unique personalities</li>
-              <li>Online matchmaking with real ELO ratings (no bot-fill, no ghost players)</li>
+              <li>Online matchmaking with ELO ratings</li>
               <li>Daily puzzle, tactics trainer, opening trainer, full game review</li>
               <li>Weekly signature tournaments, clans, battle pass, battle royale</li>
               <li>100% free, 100% ad-free, forever</li>

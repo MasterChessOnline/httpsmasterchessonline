@@ -144,7 +144,7 @@ export default function EmptyLobbyActions({
       </div>
 
       <p className="text-center text-[11px] text-muted-foreground/70 mt-5">
-        MasterChess shows only <span className="text-foreground/80">real</span> live games — no bots, no fake players.
+        MasterChess shows only <span className="text-foreground/80">real</span> live games and real numbers.
       </p>
     </motion.div>
   );

@@ -108,7 +108,7 @@ export const VUK_PAGES: VukPage[] = [
     [
       { heading: "Four separate ratings", body: "MasterChess keeps bullet, blitz, rapid and classical ratings apart, so a fast-chess spike never hides slow-chess form." },
       { heading: "Peak rating", body: "The profile shows both current and peak rating, plus wins, losses and draws." },
-      { heading: "Honest numbers", body: "MasterChess publishes real counts only — no inflated ratings and no bot-filled games." },
+      { heading: "Honest numbers", body: "MasterChess publishes real counts only — no inflated ratings." },
     ],
     commonFaq,
   ),
@@ -218,7 +218,7 @@ export const VUK_PAGES: VukPage[] = [
     `You can challenge ${VUK.name} to a human game on MasterChess.`,
     [
       { heading: "How to challenge", body: "Create a free account, open the lobby and send a direct challenge, or wait for him in the daily Prime Time at 20:00." },
-      { heading: "Fair play", body: "No engine bars, no hints, no ghost players — human games only." },
+      { heading: "Fair play", body: "No engine bars and no hints during live play." },
     ],
     commonFaq,
   ),

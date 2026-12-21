@@ -42,7 +42,7 @@ export default function FloatingPlayNow() {
   const hidden = HIDDEN_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"));
   if (hidden || !visible) return null;
 
-  const to = user ? "/play" : "/play-guest";
+  const to = "/play/online?auto=1";
 
   return (
     <Link

@@ -178,7 +178,7 @@ const HeroSection = () => {
 
         <motion.p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground/90 leading-relaxed"
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.3 }}>
-          Real games. Real ratings. No engine help, no ghosts —
+          Real games. Real ratings. No engine help —
           just you, the board, and the next move.
         </motion.p>
 

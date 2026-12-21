@@ -38,13 +38,13 @@ export function BestFreeChessSite2026() {
     <SeoLanding
       slug="best-free-chess-site-2026"
       metaTitle="Best Free Chess Site in 2026 — MasterChess Review"
-      metaDescription="The best free chess website in 2026. No ads, no paywalls, real human play, Stockfish analysis, daily tournaments. Read why MasterChess tops the list."
+      metaDescription="The best free chess website in 2026. No ads, no paywalls, Stockfish analysis, daily tournaments. Read why MasterChess tops the list."
       eyebrow="Updated 2026"
       h1={<>Best free chess site of <span className="bg-gradient-to-r from-amber-300 to-amber-500 bg-clip-text text-transparent">2026</span>.</>}
       intro="A short, honest review of what makes a chess site actually worth using in 2026 — and why MasterChess keeps showing up first."
       bullets={[
         "100% free — no ads, no paywalls, no premium tier",
-        "Real human matchmaking by ELO, no bots padding the queue",
+        "Fast matchmaking by ELO — a game starts in seconds",
         "Free Stockfish analysis on every game",
         "Daily Arena + Swiss tournaments",
         "Built by a 13-year-old solo — every feature ships fast",
@@ -221,7 +221,7 @@ export function AlternativeToMajorChessSites() {
       intro="Same features — online play, bots, tournaments, analysis, openings — without ads, paywalls, or upgrade nags. Built by one teenager who plays the game."
       bullets={[
         "Stockfish analysis on every game — never gated",
-        "Real human matchmaking, no bot-fill",
+        "Fast matchmaking — a game starts in seconds",
         "Daily Arena + Swiss tournaments, free entry",
         "9 AI bot personalities from 400 to 2000 ELO",
         "Opening trainer with 50+ repertoires",

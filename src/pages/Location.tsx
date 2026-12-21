@@ -178,7 +178,7 @@ export default function Location() {
             an opening trainer, battle royale mode, chess clubs, and a full gamification system with XP, levels, and battle passes.
           </p>
           <p className="text-zinc-400 text-sm leading-relaxed">
-            Our mission is to create the most authentic online chess experience — real human play, zero fake engagement,
+            Our mission is to create a clean online chess experience —
             no annoying ads, and a community-first approach. Whether you are a beginner learning Scholar's Mate or a
             2000+ ELO player looking for serious competition, MasterChess has something for you.
           </p>

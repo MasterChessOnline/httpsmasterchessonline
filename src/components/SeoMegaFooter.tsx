@@ -128,7 +128,7 @@ export default function SeoMegaFooter() {
           <Link to="/" className="font-display text-base font-bold tracking-tight text-foreground">
             MasterChess
           </Link>
-          <p>Free chess online — no ads, no paywall, real humans.</p>
+          <p>Free chess online — no ads, no paywall.</p>
         </div>
       </div>
     </footer>

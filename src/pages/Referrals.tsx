@@ -33,7 +33,7 @@ const Referrals = () => {
 
   const defaultMessage = useMemo(
     () =>
-      `♟️ ${inviter} just invited you to MasterChess — a premium home for real human chess.\n\n• Play live games & tournaments\n• Train openings, beat 9 bot personalities\n• Earn ranks Bronze → Grandmaster\n• No ads, no clutter, just chess\n\nJoin free in 10 seconds → ${link}`,
+      `♟️ ${inviter} just invited you to MasterChess — a premium home for chess.\n\n• Play live games & tournaments\n• Train openings, beat 9 bot personalities\n• Earn ranks Bronze → Grandmaster\n• No ads, no clutter, just chess\n\nJoin free in 10 seconds → ${link}`,
     [inviter, link]
   );
 

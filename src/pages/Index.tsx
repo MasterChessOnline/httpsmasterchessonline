@@ -44,7 +44,7 @@ export default function Index() {
               <span className="text-foreground">Chess</span>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base sm:text-xl text-muted-foreground">
-              Real chess against real people — no engine help, no ads, no subscription. One tap and
+              Real chess — no engine help, no ads, no subscription. One tap and
               you are already playing.
             </p>
 

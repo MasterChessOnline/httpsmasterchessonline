@@ -338,7 +338,7 @@ const Index = () => {
                   transition={{ delay: 0.3, duration: 0.5 }}
                 >
                   <Link
-                    to={user ? "/play" : "/play-guest"}
+                    to="/play/online?auto=1"
                     className="w-full sm:w-auto"
                     onClick={() => track("home_play_now_click", { surface: "home_hero" })}
                   >
@@ -387,7 +387,7 @@ const Index = () => {
               <div className="mt-6 flex justify-center items-center gap-2 text-primary/70">
                 <ScribbleArrow className="hidden sm:block text-primary/50" />
                 <MarginNote rotate={-2} className="text-base sm:text-lg">
-                  real chess, real people — no bots pretending to be human
+                  real chess — no ads, no clutter, no engine help
                 </MarginNote>
               </div>
             )}
