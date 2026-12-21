@@ -19,13 +19,22 @@ export default function ChessInCity() {
   const city = SEO_CITIES.find((c) => c.slug === slug);
   const [places, setPlaces] = useState<Place[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (!slug) return;
     setLoading(true);
+    setFailed(false);
     supabase.functions
       .invoke("chess-places-nearby", { body: { cityKey: slug } })
-      .then(({ data }) => setPlaces((data as any)?.places ?? []))
+      .then(({ data, error }) => {
+        const result = data as { places?: Place[]; status?: string } | null;
+        // A failed lookup is not "no venues here": say so instead of showing 0.
+        const ok = !error && !!result && (result.status === "ok" || result.status === "cache");
+        setFailed(!ok);
+        setPlaces(ok ? result.places ?? [] : []);
+      })
+      .catch(() => setFailed(true))
       .finally(() => setLoading(false));
   }, [slug]);
 
@@ -124,9 +133,14 @@ export default function ChessInCity() {
 
         <section>
           <h2 className="text-xl font-semibold mb-3">
-            {loading ? "Loading venues…" : `${places.length} chess venues`}
+            {loading ? "Loading venues…" : failed ? "Chess venues" : `${places.length} chess venues`}
           </h2>
-          {!loading && places.length === 0 && (
+          {!loading && failed && (
+            <div className="rounded-2xl border border-yellow-500/10 bg-[#121216] p-6 text-sm text-zinc-400">
+              We couldn't load the venues for {city.city} right now. Please try again in a little while.
+            </div>
+          )}
+          {!loading && !failed && places.length === 0 && (
             <div className="rounded-2xl border border-yellow-500/10 bg-[#121216] p-6 text-sm text-zinc-400">
               No verified chess venues found for {city.city} yet. Play online instead — over-the-board
               meet-ups are growing here.

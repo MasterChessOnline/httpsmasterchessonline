@@ -50,6 +50,8 @@ Deno.serve(async (req) => {
     let cityName: string | null = null;
     let originLat = lat;
     let originLng = lng;
+    // Venues from an expired cache entry: better than nothing if the lookup fails.
+    let stalePlaces: Place[] | null = null;
 
     if (cityKey) {
       const cacheKey = `chess_places:${cityKey}`;
@@ -64,6 +66,7 @@ Deno.serve(async (req) => {
         if (age < CACHE_TTL_MS) {
           return json({ places: v.places, status: "cache", cityKey });
         }
+        if (Array.isArray(v.places) && v.places.length > 0) stalePlaces = v.places;
       }
 
       const { data: city } = await admin
@@ -106,7 +109,8 @@ Deno.serve(async (req) => {
     if (!res.ok) {
       const t = await res.text();
       console.error("places search failed", res.status, t);
-      return json({ places: [], status: "api_error", detail: t.slice(0, 300) }, 502);
+      if (stalePlaces) return json({ places: stalePlaces, status: "cache", cityKey });
+      return json({ places: [], status: "api_error" }, 502);
     }
 
     const data = await res.json();

@@ -31,8 +31,14 @@ export default function NearMe() {
     setStatus("loading");
     supabase.functions
       .invoke("chess-places-nearby", { body: { lat: coords.lat, lng: coords.lng, radius: 25000 } })
-      .then(({ data }) => {
-        setPlaces((data as any)?.places ?? []);
+      .then(({ data, error }) => {
+        const result = data as { places?: Place[]; status?: string } | null;
+        // A failed lookup is not "no venues nearby": say so instead of showing 0.
+        if (error || !result || (result.status !== "ok" && result.status !== "cache")) {
+          setStatus("error");
+          return;
+        }
+        setPlaces(result.places ?? []);
         setStatus("ready");
       })
       .catch(() => setStatus("error"));
@@ -82,6 +88,22 @@ export default function NearMe() {
           <div className="rounded-2xl border border-red-500/30 bg-red-500/5 p-6 text-center max-w-md mx-auto">
             <p className="text-sm mb-3">Location permission denied. Try a city page instead:</p>
             <Link to="/chess/belgrade" className="text-yellow-400 hover:underline">Chess in Belgrade →</Link>
+          </div>
+        )}
+
+        {status === "error" && (
+          <div className="rounded-2xl border border-yellow-500/20 bg-[#121216] p-6 text-center max-w-md mx-auto">
+            <p className="text-sm text-zinc-300 mb-4">
+              We couldn't load chess venues right now. Please try again in a little while.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button variant="outline" onClick={() => { setCoords(null); findMe(); }}>Try again</Button>
+              <Link to="/play">
+                <Button className="bg-yellow-500 hover:bg-yellow-400 text-black font-semibold">
+                  <Crown className="w-4 h-4 mr-1" /> Play online instead
+                </Button>
+              </Link>
+            </div>
           </div>
         )}
 
