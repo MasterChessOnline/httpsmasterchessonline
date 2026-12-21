@@ -15,7 +15,10 @@
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.masterchessonline.hcpswx"
+      "bundleIdentifier": "app.masterchessonline.hcpswx",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "web": {
       "bundler": "metro",
