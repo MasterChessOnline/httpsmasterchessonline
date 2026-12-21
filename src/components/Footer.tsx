@@ -3,6 +3,7 @@ import { Crown, Instagram, Youtube, Share2, Star } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import BrandLogo from "@/components/BrandLogo";
+import { openCookieSettings } from "@/components/CookieConsent";
 import ShareSiteStrip from "@/components/ShareSiteStrip";
 import DonationProgressBar from "@/components/DonationProgressBar";
 
@@ -122,7 +123,7 @@ const Footer = React.forwardRef<HTMLElement>((_props, ref) => {
 
       <div className="border-t border-border/30 pt-6 mt-8 flex flex-col sm:flex-row justify-between items-center gap-3">
         <p className="text-[10px] text-muted-foreground">© {new Date().getFullYear()} MasterChess. All rights reserved.</p>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
           {[
             { label: "Privacy", href: "/privacy" },
             { label: "Terms", href: "/terms" },
@@ -135,6 +136,13 @@ const Footer = React.forwardRef<HTMLElement>((_props, ref) => {
               {link.label}
             </Link>
           ))}
+          <button
+            type="button"
+            onClick={openCookieSettings}
+            className="text-[10px] text-muted-foreground hover:text-primary transition-colors"
+          >
+            Cookie settings
+          </button>
         </div>
       </div>
 

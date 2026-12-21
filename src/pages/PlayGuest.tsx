@@ -18,6 +18,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { celebrate } from "@/lib/celebrate";
 import { share } from "@/lib/share";
 import { recordGuestResult } from "@/lib/guestProgress";
+import { reportGuestGameStarted } from "@/lib/google-ads";
 
 // Easy bot — friendly first experience
 // Weakest bot on the site — the guest should win their first game.
@@ -144,6 +145,8 @@ export default function PlayGuest() {
         setSelectedSquare(null);
         setLegalMoves([]);
         refresh(game);
+        // The first move is what our advertising counts as a started game.
+        if (game.history().length === 1) void reportGuestGameStarted();
         // bot replies
         if (!game.isGameOver()) playBotMove(game);
         return;

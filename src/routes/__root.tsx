@@ -30,6 +30,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
+import { CONSENT_DEFAULTS_SCRIPT } from "@/lib/consent-defaults";
 import { SITE_JSON_LD } from "@/lib/site-jsonld";
 
 import appCss from "../styles.css?url";
@@ -40,6 +41,7 @@ const Analytics = lazy(() => import("@/components/Analytics"));
 const ReferralTracker = lazy(() => import("@/hooks/useReferralTracker"));
 const DonationMilestoneBodyAttr = lazy(() => import("@/components/DonationMilestoneBodyAttr"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
+const CookieConsent = lazy(() => import("@/components/CookieConsent"));
 
 const SITE_TITLE = "Master Chess (MasterChess) — Play Chess Online Free, Bots & Analysis";
 const SITE_DESCRIPTION =
@@ -121,6 +123,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preload", as: "image", href: "/masterchess-logo.png", fetchPriority: "high" },
     ],
     scripts: [
+      // Consent defaults stay first, so no tag can load before them.
+      { children: CONSENT_DEFAULTS_SCRIPT },
       { children: SOCIAL_ENTRY_SCRIPT },
       ...SITE_JSON_LD.map((children) => ({ type: "application/ld+json", children })),
     ],
@@ -322,6 +326,7 @@ function RootComponent() {
                 <AppChrome />
                 <AppMobileNav />
                 <RootDeferredOverlays />
+                <Suspense fallback={null}><CookieConsent /></Suspense>
               </ClientOnly>
             </TooltipProvider>
           </AuthProvider>
