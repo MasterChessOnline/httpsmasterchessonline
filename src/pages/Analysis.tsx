@@ -166,6 +166,9 @@ export default function Analysis() {
   const [liveCurrentEval, setLiveCurrentEval] = useState<{ cp: number; mate: number | null }>({ cp: 0, mate: null });
   const [liveViewIdx, setLiveViewIdx] = useState(-1);
   const prevEvalRef = useRef(0);
+  // Position the live board started from (null = normal start), so stepping
+  // back never replays moves from the wrong position.
+  const liveStartFenRef = useRef<string | null>(null);
 
   // Variation builder (PGN review mode): allow alternative moves at any position,
   // displayed inline as (sanA sanB ...) with a Promote-to-mainline button.
@@ -384,6 +387,7 @@ export default function Analysis() {
     if (fenParam && fenParam.trim()) {
       try {
         const g = new Chess(fenParam.trim());
+        liveStartFenRef.current = g.fen();
         setLiveGame(g);
         setLiveFen(g.fen());
         setLiveMoveHistory([]);
@@ -609,6 +613,7 @@ export default function Analysis() {
 
   const resetInteractive = useCallback(() => {
     const fresh = new Chess();
+    liveStartFenRef.current = null;
     setLiveGame(fresh); setLiveFen("start"); setSelectedSquare(null); setLegalMoves([]);
     setLiveMoveHistory([]); setLiveLastMove(null); setLiveEvaluating(false);
     setLiveCurrentEval({ cp: 0, mate: null });
@@ -620,8 +625,8 @@ export default function Analysis() {
   const undoLastMove = useCallback(() => {
     if (liveMoveHistory.length === 0) return;
     const newHistory = liveMoveHistory.slice(0, -1);
-    const game = new Chess();
-    for (const mv of newHistory) game.move(mv.san);
+    const lastKept = newHistory[newHistory.length - 1];
+    const game = lastKept ? new Chess(lastKept.fen) : liveStartFenRef.current ? new Chess(liveStartFenRef.current) : new Chess();
     setLiveGame(new Chess(game.fen())); setLiveFen(game.fen()); setLiveMoveHistory(newHistory);
     setLiveLastMove(newHistory.length > 0 ? { from: newHistory[newHistory.length - 1]!.from, to: newHistory[newHistory.length - 1]!.to } : null);
     setSelectedSquare(null); setLegalMoves([]); setLiveViewIdx(-1);
@@ -635,8 +640,8 @@ export default function Analysis() {
   const goToLiveMove = useCallback((idx: number) => {
     if (idx < 0) {
       setLiveViewIdx(-1);
-      const game = new Chess();
-      for (const mv of liveMoveHistory) game.move(mv.san);
+      const lastPlayed = liveMoveHistory[liveMoveHistory.length - 1];
+      const game = lastPlayed ? new Chess(lastPlayed.fen) : liveStartFenRef.current ? new Chess(liveStartFenRef.current) : new Chess();
       setLiveGame(new Chess(game.fen())); setLiveFen(game.fen());
       setLiveLastMove(liveMoveHistory.length > 0 ? { from: liveMoveHistory[liveMoveHistory.length - 1]!.from, to: liveMoveHistory[liveMoveHistory.length - 1]!.to } : null);
     } else {
@@ -780,7 +785,8 @@ export default function Analysis() {
     const evalGame = startFen ? new Chess(startFen) : new Chess();
     for (const move of history) {
       const fenBefore = evalGame.fen();
-      evalGame.move(move.san);
+      // A move that doesn't fit the position ends the line instead of crashing.
+      try { evalGame.move(move.san); } catch { break; }
       fens.push({ move, fenBefore, fenAfter: evalGame.fen() });
     }
     const cached = await getCachedStockfishEvals(fens.map(f => f.fenAfter), depth);
@@ -866,7 +872,8 @@ export default function Analysis() {
     const evalGame = startFen ? new Chess(startFen) : new Chess();
     for (const move of history) {
       const fenBefore = evalGame.fen();
-      evalGame.move(move.san);
+      // A move that doesn't fit the position ends the line instead of crashing.
+      try { evalGame.move(move.san); } catch { break; }
       fens.push({ move, fenBefore, fenAfter: evalGame.fen() });
     }
     const cached = await getCachedStockfishEvals(fens.map(f => f.fenAfter), depth);

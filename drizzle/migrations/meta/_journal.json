@@ -134,6 +134,13 @@
       "when": 1797810168046,
       "tag": "0018_blocks_enforcement_and_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797875477399,
+      "tag": "0019_battle_royale_queue_count",
+      "breakpoints": true
     }
   ]
 }

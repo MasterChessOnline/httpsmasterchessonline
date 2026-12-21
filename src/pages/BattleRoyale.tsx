@@ -38,10 +38,13 @@ export default function BattleRoyale() {
 
   // ---- queue ----
   async function refreshQueue() {
-    const { data, count } = await supabase
-      .from("battle_royale_queue" as any)
-      .select("user_id", { count: "exact" });
-    setQueueCount(count ?? 0);
+    // Players can read only their own queue row, so the total comes from the
+    // count function and the row read only answers "am I in the queue".
+    const [{ data: total }, { data }] = await Promise.all([
+      supabase.rpc("battle_royale_queue_count" as any),
+      supabase.from("battle_royale_queue" as any).select("user_id"),
+    ]);
+    setQueueCount(typeof total === "number" ? total : 0);
     setInQueue(!!(data as any[])?.find((q) => q.user_id === user?.id));
   }
 
@@ -90,7 +93,10 @@ export default function BattleRoyale() {
       .on("postgres_changes", { event: "*", schema: "public", table: "battle_royale_matches" }, () => loadActiveSession())
       .on("postgres_changes", { event: "*", schema: "public", table: "battle_royale_sessions" }, () => loadActiveSession())
       .subscribe();
-    return () => { supabase.removeChannel(ch); };
+    // Live updates cover only the player's own row; re-read the total so the
+    // counter moves when others join.
+    const poll = window.setInterval(() => { if (document.visibilityState === "visible") void refreshQueue(); }, 5000);
+    return () => { window.clearInterval(poll); supabase.removeChannel(ch); };
   }, [user?.id]);
 
   async function joinRoyale() {

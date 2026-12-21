@@ -132,21 +132,25 @@ export default function SmartNotifier() {
     let lastSeen = -1;
     const ch = supabase
       .channel(`br-queue-watch-${user.id}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "battle_royale_queue" }, async () => {
-        const { count } = await supabase
-          .from("battle_royale_queue" as any)
-          .select("user_id", { count: "exact", head: true });
-        const n = count ?? 0;
-        if (n >= 6 && n < 8 && lastSeen < 6) {
-          toast(`⚔️ Battle Royale ${n}/8`, {
-            description: "Almost full — jump in.",
-            action: { label: "Join", onClick: () => { window.location.href = "/battle-royale"; } },
-          });
-        }
-        lastSeen = n;
-      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "battle_royale_queue" }, () => void check())
       .subscribe();
-    return () => { supabase.removeChannel(ch); };
+    // Players only receive live updates about their own queue row, so the
+    // total comes from the count function, re-read once a minute.
+    async function check() {
+      if (document.visibilityState !== "visible") return;
+      const { data } = await supabase.rpc("battle_royale_queue_count" as any);
+      const n = typeof data === "number" ? data : 0;
+      if (n >= 6 && n < 8 && lastSeen < 6) {
+        toast(`⚔️ Battle Royale ${n}/8`, {
+          description: "Almost full — jump in.",
+          action: { label: "Join", onClick: () => { window.location.href = "/battle-royale"; } },
+        });
+      }
+      lastSeen = n;
+    }
+    void check();
+    const poll = window.setInterval(() => void check(), 60_000);
+    return () => { window.clearInterval(poll); supabase.removeChannel(ch); };
   }, [user?.id]);
 
   // Clan-quest pressure: toast when the player's clan completes a quest milestone.
@@ -154,6 +158,7 @@ export default function SmartNotifier() {
     if (!user) return;
     let myClubId: string | null = null;
     let cancelled = false;
+    let questChannel: ReturnType<typeof supabase.channel> | null = null;
     (async () => {
       const { data } = await supabase
         .from("club_members" as any)
@@ -163,8 +168,8 @@ export default function SmartNotifier() {
       if (cancelled) return;
       myClubId = (data as any)?.club_id ?? null;
       if (!myClubId) return;
-      const ch = supabase
-        .channel(`clan-quest-watch-${myClubId}`)
+      questChannel = supabase
+        .channel(`clan-quest-watch-${myClubId}-${Math.random().toString(36).slice(2, 8)}`)
         .on(
           "postgres_changes",
           { event: "UPDATE", schema: "public", table: "clan_quests", filter: `club_id=eq.${myClubId}` },
@@ -180,9 +185,11 @@ export default function SmartNotifier() {
           }
         )
         .subscribe();
-      return () => { supabase.removeChannel(ch); };
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+      if (questChannel) supabase.removeChannel(questChannel);
+    };
   }, [user?.id]);
 
   return null;

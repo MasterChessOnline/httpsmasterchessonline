@@ -5991,6 +5991,10 @@ export type Database = {
           season_xp: number
         }[]
       }
+      battle_royale_queue_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       bump_mission_progress: {
         Args: {
           p_amount?: number

@@ -217,7 +217,8 @@ const Play = () => {
       const bestMove = getAIMove(game, "advanced");
       if (!bestMove) return;
       const tempGame = new Chess(game.fen());
-      const move = tempGame.move(bestMove);
+      let move: ReturnType<Chess["move"]> | null = null;
+      try { move = tempGame.move(bestMove); } catch { move = null; }
       if (!move) return;
       setHintSquare(move.from as Square);
       setHintToSquare(move.to as Square);
@@ -263,7 +264,8 @@ const Play = () => {
         if (cancelled) return;
         const aiMoveStr = decision.move || getAIMove(game, difficulty);
         if (aiMoveStr) {
-          const move = game.move(aiMoveStr);
+          let move: ReturnType<Chess["move"]> | null = null;
+          try { move = game.move(aiMoveStr); } catch { move = null; }
           if (move) {
             setMoveHistory((prev) => [...prev, move.san]);
             setLastMove({ from: move.from, to: move.to });
@@ -361,7 +363,10 @@ const Play = () => {
       } catch { /* ignore — analysis is best-effort */ }
     }
 
-    const move = game.move({ from, to, promotion });
+    // chess.js throws on an illegal move (a stale tap, or a move made as the
+    // position changed), which must not crash the page.
+    let move: ReturnType<Chess["move"]> | null = null;
+    try { move = game.move({ from, to, promotion }); } catch { move = null; }
     if (move) {
       setMoveHistory((prev) => [...prev, move.san]);
       setLastMove({ from: move.from, to: move.to });

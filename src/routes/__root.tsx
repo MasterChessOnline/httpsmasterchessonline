@@ -224,9 +224,9 @@ function useAppBootstrap() {
         import("@/lib/board-themes"),
         import("@/lib/accessibility"),
       ]);
-      safeRun(themes.bootstrapSiteTheme);
-      safeRun(boardThemes.bootstrapVisualSettings);
-      safeRun(a11y.bootstrapA11y);
+      safeRun(themes?.bootstrapSiteTheme);
+      safeRun(boardThemes?.bootstrapVisualSettings);
+      safeRun(a11y?.bootstrapA11y);
 
       await new Promise<void>((resolve) => window.setTimeout(resolve, 350));
       const [sounds, track, analytics] = await Promise.all([
@@ -234,11 +234,11 @@ function useAppBootstrap() {
         import("@/lib/track"),
         import("@/lib/analytics"),
       ]);
-      safeRun(sounds.bootstrapSoundPack);
-      safeRun(track.captureAttribution);
+      safeRun(sounds?.bootstrapSoundPack);
+      safeRun(track?.captureAttribution);
       // Funnel: records the visit day so a next-day return is measurable.
       import("@/lib/funnel").then((m) => safeRun(m.markVisit)).catch(() => {});
-      safeRun(analytics.bootstrapAnalytics);
+      safeRun(analytics?.bootstrapAnalytics);
       // Monitoring (errors + real-user Core Web Vitals).
       import("@/lib/monitoring")
         .then((m) => {
